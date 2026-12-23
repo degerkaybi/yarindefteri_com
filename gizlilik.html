@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gizlilik Politikası · Yarın Defteri</title>
+<link rel="icon" href="icon.svg">
+<style>
+:root{--bg:#faf6ee;--fg:#2b2a33;--mut:#6b6a75;--acc:#c8702f;--line:#e4dccb}
+@media (prefers-color-scheme:dark){:root{--bg:#1d1d24;--fg:#e9e6df;--mut:#a09fab;--acc:#e8a066;--line:#34343f}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;padding:28px max(18px,env(safe-area-inset-left)) 60px}
+main{max-width:680px;margin:0 auto}
+h1{font-size:28px;line-height:1.2;margin:.2em 0 .1em}
+h2{font-size:19px;margin:1.6em 0 .3em}
+p,li{color:var(--fg)}li{margin:.25em 0}
+.sub,.nav{color:var(--mut);font-size:14px}
+a{color:var(--acc)}
+.nav{display:flex;gap:14px;margin-bottom:10px;border-bottom:1px solid var(--line);padding-bottom:10px}
+section{padding-top:8px}
+hr{border:0;border-top:1px solid var(--line);margin:44px 0}
+</style>
+</head>
+<body>
+<main>
+<div class="nav"><a href="./">← Yarın Defteri</a><a href="#tr">Türkçe</a><a href="#en">English</a></div>
+<section id="tr" lang="tr">
+<h1>Gizlilik Politikası</h1>
+<p class="sub">Son güncelleme: 22 Aralık 2026</p>
+<h2>Kısaca</h2>
+<p>Yarın Defteri, notlarınızı ve planlarınızı <strong>yalnızca kendi cihazınızda</strong> saklayan bir planlama defteridir. Bir hesap açmazsınız, bize ait bir sunucu yoktur ve verileriniz bize ulaşmaz.</p>
+<h2>Cihazınızda saklanan veriler</h2>
+<p>Yazdığınız notlar, görevler, projeler, günlük kayıtları ve eklediğiniz görseller tarayıcınızın yerel depolamasında (localStorage ve IndexedDB) tutulur. Tarayıcı verilerini silerseniz bunlar da silinir. Ayarlardan yedek dosyası alabilir ve isterseniz bu dosyayı parolayla şifreleyebilirsiniz.</p>
+<h2>İsteğe bağlı Google Drive eşitlemesi</h2>
+<p>Eşitlemeyi siz açarsanız uygulama Google ile oturum açmanızı ister ve yalnızca <code>drive.appdata</code> iznini kullanır. Bu izin, uygulamanın Drive hesabınızda <em>yalnızca bu uygulamaya ait gizli bir klasöre</em> (<code>yarin-defteri.json</code>) yazıp okumasını sağlar. Diğer Drive dosyalarınızı göremez. İsterseniz bu dosyayı parolayla şifreleyebilirsiniz; bu durumda Google dahil kimse içeriğini okuyamaz. Eşitlemeyi istediğiniz an kapatabilir, ayrıca Google Hesabınızın "Üçüncü taraf erişimi" bölümünden izni kaldırabilirsiniz.</p>
+<p>Mektuplar özelliğini de kullanıyorsanız, Mektuplarınızın bağlantı bilgileri (iki dosyanın kimliği, karşı tarafın Google e-posta adresi ve onları çözen anahtar) diğer cihazlarınız açabilsin diye aynı gizli eşitleme dosyasının içinde taşınır. Mektuplar için parola kilidi koyduysanız anahtarın yalnızca şifreli hâli saklanır; kilit yoksa anahtar bu dosyada durur (eşitleme dosyasını parolayla şifrelediyseniz o da şifreli olur).</p>
+<p>Yarın Defteri'nin Google API'lerinden aldığı bilgileri kullanması ve başkalarına aktarması, Sınırlı Kullanım gereklilikleri dahil olmak üzere <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Hizmetleri Kullanıcı Verisi Politikası</a>'na uygundur. Bu veriler yalnızca eşitleme işlevini sağlamak için kullanılır; reklam, analiz veya üçüncü kişilerle paylaşım için kullanılmaz.</p>
+<h2>İsteğe bağlı Mektuplar</h2>
+<p>Mektuplar özelliğini Ayarlar'dan siz açarsanız (varsayılan olarak kapalıdır) uygulama Google'dan ayrıca <code>drive.file</code> izni ister. Bu izin yalnızca uygulamanın kendi oluşturduğu ya da sizin açıkça seçtiğiniz dosyalara erişim sağlar; Drive'ınızdaki diğer dosyaları göremez. Daveti hazırlayan kişinin uygulaması, kendi Drive'ında iki küçük dosya oluşturur ve bunları davet ettiği kişinin Google e-postasına Google Drive'ın paylaşım özelliğiyle paylaşır; her kişi yalnızca kendisine ayrılan dosyaya yazar. Mektuplar ve seçtiğiniz ad tarayıcıda şifrelenir. Şifreleme anahtarı rastgele üretilir ve yalnızca davet linkinin # işaretinden sonraki kısmında bulunur (tarayıcılar bu kısmı hiçbir sunucuya göndermez); anahtar iki kişinin kendi cihazında saklanır, kaybolursa eski mektuplar okunamaz. Yazıp göndermediğiniz taslaklar yalnızca bu cihazda tutulur. İsterseniz mektupları bu cihazda ayrıca bir parolayla kilitleyebilirsiniz; bu durumda anahtar ve taslaklar cihazda yalnızca bu parolayla şifreli saklanır. Mektuplar için Defter'in bir sunucusu yoktur, bildirim servisi kullanılmaz; yeni mektup yalnızca uygulama açıkken Drive'ı kontrol ederek fark edilir. Ayarlardan özelliği kapattığınızda hiçbir şey çalışmaz. Dosyaları Drive'dan kendiniz silebilirsiniz. Dosya seçimi için Google'ın dosya seçici (Picker) penceresi ve <code>apis.google.com</code> betiği yalnızca bağlantı kurarken yüklenir.</p>
+<h2>Üçüncü taraf istekleri</h2>
+<p>Uygulama bazı özellikler için tarayıcınızdan şu hizmetlere istek gönderir; bu isteklerde sizin notlarınız gönderilmez, ancak IP adresiniz bu hizmetlere ulaşır:</p>
+<ul>
+<li><strong>Google Fonts</strong>: yazı tipleri.</li>
+<li><strong>Open-Meteo</strong>: hava durumu özelliğini açarsanız, aradığınız şehir adı ya da yaklaşık (iki ondalığa yuvarlanmış) konumunuz. Konum yalnızca "Burada" düğmesine bastığınızda ve tarayıcı izin verirse kullanılır.</li>
+<li><strong>YouTube, Vimeo, SoundCloud, Spotify, TikTok, noembed.com</strong>: notlara ya da Link arşivine bağlantı eklediğinizde bağlantının başlığını göstermek için, yalnızca o bağlantı adresi.</li>
+</ul>
+<h2>Reklam, izleme, çerez</h2>
+<p>Reklam, analiz veya izleme aracı yoktur. Uygulama çerez kullanmaz; yalnızca yukarıdaki yerel depolamayı kullanır.</p>
+<h2>Verilerinizin silinmesi</h2>
+<p>Verileriniz sizdedir. Tarayıcınızın site verilerini silerek cihazdaki kopyayı, Ayarlar'dan eşitlemeyi kapatarak ve Drive'daki dosyayı silerek buluttaki kopyayı kaldırabilirsiniz.</p>
+<h2>İletişim</h2>
+<p>Sorularınız için Instagram'da <a href="https://instagram.com/kaybid">@kaybid</a> hesabına yazabilir ya da <a href="https://kaybid.live">kaybid.live</a> adresine bakabilirsiniz. Bu metin değişirse bu sayfa güncellenir.</p>
+</section>
+<hr>
+<section id="en" lang="en">
+<h1>Privacy Policy</h1>
+<p class="sub">Last updated: December 22, 2026</p>
+<h2>In short</h2>
+<p>Yarın Defteri is a planner that keeps your notes and plans <strong>only on your own device</strong>. There is no account, we run no server, and your data never reaches us.</p>
+<h2>Data stored on your device</h2>
+<p>Your notes, tasks, projects, journal entries and images you add are kept in your browser's local storage (localStorage and IndexedDB). If you clear the browser's site data, they are deleted. In Settings you can export a backup file and optionally protect it with a password.</p>
+<h2>Optional Google Drive sync</h2>
+<p>If you turn sync on, the app asks you to sign in with Google and uses only the <code>drive.appdata</code> permission. It lets the app read and write <em>one hidden folder that belongs to this app alone</em> in your Drive (<code>yarin-defteri.json</code>). It cannot see your other Drive files. You can encrypt that file with a password, in which case nobody, Google included, can read its contents. You can switch sync off at any time and also revoke access in your Google Account under "Third-party access".</p>
+<p>If you also use the optional Letters feature, the connection details of your Letters (the two file IDs, the other person's e-mail address and the key that decrypts them) travel inside that same hidden sync file, so your other devices can open them. If you have set a password lock for Letters, only the encrypted version of the key is stored; without the lock, the key sits in that file (encrypted as well if you encrypt your sync file with a password).</p>
+<p>Yarın Defteri's use and transfer of information received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements. This data is used only to provide the sync feature; it is not used for advertising, analytics, or shared with third parties.</p>
+<h2>Optional Letters</h2>
+<p>If you turn Letters on in Settings (it is off by default), the app asks Google for a separate <code>drive.file</code> permission. It only reaches files the app created or that you explicitly pick; it cannot see the rest of your Drive. The person who prepares the invite has the app create two small files in their own Drive and share them with the invited person's Google email using Google Drive's own sharing; each person writes only to the file set aside for them. Letters and the name you choose are encrypted in the browser. The key is generated at random and exists only in the part of the invite link after the # sign (browsers never send that part to any server); it is kept on the two people's own devices, and if it is lost, old letters cannot be read. Drafts you have written but not sent are kept only on this device. You can also lock the letters on this device with a password; the key and the drafts are then stored on the device encrypted with that password only. Letters has no server and uses no push service: a new letter is noticed only while the app is open, by checking Drive. When you turn the feature off in Settings, nothing runs. You can delete the files from Drive yourself. Google's file picker (Picker) and the <code>apis.google.com</code> script are loaded only while connecting.</p>
+<h2>Third-party requests</h2>
+<p>For some features your browser contacts the services below. Your notes are not sent, but your IP address reaches them:</p>
+<ul>
+<li><strong>Google Fonts</strong>: typefaces.</li>
+<li><strong>Open-Meteo</strong>: if you turn on the weather feature, the city name you search for or your approximate location (rounded to two decimals). Location is used only when you tap "Here" and your browser allows it.</li>
+<li><strong>YouTube, Vimeo, SoundCloud, Spotify, TikTok, noembed.com</strong>: when you add a link to a note or to the Link archive, only that link's address, to show its title.</li>
+</ul>
+<h2>Ads, tracking, cookies</h2>
+<p>There are no ads, analytics or trackers. The app sets no cookies; it uses only the local storage described above.</p>
+<h2>Deleting your data</h2>
+<p>Your data is yours. Clear your browser's site data to remove the on-device copy; turn sync off in Settings and delete the file in Drive to remove the cloud copy.</p>
+<h2>Contact</h2>
+<p>Write to <a href="https://instagram.com/kaybid">@kaybid</a> on Instagram or see <a href="https://kaybid.live">kaybid.live</a>. If this text changes, this page will be updated.</p>
+</section>
+</main>
+</body>
+</html>
