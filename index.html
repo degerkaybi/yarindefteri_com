@@ -391,6 +391,9 @@ mark.hl{background:var(--hl,rgba(255,214,10,.34));color:inherit;border-radius:4p
 .nslot.r{display:flex;justify-content:flex-end;width:72px;min-width:72px;position:relative}
 .rmbtn{position:fixed;z-index:35;left:0;top:0;width:46px;height:46px;padding:0;border:0;border-radius:50%;background:none;display:grid;place-items:center;touch-action:none;cursor:grab;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 .rmbtn[hidden]{display:none}.rmbtn:focus{outline:none}.rmbtn:focus-visible .rmdot{outline:2px solid var(--blue);outline-offset:2px}
+.gear.pnbtn{touch-action:none}.gear.pnbtn.pnarm{transform:scale(1.12)}.gear.pnbtn.pnlift{opacity:.25}
+.pnghost{position:fixed;z-index:99999;pointer-events:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--paper);color:var(--ink-soft);box-shadow:inset 0 0 0 1.5px var(--rule-strong),0 6px 16px rgba(0,0,0,.35)}
+.pnmag{position:fixed;z-index:34;pointer-events:none;border-radius:50%;border:2px dashed var(--blue);opacity:.9;box-sizing:border-box}.pnmag[hidden]{display:none}
 .rmbtn.drag{cursor:grabbing}.rmbtn.drag .rmdot{transform:scale(1.08)}
 .rmdot{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:var(--blue);background:var(--sheet);box-shadow:inset 0 0 0 1.5px var(--blue-soft,var(--blue)),0 3px 10px rgba(0,0,0,.2);transition:transform .15s}
 .rmdot svg{width:20px;height:20px;display:block}
@@ -2811,16 +2814,17 @@ syncNote:'Bir kez bağlanın, gerisini Defter halleder: notlarınız Drive’ın
     aboutIntro:'Yarın Defteri, zamanı ve günleri daha iyi algılamak ve yönetebilmek için ortaya çıktı. Dağınık dikkat deneyimi olanlar bilir, gözünün önünde olmayan şey yok gibidir.\nBu yüzden Yarın Defteri\u2019nde bir girdiyi hem bir gün içinden, hem hafta, hem ay, hem de yıl ya da yıllar içinden görebilirsiniz. Böylece unutmazsınız. Ve kolayca erteleyebileceğiniz için stres de yaratmaz.\nGün, hafta, ay, yıl ve 10 yıl aynı işe farklı ölçeklerden bakar. Her işin bir güne sığması gerekmez; zamanını bilmediğiniz işi \u201cbu hafta\u201d, \u201cbu ay\u201d ya da \u201cbu yıl\u201da bırakın, vakti gelince bir güne taşıyın. Bugünü sıkıştırmak yerine zamana yayarsınız.\nHer şey sürüklemeyle olur: görevi başka bir zamana taşıyın, defter ikonuna bırakıp arşivleyin. Zamanı olmayan fikirler ve hatırlanacaklar hızlı notlarda ve Zamansız Notlar\u2019da bekler.',
     howTitle:'Nasıl kullanılır',backExit:'Çıkmak için bir kez daha geri basın',advTitle:'Beta',delAskT:'Silinsin mi?',delAskSoft:'Satır Çöp’e taşınır ve 30 gün orada kalır; Çöp’ten geri alabilirsiniz.\nKalıcı olarak saklamak istiyorsanız silmeyin, arşivleyin: arşivdekiler sayfalardan kalkar ama kaybolmaz.',delAskHard:'Bu satır Çöp’e gitmeden silinir. Hemen ardından çıkan “geri alın” ile dönebilirsiniz.',delGo:'Silin',decSw:'10 yıllık plan',decSub:'{u}/{m} kapatma',decAskT:'10 yıllık planı kapatalım mı?',decAskB:'Bu planı en fazla {m} kez kapatabilirsiniz. Bu, {n}. kapatmanız; sonra {r} hakkınız kalır.\nNotlarınız silinmez, yalnızca görünmez olur. Planı açınca hepsi geri gelir.',decAskLast:'Bu, son kapatma hakkınız. Sonrasında planı açabilirsiniz ama bir daha kapatamazsınız.\nNotlarınız silinmez, yalnızca görünmez olur.',decAskGo:'Kapatın',decLocked:'10 yıllık planı en fazla 3 kez kapatabilirsiniz; hakkınız doldu.',selbarT:'Biçim çubuğu',tbarT:'Üst zaman çubuğu',selbarOn:'Biçim çubuğu: açık',selbarOff:'Biçim çubuğu: kapalı',liteGo:'Rafine moda geçin',liteOff:'Normal moda dönün',
     helpIntro:'Yarın Defteri, kâğıt defterin boş bıraktığı yerleri tamamlar: yazın, işaretleyin, yetişemediğinizi yarına bırakın. Gün, hafta, ay, yıl ve 10 yıl sayfaları birbirine bağlıdır; tarihi belli olmayan işi geniş bir zamana yazar, vakti gelince bir güne taşırsınız.',
-    helpTabs:['Yarın Defteri','Hızlı notlar','Zamansız Notlar'],
+    helpTabs:['Yarın Defteri','Panel','Zamansız Notlar / Projeler'],
     helpPin:[
-      ['Hızlı not nedir','Üstteki kum saati simgeli düğme hiçbir güne bağlı olmayan, kullan-at bir alandır: telefon numarası, alışveriş listesi, aklınıza gelen bir cümle. Yazdığınız anda kaydedilir. En fazla 10 hızlı not tutarsınız.'],
+      ['Panel nedir','Yarım güneşli yuvarlak <b>panel</b> simgesine dokunun: panel bir şerit olarak açılır. İçinde hızlı notlar (kum saati), arama, projeler ve zamansız notlar durur; hatırlatıcılar da panelde durabilir ya da kendi başına yüzebilir. Hangi simgenin nerede duracağını panelin ucundaki dişliden seçersiniz (<b>Üst bar ve panel</b>): üst bara, tarihin iki yanına, panele, yüzen simgeye ya da gizli alana alırsınız. Panel yüzen simge olduğunda onu sürükleyip üst bardaki bir yere yaklaştırın: mıknatıs gibi oraya oturur. Yerleşmiş panel simgesini basılı tutup (bilgisayarda sürükleyerek) bardan çıkarırsanız yeniden yüzer; bar yakınında bırakırsanız o yere oturur. Zamansız Notlar simgesini panele ya da üst bara taşırsanız alttaki ∞ düğmesi kalkar; böylece simge iki kez görünmez.'],
+      ['Hızlı not nedir','Panelin içindeki kum saati simgeli düğme hiçbir güne bağlı olmayan, kullan-at bir alandır: telefon numarası, alışveriş listesi, aklınıza gelen bir cümle. Yazdığınız anda kaydedilir. En fazla 10 hızlı not tutarsınız.'],
       ['Başlık ve yazı','Her hızlı notun üstünde küçük bir <b>Başlık</b> alanı vardır, isterseniz doldurursunuz. Altına yazdıklarınız notun kendisidir; <b>☐</b> ile onay kutulu satırlar ekleyebilirsiniz. <b>+ Yeni</b> yeni bir hızlı not açar. Çöp ikonu başlığın sağındadır. Üstteki <b>ay ikonu</b> hızlı notu koyu yapar (gece parlamasın diye); uygulama koyu temadayken hızlı not zaten koyu açılır, <b>güneş ikonu</b> sarıya döndürür.'],
       ['Hızlı notlar arasında gezmek','Hızlı notlar üst üste durur. Parmağınızla sağa ya da sola kaydırarak, kenardaki yanına dokunarak ya da alttaki noktalara basarak diğerine geçersiniz. Bir noktaya <b>uzun basarsanız</b> o hızlı notun başlığı görünür; pasif noktalar soluktur.'],
       ['Güne ya da Zamansız Notlara taşıyın','Alttaki ikonlar hızlı notu başka yere taşır. <b>Okla güneşli sayfa ikonu</b> hızlı notu bütünüyle bugünün sayfasına gönderir: başlık görevin kendisi olur, altına yazdıklarınız görevin notuna, ☐ ile işaretli satırlar ise notun madde listesine geçer. Başlık boşsa ilk satır görev olur. <b>Okla defter ikonu</b> hızlı notu Zamansız Notlar’a gönderir; birden fazla kategoriniz varsa hangisine gideceğini seçersiniz.'],
       ['Çöp','Çöp ikonu hızlı notu siler, ama hemen kaybolmaz: üstteki çöp ikonuyla <b>Çöp</b> görünümünü açarsınız. Oradan <b>Geri koyun</b> düğmesiyle hızlı notu geri getirir, satırdaki çöp ikonuyla tamamen kaldırır, <b>Çöpü boşaltın</b> düğmesiyle hepsini silersiniz (emin olmak için iki kere dokunursunuz).']
     ],
     helpNb:[
-      ['Zamansız Notlar nedir','Alttaki çubukta sağdaki defter ikonu Zamansız Notlar’ı açar. Burası bir görev alanı değil, bir hatırlama alanıdır: günlük gibi, fikir ve not defteri gibi. Hiçbir güne bağlı değildir, sayılmaz, bitmesi gerekmez. İsterseniz bir notu takvime de bağlayabilirsiniz: notu açınca takvim simgesinden ya da notu tutup alttaki “Bugün / Bu hafta / Bu ay / Bu yıl” kutularına sürükleyerek. Takvimdeki madde ile not aynı kalır, biri değişince öbürü de değişir; istemezseniz “Bağı koparın” demeniz yeter.'],
+      ['Zamansız Notlar nedir','Alttaki çubukta sağdaki ∞ simgesi (ya da onu taşıdığınız yer: panel ya da üst bar) Zamansız Notlar’ı açar. Burası bir görev alanı değil, bir hatırlama alanıdır: günlük gibi, fikir ve not defteri gibi. Hiçbir güne bağlı değildir, sayılmaz, bitmesi gerekmez. İsterseniz bir notu takvime de bağlayabilirsiniz: notu açınca takvim simgesinden ya da notu tutup alttaki “Bugün / Bu hafta / Bu ay / Bu yıl” kutularına sürükleyerek. Takvimdeki madde ile not aynı kalır, biri değişince öbürü de değişir; istemezseniz “Bağı koparın” demeniz yeter.'],
       ['Not yazmak','Üstteki kutuya yazın, <b>Enter</b> ile kaydedersiniz (yeni satır için Shift+Enter). Yazıp kaydetmediyseniz başka bir yere dokunsanız bile yazınız kutuda durur; siz kaydedene ya da silene kadar kaybolmaz.'],
       ['Kategoriler','<b>Katmanlı ikon</b> tüm kategorilerdeki notları bir arada gösterir; <b>Etiketsiz notlar</b> henüz bir kategoriye koymadığınız notları gösterir. <b>+</b> ile kendi kategorilerinizi açarsınız (en fazla 12); bir kategori seçiliyken notların altında küçük ikonlar görünür: <b>kalem</b> adı değiştirir, <b>çöp</b> kategoriyi siler; kategoriye uzun basıp sürükleyerek sırasını değiştirirsiniz. Kategori silinince notlar Etiketsiz notlar’a döner. Kategori listesinde ve Projeler sayfasında <b>sağa ya da sola kaydırarak</b> Zamansız Notlar ile Projeler arasında geçebilirsiniz; aynı yöne kaydırmaya devam ederseniz ikisi arasında dönüp durur. Açık bir kategorinin içinde kaydırmak ise kategoriler arasında geçiş yapar.'],
       ['Şifreli kategori','Bir kategoriyi seçince notların altında <b>kilit ikonu</b> görünür; ona dokunup şifre koyarsınız. Şifrelediğiniz kategoriyi günlük gibi kullanabilirsiniz: kilitliyken yalnızca kilit görünür, notların başlığı da sayısı da gizlidir, <b>Tüm notlar</b>’da çıkmaz. Açıkken 5 dakika dokunmazsanız kendiliğinden kilitlenir; kilit ikonuyla siz de kilitleyebilirsiniz, anahtar ikonu şifreyi değiştirir, açık kilit şifreyi kaldırır. Notlar senkronda ve yedekte de şifreli taşınır. Şifre kısaysa tahmin edilebilir, uzun bir şifre daha güvenlidir. Unutursanız notlar geri getirilemez; kurtarma kodu yoktur.'],
@@ -2829,7 +2833,11 @@ syncNote:'Bir kez bağlanın, gerisini Defter halleder: notlarınız Drive’ın
       ['Üç nokta: taşımak','Notun solundaki üç noktalı tutamak yalnızca taşımak içindir. Tutamaçtan <b>sürükleyerek</b> notu üstteki kategorilerden birine bırakırsınız, taşınmış olur. Sürüklerken tutamacı çöp ikonuna bırakırsanız not çöpe gider.'],
       ['Çöp','Yeni not kutusunun sağındaki çöp ikonuna dokununca silinen notlar açılır. Bir notu kategoriye sürükleyerek geri koyarsınız, notun yanındaki çöp ikonuyla kalıcı silersiniz, <b>Çöpü boşaltın</b> düğmesi hepsini siler. Çöpte sayaç yoktur; burası serbest alan.'],
       ['Arşiv: kenara konan görevler','Bir görevi sayfadan tutup alttaki defter simgesine bırakırsanız ya da satır menüsündeki <b>saat ikonuna</b> basarsanız <b>Arşiv</b> sekmesine gider; alt maddeleri ve notuyla birlikte bekler. Arşivdeki bir satırın yazısına ya da not ikonuna dokunarak notunu açar, düzenlersiniz; kilitli değildir. Aynı liste Ayarlar\u2019daki <b>Arşiv</b> düğmesinde de açılır. Sayaç yoktur. İstediğinizde <b>Geri koyun</b> düğmesiyle bugüne ya da başka bir sayfaya döndürürsünüz.'],
-      ['Link arşivi','Zamansız Notlar’ın üstündeki üçüncü kutu <b>Link arşivi</b>dir: izlenecek videolar, dinlenecek müzikler, dönüp bakılacak sayfalar için. Linki <b>Yapıştırın</b> alanına yapıştırın (aynı anda birçok link de olur); alanda kaç linkiniz olduğu yazar. YouTube, Spotify, SoundCloud, Vimeo ve TikTok linklerinin başlığı kendiliğinden gelir. Linkleri <b>+</b> ile grup açıp gruplara ayırabilir, satırı basılı tutup gruba sürükleyebilirsiniz; YouTube, Müzik, Web sekmeleri platforma göre süzer. Kutucuk izlendi işaretidir, <b>Sadece izlenmeyenler</b> izlediklerinizi gizler. Birden fazla arşiv açabilirsiniz: arşiv adları şeritte yan yana durur, kalabalıklaşınca şerit kaydırılır. İsterseniz arşive parola koyarsınız.']
+      ['Link arşivi','Zamansız Notlar’ın üstündeki üçüncü kutu <b>Link arşivi</b>dir: izlenecek videolar, dinlenecek müzikler, dönüp bakılacak sayfalar için. Linki <b>Yapıştırın</b> alanına yapıştırın (aynı anda birçok link de olur); alanda kaç linkiniz olduğu yazar. YouTube, Spotify, SoundCloud, Vimeo ve TikTok linklerinin başlığı kendiliğinden gelir. Linkleri <b>+</b> ile grup açıp gruplara ayırabilir, satırı basılı tutup gruba sürükleyebilirsiniz; YouTube, Müzik, Web sekmeleri platforma göre süzer. Kutucuk izlendi işaretidir, <b>Sadece izlenmeyenler</b> izlediklerinizi gizler. Birden fazla arşiv açabilirsiniz: arşiv adları şeritte yan yana durur, kalabalıklaşınca şerit kaydırılır. İsterseniz arşive parola koyarsınız.'],
+      ['Projeler','Projeler, Zamansız Notlar’ın yanında durur: üstteki sekmeden ya da sağa sola kaydırarak geçersiniz. Proje, adım adım ilerleyen uzun soluklu iş içindir. <b>+ Yeni proje</b> bir proje açar; ona ad verir, maddelerle doldurursunuz. Liste her projeyi ilerlemesiyle gösterir; birine dokunup açar, görünümü liste ile kart arasında değiştirirsiniz. Panelde ve üst barda da bir Projeler simgesi vardır.'],
+      ['Adım, madde ve tablo','Projenin içinde <b>+ Madde</b> satır ekler, <b>Adım ekleyin</b> satırları gruplayan bir başlık açar; bir satırı alt madde yapabilir, tekrar dışarı alabilirsiniz. <b>Tablo ekleyin</b> projeye bir tablo koyar. Bir satırı ya da adımı tutamacından tutup sürükleyerek yerine bırakırsınız. Görev olmayan düşünceler “Akla gelenler” alanına yazılır.'],
+      ['Tarih ve ilerleme','Bir maddeye tarih verirseniz madde o günün sayfasında, o günün listesinde de görünür; projeye de tarih verebilirsiniz (× ile kaldırılır). Henüz bir güne konmamış projede “Hatırlatıcı veya tekrar” satırı vardır: seçince proje önce bugüne konur. İşaretlediğiniz maddeler başlıktaki ilerlemeyi doldurur.'],
+      ['Arşiv, silme, nota ya da projeye çevirme','Projeler listesinde bir projeyi basılı tutup sürüklediğinizde altta yan yana <b>Arşivleyin</b> ve <b>Silin</b> alanları çıkar; silme “Geri alın” ile döner. Arşivlenenler Arşiv’de bekler, “Arşivden çıkarın” ile döner. <b>Nota çevirin</b> projeyi adımları ve notuyla normal nota, <b>Projeye çevirin</b> bir notu projeye dönüştürür. <b>Çoğaltın</b> adımları, notu ve görselleri de kopyalar; <b>Metin olarak kopyalayın</b> tüm projeyi panoya alır.']
     ],
     
     tourNext:'İleri',tourBack:'Geri',tourSkip:'Atlayın',tourDone:'Bitti',tourAgain:'Turu yeniden gösterin',tourMore:'Tura başlayın',tourHint:'Her bölümün kendi öğreticisi var; hangi bölümdeyseniz o açılır.',liteMode:'Rafine mod',mailT:'Mektuplar',mailSoon:'yakında',mailOnToast:'Mektuplar açık. Henüz bağlantı yok.',mailOffToast:'Mektuplar kapalı.',tourOf:'{n} / {m}',
@@ -2969,16 +2977,17 @@ syncNote:'Connect once and Defter does the rest: your notes are saved in a hidde
     aboutIntro:'Yarın Defteri (Tomorrow\u2019s Notebook) came about to perceive and manage time and days better. If you know what scattered attention is like, you know that what is out of sight might as well not exist.\nThat is why, in Yarın Defteri, you can see one entry from within a day, a week, a month, and a year or several years. So you don\u2019t forget it. And because you can postpone it easily, it doesn\u2019t create stress.\nThe day, week, month, year and 10-year pages look at the same work from different scales. Not every task has to fit into a day; leave a task you don\u2019t know when to do in \u201cthis week\u201d, \u201cthis month\u201d or \u201cthis year\u201d, and move it to a day when its time comes. You spread work across time instead of squeezing today.\nEverything works by dragging: move a task to another time, or drop it on the notebook icon to archive it. Ideas and things to remember that have no time attached wait in quick notes and Timeless Notes.',
     howTitle:'How to use',backExit:'Press back again to exit',advTitle:'Beta',delAskT:'Delete this?',delAskSoft:'The line moves to the Trash and stays there for 30 days; you can get it back from the Trash.\nIf you want to keep it for good, don\u2019t delete it, archive it: archived lines leave the pages but are not lost.',delAskHard:'This line is deleted without going to the Trash. Right after, \u201cundo\u201d brings it back.',delGo:'Delete',decSw:'10-year plan',decSub:'{u}/{m} turned off',decAskT:'Turn off the 10-year plan?',decAskB:'You can turn this plan off up to {m} times. This is turn-off number {n}; {r} left after this.\nYour notes are not deleted, they just stay out of sight. Turn the plan back on and they all return.',decAskLast:'This is your last turn-off. After it you can turn the plan on again, but not off.\nYour notes are not deleted, they just stay out of sight.',decAskGo:'Turn off',decLocked:'You can turn the 10-year plan off up to 3 times; none left.',selbarT:'Format bar',tbarT:'Top time bar',selbarOn:'Format bar: on',selbarOff:'Format bar: off',liteGo:'Switch to Refined mode',liteOff:'Back to the normal mode',
     helpIntro:'Tomorrow\u2019s Notebook fills the gaps a paper notebook leaves: write, tick things off, and leave what you could not finish for tomorrow. The day, week, month, year and 10-year pages are connected; a task with no date goes into a wider span and moves to a day when its time comes.',
-    helpTabs:['Notebook','Quick notes','Timeless Notes'],
+    helpTabs:['Notebook','Panel','Timeless Notes / Projects'],
     helpPin:[
-      ['What a quick note is','The hourglass-icon button at the top opens a throwaway space that is not tied to any day: a phone number, a shopping list, a sentence that just came to mind. It saves as you type. You can keep up to 10 quick notes.'],
+      ['The panel','Tap the round <b>panel</b> icon with the half sun and it opens as a strip. Quick notes (the hourglass), search, projects and timeless notes live inside it; reminders can sit in the panel or float on their own. You choose where each icon sits with the cog at the end of the panel (<b>Top bar and panel</b>): in the top bar, on either side of the date, in the panel, as the floating icon, or hidden. When the panel is the floating icon, drag it close to a place in the top bar and it settles there like a magnet. Press and hold the docked panel icon (on a computer, just drag it) to pull it out of the bar: it floats again, or settles into another place if you let go near the bar. If you move the Timeless Notes icon to the panel or the top bar, the ∞ button in the bottom bar goes away, so the icon never shows twice.'],
+      ['What a quick note is','The hourglass-icon button in the panel opens a throwaway space that is not tied to any day: a phone number, a shopping list, a sentence that just came to mind. It saves as you type. You can keep up to 10 quick notes.'],
       ['Title and text','Each quick note has a small <b>Title</b> field at the top, filled in only if you like. What you write below is the note itself; <b>\u2610</b> adds lines with checkboxes. <b>+ New</b> opens another quick note. The trash icon sits at the right of the title. The <b>moon icon</b> at the top makes the quick note dark so it does not glare at night; when the app is in dark theme the quick note already opens dark, and the <b>sun icon</b> turns it yellow again.'],
       ['Moving between quick notes','They stack on top of each other. Swipe left or right, tap the edge of the next one, or tap the dots at the bottom. <b>Hold a dot</b> to see that quick note\u2019s title; inactive dots are faded.'],
       ['Move to a day or to Timeless Notes','The icons at the bottom move a quick note elsewhere. The <b>arrow with the sunny page</b> sends the whole quick note to today\u2019s page: the title becomes the task, what you wrote below becomes the task\u2019s note, and lines marked with \u2610 become the note\u2019s list items. If the title is empty, the first line becomes the task. The <b>arrow with the notebook</b> sends it to Timeless Notes; if you have several categories you choose which one.'],
       ['Trash','The trash icon deletes a quick note, but it does not vanish at once: open the <b>Trash</b> view with the trash icon at the top. There <b>Put back</b> restores a quick note, the trash icon on its row removes it for good, and <b>Empty trash</b> clears everything (tap twice to be sure).']
     ],
     helpNb:[
-      ['What Timeless Notes is','The notebook icon at the right of the bottom bar opens Timeless Notes. It is not a task area but a place to remember: like a journal or an idea book. It is tied to no day, nothing is counted, nothing has to get done. If you like, you can link a note to the calendar: use the calendar icon when the note is open, or hold the note and drag it onto “Today / This week / This month / This year” below. The calendar item and the note stay the same text: change one and the other follows; say “Unlink” if you do not want that.'],
+      ['What Timeless Notes is','The ∞ icon at the right of the bottom bar (or wherever you moved it: the panel or the top bar) opens Timeless Notes. It is not a task area but a place to remember: like a journal or an idea book. It is tied to no day, nothing is counted, nothing has to get done. If you like, you can link a note to the calendar: use the calendar icon when the note is open, or hold the note and drag it onto “Today / This week / This month / This year” below. The calendar item and the note stay the same text: change one and the other follows; say “Unlink” if you do not want that.'],
       ['Writing a note','Type in the box at the top and press <b>Enter</b> to save (Shift+Enter for a new line). If you wrote something and did not save it, it stays in the box even when you tap elsewhere, until you save or delete it.'],
       ['Categories','The <b>stacked-layers icon</b> shows every note together; <b>Untagged notes</b> shows notes that are not in a category yet. <b>+</b> makes your own categories (up to 12); with a category selected, small icons appear below the notes: the <b>pencil</b> renames, the <b>trash</b> deletes the category; long-press a category and drag it to reorder. When a category is deleted its notes return to Untagged notes. On the category list and on the Projects page you can <b>swipe left or right</b> to move between Timeless Notes and Projects; keep swiping the same way and they loop. Inside an open category, swiping moves between categories.'],
       ['Locked category','With a category selected, a <b>lock icon</b> appears below the notes; tap it to set a password. A category you encrypt can be used like a diary: while locked only a lock shows, the note titles and the count are hidden, and its notes do not appear in <b>All notes</b>. It locks itself after 5 minutes without a touch, and the lock icon locks it yourself; the key icon changes the password, the open lock removes it. Notes also travel encrypted in sync and backups. A short password can be guessed, a long one is safer. If you forget it the notes cannot be recovered; there is no recovery code.'],
@@ -2987,7 +2996,11 @@ syncNote:'Connect once and Defter does the rest: your notes are saved in a hidde
       ['Three dots: moving','The three-dot handle at the left of a note is only for moving. <b>Drag</b> it onto one of the categories above to move the note there, or onto the trash icon to delete it.'],
       ['Trash','Tap the trash icon at the right of the new-note box to open deleted notes. Drag a note onto a category to put it back, use the trash icon next to a note to delete it forever, or <b>Empty trash</b> to clear all. The trash has no counter; this is a free space.'],
       ['Archive: tasks set aside','Hold a task and drop it on the notebook icon at the bottom, or tap the <b>clock icon</b> in its menu, and it goes to the <b>Archive</b> tab, waiting with its sub-items and note. Tap an archived line\u2019s text or its note icon to open and edit its note; nothing is locked. The same list opens from <b>Archive</b> in Settings. There is no counter. <b>Put back</b> returns it to today or any other page when you want.'],
-      ['Link archive','The third box above Timeless Notes is the <b>Link archive</b>: videos to watch, music to hear, pages to come back to. Paste a link into the <b>Paste</b> field (several at once also works); the field tells you how many links you have. Titles of YouTube, Spotify, SoundCloud, Vimeo and TikTok links come in by themselves. Open groups with <b>+</b> to sort your links, then hold a row and drag it onto a group; the YouTube, Music, Web tabs filter by platform. The box marks a link as watched, and <b>Unwatched only</b> hides what you have seen. You can keep several archives: their names sit side by side in a strip that scrolls when it gets crowded. If you like, protect an archive with a password.']
+      ['Link archive','The third box above Timeless Notes is the <b>Link archive</b>: videos to watch, music to hear, pages to come back to. Paste a link into the <b>Paste</b> field (several at once also works); the field tells you how many links you have. Titles of YouTube, Spotify, SoundCloud, Vimeo and TikTok links come in by themselves. Open groups with <b>+</b> to sort your links, then hold a row and drag it onto a group; the YouTube, Music, Web tabs filter by platform. The box marks a link as watched, and <b>Unwatched only</b> hides what you have seen. You can keep several archives: their names sit side by side in a strip that scrolls when it gets crowded. If you like, protect an archive with a password.'],
+      ['Projects','Projects sit next to Timeless Notes: use the tab at the top or swipe left or right to switch. A project is for long-running work that moves forward step by step. <b>+ New project</b> opens one; give it a name and fill it with items. The list shows each project with its progress; tap one to open it, or switch the view between list and cards. There is a Projects icon in the panel and the top bar too.'],
+      ['Steps, items and tables','Inside a project, <b>+ Item</b> adds a line, <b>Add a step</b> adds a heading that groups lines, and a line can be made a sub-item (and moved back out). <b>Add table</b> puts a table in the project. Hold the grip of a line or a step to drag it into place. Ideas that are not tasks go into the notes field.'],
+      ['Dates and progress','Give an item a date and it also shows on that day\u2019s page, in that day\u2019s list; the project itself can get a date too (remove it with the \u00d7). A project that has no day yet has a \u201cReminder or repeat\u201d line: choose it and the project is placed on today first. Ticked items fill the progress shown in the title.'],
+      ['Archive, delete, note or project','Hold a project in the Projects list and drag it: <b>Archive</b> and <b>Delete</b> areas appear side by side at the bottom (delete can be undone with Undo). Archived projects wait in the Archive and come back with Restore. <b>Make it a note</b> turns a project, with its steps and note, into a normal note; a note becomes a project with <b>Make it a project</b>. Duplicate copies the steps, note and images too, and Copy as text puts the whole project on the clipboard.']
     ],
     
     tourNext:'Next',tourBack:'Back',tourSkip:'Skip',tourDone:'Done',tourAgain:'Show the tour again',tourMore:'Start the tour',tourHint:'Each view has its own tutorial; the one you are in opens.',liteMode:'Refined mode',mailT:'Letters',mailSoon:'soon',mailOnToast:'Letters on. No connection yet.',mailOffToast:'Letters off.',tourOf:'{n} / {m}',
@@ -6406,6 +6419,38 @@ var BARS={
     note:'Each icon can sit in the top bar, in the panel, as the floating icon or nowhere. Only one can float (drag it wherever you like). Each side of the top bar holds at most 3 icons. Settings always stays reachable. There are also two places on each side of the date, for icons your thumb rarely needs, so the bottom row stays lighter. Letters and Sync show once that feature is on. Tapping the panel icon opens the icons of the “Panel” group as a strip over the date. The panel icon takes one place on its side of the top bar and can sit left or right. Press and drag an icon to reorder it or drop it somewhere else; each side of the top bar has three places, so a single icon can sit in any of them; a place you leave empty stays empty, so an icon in the second place stays in the second place, and the panel icon can be placed the same way. Choose “Floating” to make the panel icon the one floating icon (drag it anywhere); the strip then opens beside it, so you can move everything into a single floating panel. Choose “Bottom” for the icon row and the icons move to thumb height, right above the tab bar; it works the same on a computer. With the icon row at the bottom, the panel opens over its own pill like a lid and the icons beside it stay where they are.'}
 };
 function BSt(k){return BARS[S.lang==='en'?'en':'tr'][k]}
+function barMove(B,id,to,idx){
+      var nb={l:B.l.slice(),r:B.r.slice(),p:B.p.slice(),f:B.f,a:B.a.slice(),b:B.b.slice()};
+      ['l','r'].forEach(function(k){var i=nb[k].indexOf(id);if(i>=0)nb[k][i]='_'});
+      ['a','b'].forEach(function(k){var i=nb[k].indexOf(id);if(i>=0)nb[k][i]=null});
+      var ip=nb.p.indexOf(id);if(ip>=0)nb.p.splice(ip,1);
+      if(nb.f===id){nb.f=null;if(id==='pn'&&to!=='f')nb.f=(nb.l.concat(nb.r,nb.p).indexOf('rm')>=0)?null:'rm'}
+      if(to==='f'){if(nb.f&&nb.f!==id&&nb.f!=='pn')nb.p.push(nb.f);nb.f=id}
+      else if(to==='a'||to==='b'){
+        /* two places beside the date (a: outer first, b: outer = the second one); an icon already there steps to the other place or, if that is taken, to the panel */
+        var ds=nb[to],ord=to==='a'?[0,1]:[1,0],dk=idx;
+        if(idx===Infinity){dk=ord[0];for(var di=0;di<2;di++){if(!ds[ord[di]]){dk=ord[di];break}}}
+        dk=dk===1?1:0;
+        if(ds[dk]&&ds[dk]!==id){var ok2=1-dk;if(!ds[ok2])ds[ok2]=ds[dk];else nb.p.push(ds[dk])}
+        ds[dk]=id;
+      }
+      else if(to==='p')nb.p.splice(Math.min(idx,nb.p.length),0,id);
+      else if(to==='l'||to==='r'){
+        /* three places per side: put it in the chosen one; whatever sits there moves to the nearest free one */
+        var S2=[0,1,2].map(function(i){var v=nb[to][i];return v&&v!=='_'?v:null});
+        var k=idx;
+        if(idx===Infinity){k=S2.indexOf(null);if(k<0)k=2}
+        if(S2[k]===null)S2[k]=id;
+        else{
+          var fr=-1,d;for(d=1;d<3&&fr<0;d++){if(k+d<3&&S2[k+d]===null)fr=k+d;else if(k-d>=0&&S2[k-d]===null)fr=k-d}
+          if(fr>=0){S2[fr]=S2[k];S2[k]=id}
+          else{var vi=k;if(S2[k]==='gear'){vi=(k+1<3&&S2[k+1]!=='gear')?k+1:k-1}nb.p.push(S2[vi]);S2[vi]=null;if(S2[k]===null)S2[k]=id;else S2[vi]=id}
+        }
+        nb[to]=S2.map(function(v){return v===null?'_':v});
+      }
+      ['l','r'].forEach(function(k){if(nb[k].every(function(v){return v==='_'}))nb[k]=[]});
+      return nb;
+}
 function barClean(b){
   if(!b||typeof b!=='object'||Array.isArray(b))return null;
   var o={l:[],r:[],p:[],a:null,b:null},ok=['pin','jr','search','mk','sync','rm','nb','pj','gear'];/* no outer vars here: this runs while the saved state loads */
@@ -6560,9 +6605,96 @@ function spPend(id){return id==='rm'?rmPending().length>0:id==='mk'?!!(mkBtnEl&&
 function pnIcon(){
   return '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path class="pnsun" d="M7.1 10.2a4.9 4.9 0 0 1 9.8 0z" fill="currentColor" stroke="none"/><path d="M4.2 13.2H19.8"/><path d="M6.2 16.2H17.8" opacity=".6"/><path d="M8.6 19.2H15.4" opacity=".32"/></svg>';
 }
+/* magnet: a floating panel icon settles into the nearest place of the top bar when it comes close, and a docked one can be pulled out again */
+var pnMagEl=null,pnSkip=false,pnRmHeld=false;/* pnRmHeld: the reminder bubble was floating until the panel icon was pulled out and took its place; it floats again when the panel icon settles back */
+function pnSlots(){
+  var out=[];
+  ['l','r'].forEach(function(side){
+    var el=document.querySelector('#page .nav .nslot.'+side);if(!el)return;
+    var cs=getComputedStyle(el);if(cs.display==='none')return;
+    var r=el.getBoundingClientRect();if(r.width<2||r.height<2)return;
+    var w=0;[].forEach.call(el.children,function(c){if(!c.hidden&&c.offsetWidth&&!c.classList.contains('spstrip')&&c.offsetWidth>w)w=c.offsetWidth});
+    w=Math.min(48,Math.max(24,w||36));
+    var gap=parseFloat(cs.columnGap)||0,pl=parseFloat(cs.paddingLeft)||0,pr=parseFloat(cs.paddingRight)||0,cy=r.top+r.height/2;
+    for(var i=0;i<3;i++){
+      var x=side==='l'?r.left+pl+i*(w+gap)+w/2:r.right-pr-(2-i)*(w+gap)-w/2;
+      out.push({side:side,idx:i,x:x,y:cy,w:w});
+    }
+  });
+  return out;
+}
+function pnSlotNear(x,y){
+  var best=null,bd=50;
+  pnSlots().forEach(function(s){var d=Math.hypot(s.x-x,s.y-y);if(d<=bd){bd=d;best=s}});
+  return best;
+}
+function pnMagShow(s){
+  if(!s){if(pnMagEl)pnMagEl.hidden=true;return}
+  if(!pnMagEl){pnMagEl=h('div',{class:'pnmag','aria-hidden':'true'});document.body.appendChild(pnMagEl)}
+  var z=Math.round(Math.max(34,s.w)+4);
+  pnMagEl.hidden=false;pnMagEl.style.width=pnMagEl.style.height=z+'px';pnMagEl.style.left=Math.round(s.x-z/2)+'px';pnMagEl.style.top=Math.round(s.y-z/2)+'px';
+}
+function pnApply(nb){
+  if(nb.l.indexOf('pn')>=0)S.panelSide='l';else if(nb.r.indexOf('pn')>=0)S.panelSide='r';
+  S.bar=nb;persist();buildTabs();render();spUpdate();
+}
+function pnDockTo(side,idx){
+  var B=barGet(true),nb=barMove(B,'pn',side,idx);
+  if(pnRmHeld&&!nb.f&&nb.p.indexOf('rm')>=0){nb.p.splice(nb.p.indexOf('rm'),1);nb.f='rm';S.rmPos=null}
+  else if(B.f==='pn'&&nb.f==='rm')S.rmPos=null;/* the reminder bubble comes back to its own default place, not on top of the icon that just settled */
+  pnRmHeld=false;
+  pnApply(nb);
+}
+function pnFloatAt(x,y){
+  var vw=window.innerWidth,vh=window.innerHeight,c=rmClamp(x-RM_SZ/2,y-RM_SZ/2);
+  S.rmPos={x:c.x/Math.max(1,vw-RM_SZ),y:c.y/Math.max(1,vh-RM_SZ)};
+  var B=barGet(true);pnRmHeld=(B.f==='rm');
+  pnApply(barMove(B,'pn','f',0));
+}
+/* press and hold (a finger) or drag (a mouse) the docked panel icon: it follows the pointer, settles into a place when let go close to one, otherwise floats where it was dropped */
+function pnPullWire(b){
+  var st=null,ghost=null;
+  function done(){
+    if(st&&st.tm)clearTimeout(st.tm);
+    if(ghost&&ghost.parentNode)ghost.parentNode.removeChild(ghost);ghost=null;
+    b.classList.remove('pnarm','pnlift');pnMagShow(null);st=null;
+  }
+  b.addEventListener('pointerdown',function(e){
+    if(e.button>0||spFloat())return;
+    st={id:e.pointerId,sx:e.clientX,sy:e.clientY,on:false,touch:e.pointerType!=='mouse',armed:false,tm:0,x:e.clientX,y:e.clientY};
+    if(st.touch){var s0=st;s0.tm=setTimeout(function(){if(st!==s0)return;s0.armed=true;b.classList.add('pnarm');try{navigator.vibrate&&navigator.vibrate(12)}catch(_){}},380)}
+    try{b.setPointerCapture(e.pointerId)}catch(_){}
+  });
+  b.addEventListener('pointermove',function(e){
+    if(!st||e.pointerId!==st.id)return;
+    var dx=e.clientX-st.sx,dy=e.clientY-st.sy;
+    if(!st.on){
+      if(st.touch&&!st.armed){if(Math.abs(dx)+Math.abs(dy)>10){clearTimeout(st.tm);st=null}return}
+      if(Math.abs(dx)+Math.abs(dy)<8)return;
+      st.on=true;if(spOpen)spClose();spNoH=true;
+      ghost=h('div',{class:'pnghost','aria-hidden':'true',html:pnIcon()});document.body.appendChild(ghost);b.classList.add('pnlift');
+    }
+    var sn=pnSlotNear(e.clientX,e.clientY);st.snap=sn;pnMagShow(sn);
+    var cx=sn?sn.x:e.clientX,cy=sn?sn.y:e.clientY;
+    ghost.style.left=Math.round(cx-23)+'px';ghost.style.top=Math.round(cy-23)+'px';
+    st.x=e.clientX;st.y=e.clientY;e.preventDefault();
+  });
+  function end(e,cancel){
+    if(!st||e.pointerId!==st.id)return;
+    var on=st.on,sn=st.snap,x=st.x,y=st.y;done();
+    if(!on)return;
+    pnSkip=true;setTimeout(function(){pnSkip=false},120);
+    if(cancel)return;
+    if(sn)pnDockTo(sn.side,sn.idx);else pnFloatAt(x,y);
+  }
+  b.addEventListener('pointerup',function(e){end(e,false)});
+  b.addEventListener('pointercancel',function(e){end(e,true)});
+  b.addEventListener('contextmenu',function(e){e.preventDefault()});
+}
 function pnBtnGet(){
   if(!pnBtn){
-    pnBtn=h('button',{class:'gear pnbtn',id:'pnBtn',type:'button',hidden:true,'aria-expanded':'false',onclick:spToggle});
+    pnBtn=h('button',{class:'gear pnbtn',id:'pnBtn',type:'button',hidden:true,'aria-expanded':'false',onclick:function(){if(pnSkip)return;spToggle()}});
+    pnPullWire(pnBtn);
     pnBtn.addEventListener('pointerenter',spHoverIn);pnBtn.addEventListener('pointerleave',function(e){spNoH=false;spHoverOut(e)});
     document.addEventListener('pointerdown',function(e){
       if(!spOpen)return;
@@ -6771,38 +6903,7 @@ function barSetNodes(){
     var B=barGet(true),els=barEls();
     var hid=BAR_IDS.filter(function(id){return B.l.indexOf(id)<0&&B.r.indexOf(id)<0&&B.p.indexOf(id)<0&&B.f!==id&&B.a.indexOf(id)<0&&B.b.indexOf(id)<0});
     function icon(id){return id==='pn'?pnIcon():(id==='sync'?SYNC_I:els[id].innerHTML)}
-    function applyMove(id,to,idx){
-      var nb=copy(B);
-      ['l','r'].forEach(function(k){var i=nb[k].indexOf(id);if(i>=0)nb[k][i]='_'});
-      ['a','b'].forEach(function(k){var i=nb[k].indexOf(id);if(i>=0)nb[k][i]=null});
-      var ip=nb.p.indexOf(id);if(ip>=0)nb.p.splice(ip,1);
-      if(nb.f===id){nb.f=null;if(id==='pn'&&to!=='f')nb.f=(nb.l.concat(nb.r,nb.p).indexOf('rm')>=0)?null:'rm'}
-      if(to==='f'){if(nb.f&&nb.f!==id&&nb.f!=='pn')nb.p.push(nb.f);nb.f=id}
-      else if(to==='a'||to==='b'){
-        /* two places beside the date (a: outer first, b: outer = the second one); an icon already there steps to the other place or, if that is taken, to the panel */
-        var ds=nb[to],ord=to==='a'?[0,1]:[1,0],dk=idx;
-        if(idx===Infinity){dk=ord[0];for(var di=0;di<2;di++){if(!ds[ord[di]]){dk=ord[di];break}}}
-        dk=dk===1?1:0;
-        if(ds[dk]&&ds[dk]!==id){var ok2=1-dk;if(!ds[ok2])ds[ok2]=ds[dk];else nb.p.push(ds[dk])}
-        ds[dk]=id;
-      }
-      else if(to==='p')nb.p.splice(Math.min(idx,nb.p.length),0,id);
-      else if(to==='l'||to==='r'){
-        /* three places per side: put it in the chosen one; whatever sits there moves to the nearest free one */
-        var S2=[0,1,2].map(function(i){var v=nb[to][i];return v&&v!=='_'?v:null});
-        var k=idx;
-        if(idx===Infinity){k=S2.indexOf(null);if(k<0)k=2}
-        if(S2[k]===null)S2[k]=id;
-        else{
-          var fr=-1,d;for(d=1;d<3&&fr<0;d++){if(k+d<3&&S2[k+d]===null)fr=k+d;else if(k-d>=0&&S2[k-d]===null)fr=k-d}
-          if(fr>=0){S2[fr]=S2[k];S2[k]=id}
-          else{var vi=k;if(S2[k]==='gear'){vi=(k+1<3&&S2[k+1]!=='gear')?k+1:k-1}nb.p.push(S2[vi]);S2[vi]=null;if(S2[k]===null)S2[k]=id;else S2[vi]=id}
-        }
-        nb[to]=S2.map(function(v){return v===null?'_':v});
-      }
-      ['l','r'].forEach(function(k){if(nb[k].every(function(v){return v==='_'}))nb[k]=[]});
-      return nb;
-    }
+    function applyMove(id,to,idx){return barMove(B,id,to,idx)}
     function okTo(id,to,from){
       if(to==='x'&&id==='gear')return false;
       if(id==='pn'&&(to==='p'||to==='x'||to==='a'||to==='b'))return false;
@@ -10590,11 +10691,14 @@ function rmBtnEl(){
       var dx=e.clientX-rmDrag.sx,dy=e.clientY-rmDrag.sy;
       if(!rmDrag.moved&&(rmDrag.touch&&!rmDrag.armed||Math.abs(dx)+Math.abs(dy)<8))return;
       rmDrag.moved=true;b.classList.add('drag');if(spOpen&&b._fl==='pn')spClose();
-      var c=rmClamp(rmDrag.ox+dx,rmDrag.oy+dy);b.style.left=c.x+'px';b.style.top=c.y+'px';e.preventDefault();
+      var c=rmClamp(rmDrag.ox+dx,rmDrag.oy+dy);
+      if(b._fl==='pn'){var sn=pnSlotNear(c.x+RM_SZ/2,c.y+RM_SZ/2);rmDrag.snap=sn;pnMagShow(sn);if(sn)c={x:sn.x-RM_SZ/2,y:sn.y-RM_SZ/2}}
+      b.style.left=c.x+'px';b.style.top=c.y+'px';e.preventDefault();
     });
     function end(e){
       if(!rmDrag||e.pointerId!==rmDrag.id)return;
-      var mv=rmDrag.moved,held=rmDrag.armed;clearTimeout(rmDrag.tm);rmDrag=null;b.classList.remove('drag');
+      var mv=rmDrag.moved,held=rmDrag.armed,sn=rmDrag.snap;clearTimeout(rmDrag.tm);rmDrag=null;b.classList.remove('drag');pnMagShow(null);
+      if(mv&&sn&&b._fl==='pn'&&e.type==='pointerup'){rmSkip=true;setTimeout(function(){rmSkip=false},80);pnDockTo(sn.side,sn.idx);return}
       if(mv){rmSavePos();rmSkip=true;setTimeout(function(){rmSkip=false},80)}
       else if(held){rmSkip=true;setTimeout(function(){rmSkip=false},80)}
     }
@@ -13880,12 +13984,14 @@ function demoNbFold(){return dmBox([dmNbRow(T.dm.nbLong,{fold:true}),dmNbRow(T.d
 function demoNbGrip(){return dmBox([dmNbRow(T.dm.nbTx,{})])}
 var HELP_DEMO={
   '0:0':demoWrite,'0:1':demoBoxes,'0:2':function(){return dmTabs(false)},'0:3':demoDay,'0:4':demoWeek,'0:5':demoMonth,'0:6':demoYear,'0:7':demoMove,'0:8':demoNote,'0:9':demoWx2,'0:10':demoSettings,
-  '1:0':demoPin0,'1:1':demoPin,'1:2':demoPin2,'1:3':demoPin3,'1:4':demoTrash,
+  '1:1':demoPin0,'1:2':demoPin,'1:3':demoPin2,'1:4':demoPin3,'1:5':demoTrash,
   '2:0':function(){return dmTabs(true)},'2:1':demoNbAdd,'2:2':demoNbTabs,'2:3':demoNbLock,'2:4':demoNbImg,'2:5':demoNbFold,'2:6':demoNbGrip,'2:7':demoTrash,'2:8':demoArch
 };
 var UPD={
 tr:[
 ['Son güncellemeler',[
+['Panel simgesi mıknatıs gibi','Yüzen panel simgesini üst barın bir yerine yaklaştırınca oraya oturur; basılı tutup çekince yeniden yüzer.'],
+['Nasıl kullanılır güncellendi','Hızlı notlar sekmesi Panel oldu; Zamansız Notlar sekmesinde artık Projeler de anlatılıyor.'],
 ['Zamansız Notlar simgesi tek yerde','Simgeyi üst bara ya da panele taşıdığınızda alttaki ∞ düğmesi kalkar; simge iki kez görünmez. Gizlerseniz ya da Sıfırlarsanız ∞ geri gelir.'],
 ['Boş bir defterle başlarsınız','İlk açılışta örnek içerik eklenmiyor; temiz bir defter sizi karşılar. İsterseniz Ayarlar › Hakkında’dan örnekleri sonradan ekleyebilirsiniz.'],
 ['yarindefteri.com adresine taşındık','Yarın Defteri artık yarindefteri.com adresinde. Drive eşitlemesi açıksa aynı Google hesabıyla bağlandığınızda verileriniz yeni adreste de gelir.'],
@@ -13948,6 +14054,8 @@ tr:[
 ],
 en:[
 ['Latest updates',[
+['Panel icon like a magnet','Bring the floating panel icon near a place in the top bar and it settles there; press and hold to pull it out and float it again.'],
+['How to use updated','The Quick notes tab is now Panel; the Timeless Notes tab now covers Projects too.'],
 ['Timeless Notes icon in one place','When you move the icon to the top bar or the panel, the ∞ button in the bottom bar goes away, so it never shows twice. Hide it or Reset and ∞ comes back.'],
 ['You start with an empty notebook','No example content is added on first launch; a clean notebook greets you. You can still add the examples later from Settings › About.'],
 ['Now at yarindefteri.com','Yarın Defteri now lives at yarindefteri.com. If Drive sync is on, your data comes along when you connect with the same Google account.'],
@@ -14038,7 +14146,7 @@ function openInstall(back){
   p.appendChild(ol);
   showSheet(p,true);
 }
-var UPD_IC=[['nbd','add','upd','nbd','tbr','cal','pin','ent','arch','pjd','play','rep','tbr','rtn','rtn','jr','srch','lock','cal','play','upd','set','pjd','pjd','set','cal','cal','lock','nbd','add','nbd','cld','cal','arch','sy','sy','ent','arch','set','add','rep','pin','rep','rm','rm','bub','rpn','tbl','upd'],['rep','arch','img','nbd','set','trash',null]];
+var UPD_IC=[['pin','upd','nbd','add','upd','nbd','tbr','cal','pin','ent','arch','pjd','play','rep','tbr','rtn','rtn','jr','srch','lock','cal','play','upd','set','pjd','pjd','set','cal','cal','lock','nbd','add','nbd','cld','cal','arch','sy','sy','ent','arch','set','add','rep','pin','rep','rm','rm','bub','rpn','tbl','upd'],['rep','arch','img','nbd','set','trash',null]];
 function upIc(k){
   var G=function(d){return '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+d+'</svg>'};
   return {tbr:'<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="9.5" width="18" height="5" rx="2.5"/><path d="M6.5 12h5"/></svg>',rtn:RT_I,add:'<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M12 8v6M9 11h6"/></svg>',pin:NOTE,sy:SYNC_I,dec:DEC_I,ent:ENT_I,rm:ALARM_I,bub:ALARM_I,rpn:REP_I,rep:REP_I,arch:ARCH_I,img:IMG_I,nbd:NB_I,trash:TRASH_I,cal:CAL_I,cld:wxIcon('part',20),
@@ -14184,6 +14292,7 @@ function openHelp(){
   ];
   var cols=h('div',{class:'hcols'});
   var HI_PIN=[
+    pnIcon(),
     G('<path d="M5 4.5h14v9.5l-5.5 5.5H5z"/><path d="M13.5 19.5V14H19"/><g transform="translate(11.4 10.6) scale(.5) translate(-12 -12)" stroke-width="3.4"><path d="M6.5 3.5h11M6.5 20.5h11"/><path d="M8 3.5v3.8L12 12l-4 4.7v3.8M16 3.5v3.8L12 12l4 4.7v3.8"/></g>'),
     G('<path d="M5 5h14M5 9h9"/><rect x="4" y="3" width="16" height="18" rx="2"/>'),
     G('<circle cx="7" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="17" cy="12" r="1.6"/>'),
@@ -14196,7 +14305,8 @@ function openHelp(){
     G('<rect x="5" y="11" width="14" height="9.5" rx="2.2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>'),
     IMG_I,
     G('<path d="M6 9l6 6 6-6z"/>'),
-    GRIP_I,TRASH_I,LATER_I,G('<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>')];
+    GRIP_I,TRASH_I,LATER_I,G('<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>'),
+    G('<path d="M3 8a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>'),G('<path d="M4 6h16M4 12h10M4 18h6"/><path d="M16 14l2 2 3-4"/>'),G('<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 14h8M8 17h8"/>'),TRASH_I];
   function drawHelp(){
     cols.innerHTML='';
     Array.prototype.forEach.call(hseg.children,function(b,k){b.setAttribute('aria-pressed',String(k===htab));b.setAttribute('aria-selected',String(k===htab))});
