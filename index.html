@@ -2581,8 +2581,8 @@ button.plsg::before{content:'';position:absolute;left:0;right:0;top:19px;height:
 .welc .wvid:hover{background:#1f232c}
 .welc .wvbox{position:relative;width:100%;height:min(250px,36vh);box-sizing:border-box;border-radius:14px;overflow:hidden;background:#0b0c10;margin:0 0 12px;display:flex;justify-content:center}
 @supports (height:1dvh){.welc .wvbox{height:min(250px,36dvh)}}
-.welc .wvbox video{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 40%;background:#0b0c10;pointer-events:none}
-.welc .wvplay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:rgba(10,12,16,.28);color:#f6f3ea;border-radius:14px}
+.welc .wvbox video{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 72%;background:#0b0c10;pointer-events:none}
+.welc .wvplay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:rgba(10,12,16,.42);color:#f6f3ea;border-radius:14px}
 .welc .wvplay[hidden]{display:none}
 .welc .wvplay .wpl{width:56px;height:56px}.welc .wvplay .wpl svg{width:22px;height:22px}
 .welc .wpl{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--sun)}
@@ -15130,9 +15130,9 @@ function welcomeVideo(){
   try{var pr=vid.play();if(pr&&pr.catch)pr.catch(function(){})}catch(e){}
   try{xb.focus({preventScroll:true})}catch(e){}
 }
-/* the intro video sits in the welcome card itself: a still of the first scene with a play button; play starts it from the beginning */
+/* the intro video sits in the welcome card itself: a still of a calm app screen with a play button; play starts it from the beginning */
 function welVideoBox(){
-  var POSTER=1.6,box=h('div',{class:'wvbox'});
+  var POSTER=({tr:12,en:13})[S.lang]||14,box=h('div',{class:'wvbox'}); /* a calm app screen (the lower half of the day page), not the title card: the play button and its label sit on top of it */
   var vid=h('video',{src:welSrc()+'#t='+POSTER,preload:'metadata','aria-label':T.welVid});
   vid.setAttribute('playsinline','');vid.setAttribute('controlsList','nodownload');vid.playsInline=true;
   var pl=h('button',{class:'wvplay',type:'button','aria-label':T.welVid,title:T.welVid},[
