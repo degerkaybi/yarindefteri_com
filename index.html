@@ -2253,6 +2253,7 @@ body.rowdn .toast{position:fixed;left:var(--tx,50%);right:auto;top:auto;bottom:c
 .backwrap{position:fixed;left:0;right:0;bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:19;display:flex;justify-content:flex-end;max-width:560px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px));pointer-events:none}
 .back{pointer-events:auto;padding:10px 16px;border-radius:999px;background:var(--sheet);border:1px solid var(--blue-soft);color:var(--blue);box-shadow:var(--shadow);font:500 13px/1 var(--sans)}
 .sybtn.syok{color:var(--blue)}.sybtn.syerr{color:#d9826f}
+.sybtn.need{color:#e08a4f}.sybtn.need::after{background:#e08a4f}
 .bar{position:relative;display:flex;gap:2px;align-items:center;max-width:560px;margin:0 auto}
 .bar .tabs-in{flex:1;margin:0;max-width:none}
 @media (max-width:380px){.tab{font-size:12.5px}}
@@ -2807,7 +2808,7 @@ updTitle:'Güncellemeler',repEvery:'Her',repWk:'hafta',repMo:'ay',repYr:'yıl',r
     pjToRow:'Nota çevirin',pjToRowD:'Nota çevrildi',legalPriv:'Gizlilik',legalTerms:'Şartlar',legalSrc:'Kaynak kod',pjClrS:'Kaldırın',pjDropDel:'Silmek için buraya bırakın',pjDropDelS:'Silin',ownT:'Verileriniz sizde',ownB:'Defter sizin. Yazdıklarınız bu cihazın tarayıcısında durur; hiçbir şey toplamıyoruz, kimsenin sunucusuna göndermiyoruz. İzleme, reklam ya da analiz aracı yok.\nDrive senkronunu açarsanız defter yalnızca sizin Drive’ınızda, sadece Defter’in görebildiği gizli bir alana yazılır. İsterseniz bir parolayla şifreleyin (Ayarlar › Yedek/Senkron): o zaman Google bile okuyamaz.\nYedeğinizi indirin, bağlantıyı kesin, hepsini silin: her şey sizin elinizde.\nKüçük not: Google’a giriş, Drive ve yazı tipleri için; hava durumu için Open-Meteo’ya yalnızca aradığınız şehir adı ve koordinatı gider. Başka bir yere bağlanılmaz.',
 syncNote:'Bir kez bağlanın, gerisini Defter halleder: notlarınız Drive’ınızda yalnızca Defter’in görebildiği gizli bir alana kaydedilir ve cihazlarınız arasında kendiliğinden birleşir. Bağlantıyı keserseniz Drive’daki kopya silinmez.',
     connect:'Google ile bağlanın',syncNow:'Senkronize edin',disconnect:'Bağlantıyı kesin',syncing:'Senkronize ediliyor…',syncLast:'Drive ile eşit · ',syncNever:'Henüz senkronize edilmedi',syncPending:'Beklemede · değişiklikler birazdan gönderilecek',
-    upToDate:'Güncel',pulled:'Drive’dan güncellendi',merged:'Drive ile birleştirildi',pushed:'Drive’a kaydedildi',syncFail:'Senkron olmadı, bağlantınızı kontrol edin',syncOff:'İnternet yok. Bağlanınca kendiliğinden eşitlenir.',syncNeed:'Beklemede · devam etmek için “Senkronize edin”e dokunun',disconnected:'Bağlantı kesildi',
+    upToDate:'Güncel',pulled:'Drive’dan güncellendi',merged:'Drive ile birleştirildi',pushed:'Drive’a kaydedildi',syncFail:'Senkron olmadı, bağlantınızı kontrol edin',syncOff:'İnternet yok. Bağlanınca kendiliğinden eşitlenir.',syncNeed:'Beklemede · devam etmek için “Senkronize edin”e dokunun',syncTap:'Bağlanmak için dokunun',disconnected:'Bağlantı kesildi',
     lines:'satır',
     
     about:'Hakkında',
@@ -2970,7 +2971,7 @@ updTitle:'Updates',repEvery:'Every',repWk:'week',repMo:'month',repYr:'year',repM
     pjToRow:'Make it a note',pjToRowD:'Turned into a note',legalPriv:'Privacy',legalTerms:'Terms',legalSrc:'Source',pjClrS:'Remove',pjDropDel:'Drop here to delete',pjDropDelS:'Delete',ownT:'Your data is yours',ownB:'The notebook is yours. What you write stays in this device’s browser; we collect nothing and send nothing to anyone’s server. No tracking, ads or analytics.\nIf you turn on Drive sync, the notebook is written only to your own Drive, in a hidden area only Defter can see. You can also encrypt it with a password (Settings › Backup/Sync): then not even Google can read it.\nDownload your backup, disconnect, delete it all: everything is in your hands.\nSmall print: Defter talks to Google for sign-in, Drive and fonts; for weather, only the city name you search and its coordinates go to Open-Meteo. Nowhere else.',
 syncNote:'Connect once and Defter does the rest: your notes are saved in a hidden area of your Drive that only Defter can see, and your devices merge by themselves. If you disconnect, the copy in Drive is not deleted.',
     connect:'Connect with Google',syncNow:'Sync now',disconnect:'Disconnect',syncing:'Syncing…',syncLast:'In sync with Drive · ',syncNever:'Not synced yet',syncPending:'Waiting · changes will be sent shortly',
-    upToDate:'Up to date',pulled:'Updated from Drive',merged:'Merged with Drive',pushed:'Saved to Drive',syncFail:'Sync failed, check your connection',syncOff:'No connection. It will sync by itself when you are back online.',syncNeed:'Waiting · tap “Sync now” to continue',disconnected:'Disconnected',
+    upToDate:'Up to date',pulled:'Updated from Drive',merged:'Merged with Drive',pushed:'Saved to Drive',syncFail:'Sync failed, check your connection',syncOff:'No connection. It will sync by itself when you are back online.',syncNeed:'Waiting · tap “Sync now” to continue',syncTap:'Tap to connect',disconnected:'Disconnected',
     lines:'lines',
     
     about:'About',
@@ -6605,7 +6606,7 @@ function spUnits(){return spItems().length+1+(spNbGrp()?1:0)}
 function spGroup(){
   return h('button',{class:'spb',type:'button',role:'menuitem','aria-label':T.nb,title:T.nb,html:NB_I,onclick:function(){spClose();setTimeout(function(){openNotebook()},0)}});
 }
-function spPend(id){return id==='rm'?rmPending().length>0:id==='mk'?!!(mkBtnEl&&mkBtnEl.classList.contains('pend')):id==='sync'?!!(SYNC_OK&&S.syncOn&&S.dirty&&!syncBusy):false}
+function spPend(id){return id==='rm'?rmPending().length>0:id==='mk'?!!(mkBtnEl&&mkBtnEl.classList.contains('pend')):id==='sync'?!!(SYNC_OK&&S.syncOn&&((S.dirty&&!syncBusy)||syncNeedTap)):false}
 /* the panel icon is the app's own mark (half sun over three lines): plain gray, the sun takes its colour when something is waiting */
 function pnIcon(){
   return '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path class="pnsun" d="M7.1 10.2a4.9 4.9 0 0 1 9.8 0z" fill="currentColor" stroke="none"/><path d="M4.2 13.2H19.8"/><path d="M6.2 16.2H17.8" opacity=".6"/><path d="M8.6 19.2H15.4" opacity=".32"/></svg>';
@@ -11923,7 +11924,7 @@ function openSheet(it){
 /* ---------- google drive sync ---------- */
 var SCOPE='https://www.googleapis.com/auth/drive.appdata',FNAME='yarin-defteri.json';
 var DAPI='https://www.googleapis.com/drive/v3/files',DUP='https://www.googleapis.com/upload/drive/v3/files';
-var gTok=null,gTokExp=0,GTK='defter.gt',lastSilent=0,silentFail=0,syncBusy=false,syncSpin=false,syncMsg='',autoTimer=null,lastAuto=0;
+var gTok=null,gTokExp=0,GTK='defter.gt',syncNeedTap=false,lastSilent=0,silentFail=0,syncBusy=false,syncSpin=false,syncMsg='',autoTimer=null,lastAuto=0;
 try{var gc=JSON.parse(localStorage.getItem(GTK)||'null');if(gc&&gc.t&&gc.exp>Date.now()+60000){gTok=gc.t;gTokExp=gc.exp}}catch(e){}
 function saveTok(){try{if(gTok)localStorage.setItem(GTK,JSON.stringify({t:gTok,exp:gTokExp}));else localStorage.removeItem(GTK)}catch(e){}}
 function loadGIS(){
@@ -13305,8 +13306,11 @@ function syncBtnUpdate(){
   var on=!!(SYNC_OK&&S.syncOn&&S.dirty&&!syncBusy&&netOk());
   gearPend();
   [].forEach.call(document.querySelectorAll('.dhead[data-k="sync"],.stab[data-k="backup"],.sbtn[data-k="syncgo"]'),function(d){d.classList.toggle('pend',on)});
-  if(syBtnEl){if(syncBusy)syRestore();syBtnEl.classList.toggle('pend',on);syBtnEl.classList.toggle('spin',!!(syncBusy&&syncSpin));syBtnEl.hidden=!barAvail('sync');spUpdate()}
-  var si=document.getElementById('syncIco');if(si){si.classList.toggle('pend',on);si.classList.toggle('spin',!!(syncBusy&&syncSpin))}
+  var need=!!(SYNC_OK&&S.syncOn&&syncNeedTap&&!syncBusy);
+  if(syBtnEl){if(syncBusy)syRestore();syBtnEl.classList.toggle('pend',on||need);syBtnEl.classList.toggle('need',need);
+    if(!(syBtnEl.classList.contains('syok')||syBtnEl.classList.contains('syerr'))){var sl=need?T.syncTap:BSt('sync');syBtnEl.setAttribute('aria-label',sl);syBtnEl.title=sl}
+    syBtnEl.classList.toggle('spin',!!(syncBusy&&syncSpin));syBtnEl.hidden=!barAvail('sync');spUpdate()}
+  var si=document.getElementById('syncIco');if(si){si.classList.toggle('pend',on||need);si.classList.toggle('spin',!!(syncBusy&&syncSpin))}
 }
 function setStatus(){var e=document.getElementById('syncStatus');if(e)e.textContent=syncStatusText();var q=document.getElementById('syncStatusQ');if(q)q.textContent=sqText();syncBtnUpdate()}
 function autoPushSoon(){
@@ -13443,6 +13447,7 @@ function syncNow(auto,silentOk){
   if(auto)lastAuto=Date.now();
   var seq=editSeq,wasOn=S.syncOn;
   return getToken(!auto,silentOk).then(function(){
+    syncNeedTap=false;
     if(!S.syncOn){S.syncOn=true;persist()}
     rememberAccount();
     return encKeyGet();
@@ -13487,6 +13492,7 @@ function syncNow(auto,silentOk){
     }
     if(!wasOn)S.syncOn=false;
     syncMsg=auto?T.syncNeed:T.syncFail;
+    if(auto&&e&&(e.message==='needlogin'||e.message==='401'))syncNeedTap=true;
     if(!auto){if(!syFlash('err',T.syncFail))toast(T.syncFail,null,{err:1})}
     persist();setStatus();
   });
@@ -14025,6 +14031,7 @@ var HELP_DEMO={
 var UPD={
 tr:[
 ['Son güncellemeler',[
+['Eşitleme kendiliğinden popup açmaz','Google oturumunuz dolduğunda tarayıcıdan “açılır pencere engellendi” uyarısı gelmez; eşitleme simgesi turuncu olur ve dokununca bağlanırsınız.'],
 ['Panel simgesi mıknatıs gibi','Yüzen panel simgesini üst barın bir yerine yaklaştırınca oraya oturur; oturmuş simgeyi tutup çekmeniz yeterli, yeniden yüzer. Hap içinde simgelerle yer değiştirir, tarihin yanındaki üst yerlere de oturur.'],
 ['Nasıl kullanılır yeniden düzenlendi','Bölümler kullanım biçimine göre beş sekmede: Defter, Taşıma (tekrar ve rutinler dahil), Notlar ve projeler, Panel ve hızlı notlar, Diğer. Projeler de anlatılıyor.'],
 ['Zamansız Notlar simgesi tek yerde','Simgeyi üst bara ya da panele taşıdığınızda alttaki ∞ düğmesi kalkar; simge iki kez görünmez. Gizlerseniz ya da Sıfırlarsanız ∞ geri gelir.'],
@@ -14089,6 +14096,7 @@ tr:[
 ],
 en:[
 ['Latest updates',[
+['Sync no longer opens popups by itself','When your Google sign-in runs out you no longer get a “popup blocked” warning; the sync icon turns orange and you connect by tapping it.'],
 ['Panel icon like a magnet','Bring the floating panel icon near a place in the top bar and it settles there; just grab a docked icon and pull to float it again. It swaps places with other icons and can also sit beside the date.'],
 ['How to use reorganised','Sections are grouped by how you use them, in five tabs: Notebook, Moving (with repeats and routines), Notes and projects, Panel and quick notes, More. Projects are explained too.'],
 ['Timeless Notes icon in one place','When you move the icon to the top bar or the panel, the ∞ button in the bottom bar goes away, so it never shows twice. Hide it or Reset and ∞ comes back.'],
@@ -14181,7 +14189,7 @@ function openInstall(back){
   p.appendChild(ol);
   showSheet(p,true);
 }
-var UPD_IC=[['pin','upd','nbd','add','upd','nbd','tbr','cal','pin','ent','arch','pjd','play','rep','tbr','rtn','rtn','jr','srch','lock','cal','play','upd','set','pjd','pjd','set','cal','cal','lock','nbd','add','nbd','cld','cal','arch','sy','sy','ent','arch','set','add','rep','pin','rep','rm','rm','bub','rpn','tbl','upd'],['rep','arch','img','nbd','set','trash',null]];
+var UPD_IC=[['sy','pin','upd','nbd','add','upd','nbd','tbr','cal','pin','ent','arch','pjd','play','rep','tbr','rtn','rtn','jr','srch','lock','cal','play','upd','set','pjd','pjd','set','cal','cal','lock','nbd','add','nbd','cld','cal','arch','sy','sy','ent','arch','set','add','rep','pin','rep','rm','rm','bub','rpn','tbl','upd'],['rep','arch','img','nbd','set','trash',null]];
 function upIc(k){
   var G=function(d){return '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+d+'</svg>'};
   return {tbr:'<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="9.5" width="18" height="5" rx="2.5"/><path d="M6.5 12h5"/></svg>',rtn:RT_I,add:'<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M12 8v6M9 11h6"/></svg>',pin:NOTE,sy:SYNC_I,dec:DEC_I,ent:ENT_I,rm:ALARM_I,bub:ALARM_I,rpn:REP_I,rep:REP_I,arch:ARCH_I,img:IMG_I,nbd:NB_I,trash:TRASH_I,cal:CAL_I,cld:wxIcon('part',20),
@@ -16148,7 +16156,7 @@ document.addEventListener('visibilitychange',function(){
   if(document.visibilityState!=='visible')return;
   var nowKey=dkey(today());
   if(nowKey!==lastToday){if(dkey(anchor)===lastToday)anchor=today();lastToday=nowKey;render()}
-  if(SYNC_OK&&S.syncOn&&Date.now()-lastAuto>30000)syncNow(true,true);
+  if(SYNC_OK&&S.syncOn&&Date.now()-lastAuto>30000)syncNow(true,false);/* no hidden Google request on its own: it can open a popup the browser blocks; an expired sign-in shows “tap to connect” on the sync icon instead */
   wxFetch(false);
 });
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){fitAll();fitTitle();if(view==='nb')nbFitModes()});
@@ -16164,7 +16172,7 @@ buildTabs();render();rmInit();
 syncBtnUpdate();
 if(location.hash==='#aktar')xferServe();
 
-if(SYNC_OK&&S.syncOn)setTimeout(function(){syncNow(true,true)},600);
+if(SYNC_OK&&S.syncOn)setTimeout(function(){syncNow(true,false)},600);
 })();
 
 /* klavye açılınca pencereler görünür alanın içinde kalsın */
