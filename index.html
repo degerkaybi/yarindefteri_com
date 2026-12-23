@@ -146,7 +146,7 @@ html body .spstrip.v .spb{flex:0 0 var(--spu,38px);width:100%;height:var(--spu,3
 .spb{position:relative;flex:0 0 33px;height:100%;max-height:40px;display:grid;place-items:center;border:0;background:none;color:var(--ink-soft);border-radius:5px;cursor:pointer;padding:0}
 .spb:hover,.spb:active{background:var(--chip);color:var(--ink)}.spb svg{width:21px;height:21px;display:block;stroke:currentColor}.spb .pn{fill:currentColor;fill-opacity:.15}
 .spb+.spb::before{content:'';position:absolute;left:0;top:11px;bottom:11px;width:1px;background:var(--rule-strong);opacity:.8}
-.spself{color:var(--ink-soft)}
+.spself{color:var(--ink-soft);touch-action:none;cursor:grab}
 .spstrip.fx{position:fixed;z-index:36}.spstrip.fxd{position:fixed;z-index:36}
 .spstrip.fx .spself{pointer-events:none}
 .spb.spcog{color:var(--ink-faint)}.spb.spcog svg{width:16px;height:16px}
@@ -391,7 +391,7 @@ mark.hl{background:var(--hl,rgba(255,214,10,.34));color:inherit;border-radius:4p
 .nslot.r{display:flex;justify-content:flex-end;width:72px;min-width:72px;position:relative}
 .rmbtn{position:fixed;z-index:35;left:0;top:0;width:46px;height:46px;padding:0;border:0;border-radius:50%;background:none;display:grid;place-items:center;touch-action:none;cursor:grab;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 .rmbtn[hidden]{display:none}.rmbtn:focus{outline:none}.rmbtn:focus-visible .rmdot{outline:2px solid var(--blue);outline-offset:2px}
-.gear.pnbtn{touch-action:none}.gear.pnbtn.pnarm{transform:scale(1.12)}.gear.pnbtn.pnlift{opacity:.25}
+.gear.pnbtn{touch-action:none;cursor:grab}.gear.pnbtn.pnarm{transform:scale(1.12)}.gear.pnbtn.pnlift{opacity:.25}
 .pnghost{position:fixed;z-index:99999;pointer-events:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--paper);color:var(--ink-soft);box-shadow:inset 0 0 0 1.5px var(--rule-strong),0 6px 16px rgba(0,0,0,.35)}
 .pnmag{position:fixed;z-index:34;pointer-events:none;border-radius:50%;border:2px dashed var(--blue);opacity:.9;box-sizing:border-box}.pnmag[hidden]{display:none}
 .rmbtn.drag{cursor:grabbing}.rmbtn.drag .rmdot{transform:scale(1.08)}
@@ -2329,7 +2329,7 @@ body.hdr2 .nav .nslot.r{grid-column:3}
 .hback svg{width:18px;height:18px}
 .hintro{margin:6px 4px 14px;max-width:34em;font:400 calc(18px*var(--hs))/1.4 var(--hand);color:var(--ink-soft);text-align:left;hyphens:auto;-webkit-hyphens:auto}
 .hseg{margin:4px 4px 6px}
-.hseg{gap:4px}
+.hseg{gap:4px;flex-wrap:wrap}
 .hseg button{flex:1 1 auto;min-width:0;padding:10px 10px;white-space:nowrap;line-height:1.15;font-size:12.5px}
 @media (max-width:370px){.hseg button{padding:10px 6px;font-size:12px}}
 .hdrag{display:flex;gap:12px;align-items:flex-start;margin:4px 4px 12px;padding:14px;border-radius:14px;background:var(--blue-wash)}
@@ -2814,9 +2814,9 @@ syncNote:'Bir kez bağlanın, gerisini Defter halleder: notlarınız Drive’ın
     aboutIntro:'Yarın Defteri, zamanı ve günleri daha iyi algılamak ve yönetebilmek için ortaya çıktı. Dağınık dikkat deneyimi olanlar bilir, gözünün önünde olmayan şey yok gibidir.\nBu yüzden Yarın Defteri\u2019nde bir girdiyi hem bir gün içinden, hem hafta, hem ay, hem de yıl ya da yıllar içinden görebilirsiniz. Böylece unutmazsınız. Ve kolayca erteleyebileceğiniz için stres de yaratmaz.\nGün, hafta, ay, yıl ve 10 yıl aynı işe farklı ölçeklerden bakar. Her işin bir güne sığması gerekmez; zamanını bilmediğiniz işi \u201cbu hafta\u201d, \u201cbu ay\u201d ya da \u201cbu yıl\u201da bırakın, vakti gelince bir güne taşıyın. Bugünü sıkıştırmak yerine zamana yayarsınız.\nHer şey sürüklemeyle olur: görevi başka bir zamana taşıyın, defter ikonuna bırakıp arşivleyin. Zamanı olmayan fikirler ve hatırlanacaklar hızlı notlarda ve Zamansız Notlar\u2019da bekler.',
     howTitle:'Nasıl kullanılır',backExit:'Çıkmak için bir kez daha geri basın',advTitle:'Beta',delAskT:'Silinsin mi?',delAskSoft:'Satır Çöp’e taşınır ve 30 gün orada kalır; Çöp’ten geri alabilirsiniz.\nKalıcı olarak saklamak istiyorsanız silmeyin, arşivleyin: arşivdekiler sayfalardan kalkar ama kaybolmaz.',delAskHard:'Bu satır Çöp’e gitmeden silinir. Hemen ardından çıkan “geri alın” ile dönebilirsiniz.',delGo:'Silin',decSw:'10 yıllık plan',decSub:'{u}/{m} kapatma',decAskT:'10 yıllık planı kapatalım mı?',decAskB:'Bu planı en fazla {m} kez kapatabilirsiniz. Bu, {n}. kapatmanız; sonra {r} hakkınız kalır.\nNotlarınız silinmez, yalnızca görünmez olur. Planı açınca hepsi geri gelir.',decAskLast:'Bu, son kapatma hakkınız. Sonrasında planı açabilirsiniz ama bir daha kapatamazsınız.\nNotlarınız silinmez, yalnızca görünmez olur.',decAskGo:'Kapatın',decLocked:'10 yıllık planı en fazla 3 kez kapatabilirsiniz; hakkınız doldu.',selbarT:'Biçim çubuğu',tbarT:'Üst zaman çubuğu',selbarOn:'Biçim çubuğu: açık',selbarOff:'Biçim çubuğu: kapalı',liteGo:'Rafine moda geçin',liteOff:'Normal moda dönün',
     helpIntro:'Yarın Defteri, kâğıt defterin boş bıraktığı yerleri tamamlar: yazın, işaretleyin, yetişemediğinizi yarına bırakın. Gün, hafta, ay, yıl ve 10 yıl sayfaları birbirine bağlıdır; tarihi belli olmayan işi geniş bir zamana yazar, vakti gelince bir güne taşırsınız.',
-    helpTabs:['Yarın Defteri','Panel','Zamansız Notlar / Projeler'],
+    helpTabs:['Defter','Taşıma','Notlar ve projeler','Panel ve hızlı notlar','Diğer'],
     helpPin:[
-      ['Panel nedir','Yarım güneşli yuvarlak <b>panel</b> simgesine dokunun: panel bir şerit olarak açılır. İçinde hızlı notlar (kum saati), arama, projeler ve zamansız notlar durur; hatırlatıcılar da panelde durabilir ya da kendi başına yüzebilir. Hangi simgenin nerede duracağını panelin ucundaki dişliden seçersiniz (<b>Üst bar ve panel</b>): üst bara, tarihin iki yanına, panele, yüzen simgeye ya da gizli alana alırsınız. Panel yüzen simge olduğunda onu sürükleyip üst bardaki bir yere yaklaştırın: mıknatıs gibi oraya oturur. Yerleşmiş panel simgesini basılı tutup (bilgisayarda sürükleyerek) bardan çıkarırsanız yeniden yüzer; bar yakınında bırakırsanız o yere oturur. Zamansız Notlar simgesini panele ya da üst bara taşırsanız alttaki ∞ düğmesi kalkar; böylece simge iki kez görünmez.'],
+      ['Panel nedir','Yarım güneşli yuvarlak <b>panel</b> simgesine dokunun: panel bir şerit olarak açılır. İçinde hızlı notlar (kum saati), arama, projeler ve zamansız notlar durur; hatırlatıcılar da panelde durabilir ya da kendi başına yüzebilir. Hangi simgenin nerede duracağını panelin ucundaki dişliden seçersiniz (<b>Üst bar ve panel</b>): üst bara, tarihin iki yanına, panele, yüzen simgeye ya da gizli alana alırsınız. Panel yüzen simge olduğunda onu sürükleyip üst bardaki bir yere yaklaştırın: mıknatıs gibi oraya oturur. Yerleşmiş panel simgesini tutup sürüklerseniz (parmakla beklemeden) bardan çıkar ve yeniden yüzer; bar yakınında bırakırsanız o yere oturur. Dolu bir yere bıraktığınızda o simgeyle yer değiştirir; tarihin iki yanındaki üst yerlere de oturabilir, panel oradan aşağı doğru açılır. Zamansız Notlar simgesini panele ya da üst bara taşırsanız alttaki ∞ düğmesi kalkar; böylece simge iki kez görünmez.'],
       ['Hızlı not nedir','Panelin içindeki kum saati simgeli düğme hiçbir güne bağlı olmayan, kullan-at bir alandır: telefon numarası, alışveriş listesi, aklınıza gelen bir cümle. Yazdığınız anda kaydedilir. En fazla 10 hızlı not tutarsınız.'],
       ['Başlık ve yazı','Her hızlı notun üstünde küçük bir <b>Başlık</b> alanı vardır, isterseniz doldurursunuz. Altına yazdıklarınız notun kendisidir; <b>☐</b> ile onay kutulu satırlar ekleyebilirsiniz. <b>+ Yeni</b> yeni bir hızlı not açar. Çöp ikonu başlığın sağındadır. Üstteki <b>ay ikonu</b> hızlı notu koyu yapar (gece parlamasın diye); uygulama koyu temadayken hızlı not zaten koyu açılır, <b>güneş ikonu</b> sarıya döndürür.'],
       ['Hızlı notlar arasında gezmek','Hızlı notlar üst üste durur. Parmağınızla sağa ya da sola kaydırarak, kenardaki yanına dokunarak ya da alttaki noktalara basarak diğerine geçersiniz. Bir noktaya <b>uzun basarsanız</b> o hızlı notun başlığı görünür; pasif noktalar soluktur.'],
@@ -2977,9 +2977,9 @@ syncNote:'Connect once and Defter does the rest: your notes are saved in a hidde
     aboutIntro:'Yarın Defteri (Tomorrow\u2019s Notebook) came about to perceive and manage time and days better. If you know what scattered attention is like, you know that what is out of sight might as well not exist.\nThat is why, in Yarın Defteri, you can see one entry from within a day, a week, a month, and a year or several years. So you don\u2019t forget it. And because you can postpone it easily, it doesn\u2019t create stress.\nThe day, week, month, year and 10-year pages look at the same work from different scales. Not every task has to fit into a day; leave a task you don\u2019t know when to do in \u201cthis week\u201d, \u201cthis month\u201d or \u201cthis year\u201d, and move it to a day when its time comes. You spread work across time instead of squeezing today.\nEverything works by dragging: move a task to another time, or drop it on the notebook icon to archive it. Ideas and things to remember that have no time attached wait in quick notes and Timeless Notes.',
     howTitle:'How to use',backExit:'Press back again to exit',advTitle:'Beta',delAskT:'Delete this?',delAskSoft:'The line moves to the Trash and stays there for 30 days; you can get it back from the Trash.\nIf you want to keep it for good, don\u2019t delete it, archive it: archived lines leave the pages but are not lost.',delAskHard:'This line is deleted without going to the Trash. Right after, \u201cundo\u201d brings it back.',delGo:'Delete',decSw:'10-year plan',decSub:'{u}/{m} turned off',decAskT:'Turn off the 10-year plan?',decAskB:'You can turn this plan off up to {m} times. This is turn-off number {n}; {r} left after this.\nYour notes are not deleted, they just stay out of sight. Turn the plan back on and they all return.',decAskLast:'This is your last turn-off. After it you can turn the plan on again, but not off.\nYour notes are not deleted, they just stay out of sight.',decAskGo:'Turn off',decLocked:'You can turn the 10-year plan off up to 3 times; none left.',selbarT:'Format bar',tbarT:'Top time bar',selbarOn:'Format bar: on',selbarOff:'Format bar: off',liteGo:'Switch to Refined mode',liteOff:'Back to the normal mode',
     helpIntro:'Tomorrow\u2019s Notebook fills the gaps a paper notebook leaves: write, tick things off, and leave what you could not finish for tomorrow. The day, week, month, year and 10-year pages are connected; a task with no date goes into a wider span and moves to a day when its time comes.',
-    helpTabs:['Notebook','Panel','Timeless Notes / Projects'],
+    helpTabs:['Notebook','Moving','Notes and projects','Panel and quick notes','More'],
     helpPin:[
-      ['The panel','Tap the round <b>panel</b> icon with the half sun and it opens as a strip. Quick notes (the hourglass), search, projects and timeless notes live inside it; reminders can sit in the panel or float on their own. You choose where each icon sits with the cog at the end of the panel (<b>Top bar and panel</b>): in the top bar, on either side of the date, in the panel, as the floating icon, or hidden. When the panel is the floating icon, drag it close to a place in the top bar and it settles there like a magnet. Press and hold the docked panel icon (on a computer, just drag it) to pull it out of the bar: it floats again, or settles into another place if you let go near the bar. If you move the Timeless Notes icon to the panel or the top bar, the ∞ button in the bottom bar goes away, so the icon never shows twice.'],
+      ['The panel','Tap the round <b>panel</b> icon with the half sun and it opens as a strip. Quick notes (the hourglass), search, projects and timeless notes live inside it; reminders can sit in the panel or float on their own. You choose where each icon sits with the cog at the end of the panel (<b>Top bar and panel</b>): in the top bar, on either side of the date, in the panel, as the floating icon, or hidden. When the panel is the floating icon, drag it close to a place in the top bar and it settles there like a magnet. Grab the docked panel icon and drag it (no need to hold) to pull it out of the bar: it floats again, or settles into another place if you let go near the bar. Drop it on a taken place and the two icons swap; it can also sit in the places beside the date, where the panel opens downward. If you move the Timeless Notes icon to the panel or the top bar, the ∞ button in the bottom bar goes away, so the icon never shows twice.'],
       ['What a quick note is','The hourglass-icon button in the panel opens a throwaway space that is not tied to any day: a phone number, a shopping list, a sentence that just came to mind. It saves as you type. You can keep up to 10 quick notes.'],
       ['Title and text','Each quick note has a small <b>Title</b> field at the top, filled in only if you like. What you write below is the note itself; <b>\u2610</b> adds lines with checkboxes. <b>+ New</b> opens another quick note. The trash icon sits at the right of the title. The <b>moon icon</b> at the top makes the quick note dark so it does not glare at night; when the app is in dark theme the quick note already opens dark, and the <b>sun icon</b> turns it yellow again.'],
       ['Moving between quick notes','They stack on top of each other. Swipe left or right, tap the edge of the next one, or tap the dots at the bottom. <b>Hold a dot</b> to see that quick note\u2019s title; inactive dots are faded.'],
@@ -6463,7 +6463,7 @@ function barClean(b){
   ['a','b'].forEach(function(k){
     var v=b[k],r=[null,null],i;
     if(typeof v==='string'){if(ok.indexOf(v)>=0)r[k==='a'?0:1]=v}
-    else if(Array.isArray(v))for(i=0;i<2;i++){var id=v[i];if(typeof id==='string'&&ok.indexOf(id)>=0&&r.indexOf(id)<0)r[i]=id}
+    else if(Array.isArray(v))for(i=0;i<2;i++){var id=v[i];if(typeof id==='string'&&(ok.indexOf(id)>=0||id==='pn')&&r.indexOf(id)<0)r[i]=id}
     o[k]=(r[0]||r[1])?r:null;
   });
   while(o.r.length>0&&o.r.length<3)o.r.unshift('_');/* older settings had two places per side; on the right they were right-aligned, so pad at the front to keep every icon where it was */
@@ -6499,6 +6499,7 @@ function barGet(raw){
   var b=barClean(S.bar)||BAR_DEF,out={l:[],r:[],p:[],f:null,a:[null,null],b:[null,null]},seen={},over=[];
   ['a','b'].forEach(function(k){var v=b[k],r=[null,null];if(v)for(var i=0;i<2;i++){if(v[i]&&!seen[v[i]]){seen[v[i]]=1;r[i]=v[i]}}out[k]=r});
   var fl=b.f==='pn',pnOn=!S.panelOff&&!fl,pnSide=null;
+  if(!pnOn)['a','b'].forEach(function(k){out[k]=out[k].map(function(v){return v==='pn'?null:v})});
   if(pnOn)pnSide=b.l.indexOf('pn')>=0?'l':b.r.indexOf('pn')>=0?'r':(S.panelSide==='r'?'r':'l');
   /* each side of the top bar has three places; the panel icon takes one of them, '_' is an empty one */
   ['l','r'].forEach(function(side){
@@ -6560,9 +6561,9 @@ function barPlace(sl,sr,sa,sb){
   /* beside the date: two places on each side; an empty place only counts between the icons and on the inner side */
   [['a',sa],['b',sb]].forEach(function(p){if(!p[1])return;var ids=B[p[0]].slice();if(p[0]==='a')while(ids.length&&!ids[ids.length-1])ids.pop();else while(ids.length&&!ids[0])ids.shift();ids.forEach(function(id){
     if(!id){p[1].appendChild(h('span',{class:'barsp','aria-hidden':'true'}));return}
-    p[1].appendChild(els[id])})});
+    p[1].appendChild(id==='pn'?pn:els[id])})});
   var pside=spSide();
-  if(spFloat()){
+  if(spFx()){
     spStrip=h('div',{class:'spstrip fx l',role:'toolbar','aria-label':BSt('panel')});document.body.appendChild(spStrip);spStrip.addEventListener('pointerenter',spHoverIn);spStrip.addEventListener('pointerleave',spHoverOut);
   }else if(ps&&!S.panelOff){
     var nav=S.barDn?document.body:ps.parentNode;spStrip=h('div',{class:'spstrip '+(S.barDn?'fxd ':'')+pside,role:'toolbar','aria-label':BSt('panel')});nav.appendChild(spStrip);spStrip.addEventListener('pointerenter',spHoverIn);spStrip.addEventListener('pointerleave',spHoverOut);
@@ -6579,8 +6580,12 @@ function spHoverOut(e){if(e.pointerType!=='mouse'||!spHover)return;clearTimeout(
 function spToggle(){if(spOpen){if(spHover){spHover=false}else{spNoH=true;spClose()}}else spShow()}
 function spSide(){var b=barClean(S.bar);if(b){if(b.l.indexOf('pn')>=0)return 'l';if(b.r.indexOf('pn')>=0)return 'r'}return S.panelSide==='r'?'r':'l'}
 function spFloat(){var b=barClean(S.bar)||BAR_DEF;return b.f==='pn'&&!S.panelOff}
+/* the panel icon can also sit in one of the two places beside the date: its strip then opens like the floating one, from wherever the icon is */
+function spHead(){if(S.panelOff)return false;var B=barGet();return B.a.indexOf('pn')>=0||B.b.indexOf('pn')>=0}
+function spFx(){return spFloat()||spHead()}
+function spAnch(){return spFloat()?rmEl0:pnBtn}
 function flDir(){
-  var b=rmEl0;
+  var b=spAnch();
   if((S.flOpen==='left'||S.flOpen==='right')&&b&&!b.hidden){
     /* the chosen side, unless there is clearly no room for the panel there and the other side has more */
     var q=b.getBoundingClientRect(),need=Math.min(spUnits()*38+10,240),rl=q.left-4,rr=window.innerWidth-q.right-4;
@@ -6589,7 +6594,7 @@ function flDir(){
   }
   if(S.flOpen==='left')return 'r';if(S.flOpen==='right')return 'l';
   if(!b||b.hidden)return 'l';var r=b.getBoundingClientRect();return r.left+r.width/2<window.innerWidth/2?'l':'r'}
-function spDir(){return spFloat()?flDir():spSide()}
+function spDir(){return spFx()?flDir():spSide()}
 function barCap(){return 2}
 function spItems(){return barGet().p.filter(barAvail)}
 /* a hidden Timeless Notes icon stays hidden (the ∞ tab in the tab bar always reaches it), so the strip never adds one by itself */
@@ -6621,10 +6626,20 @@ function pnSlots(){
       out.push({side:side,idx:i,x:x,y:cy,w:w});
     }
   });
+  /* the two places on each side of the date: 'a' on the left (0 outer, 1 inner), 'b' on the right (1 outer, 0 inner) */
+  var nav=document.querySelector('#page .nav'),ar=nav&&nav.querySelector('.ncenter .arrow');
+  if(nav&&ar){
+    var nr=nav.getBoundingClientRect(),aq=ar.getBoundingClientRect(),wn=window.innerWidth<=380?30:34,hs=nav.style,
+        oa=parseFloat(hs.getPropertyValue('--nhoffa'))||(window.innerWidth<=380?15:17),ob=parseFloat(hs.getPropertyValue('--nhoffb'))||oa,cy2=aq.top+aq.height/2;
+    if(nr.width>2&&aq.width>0){
+      out.push({side:'a',idx:0,x:nr.left+oa,y:cy2,w:wn},{side:'a',idx:1,x:nr.left+oa+wn,y:cy2,w:wn});
+      out.push({side:'b',idx:0,x:nr.right-ob-wn,y:cy2,w:wn},{side:'b',idx:1,x:nr.right-ob,y:cy2,w:wn});
+    }
+  }
   return out;
 }
-function pnSlotNear(x,y){
-  var best=null,bd=50;
+function pnSlotNear(x,y,R){
+  var best=null,bd=R||50;
   pnSlots().forEach(function(s){var d=Math.hypot(s.x-x,s.y-y);if(d<=bd){bd=d;best=s}});
   return best;
 }
@@ -6638,8 +6653,23 @@ function pnApply(nb){
   if(nb.l.indexOf('pn')>=0)S.panelSide='l';else if(nb.r.indexOf('pn')>=0)S.panelSide='r';
   S.bar=nb;persist();buildTabs();render();spUpdate();
 }
+/* a docked panel icon dropped on a place that is taken swaps with it: the icon that was there takes the panel icon's old place */
+function pnSwap(B,side,idx){
+  var nb={l:B.l.slice(),r:B.r.slice(),p:B.p.slice(),f:B.f,a:B.a.slice(),b:B.b.slice()},old=null;
+  ['l','r'].forEach(function(k){var i=nb[k].indexOf('pn');if(i>=0)old={k:k,i:i}});
+  ['a','b'].forEach(function(k){var i=nb[k].indexOf('pn');if(i>=0)old={k:k,i:i}});
+  if(!old)return null;
+  ['l','r'].forEach(function(k){while(nb[k].length<3)nb[k].push('_')});
+  function get(k,i){var v=nb[k][i];return v&&v!=='_'?v:null}
+  function put(k,i,v){nb[k][i]=(k==='l'||k==='r')?(v||'_'):(v||null)}
+  if(old.k===side&&old.i===idx)return nb;
+  var z=get(side,idx);
+  put(side,idx,'pn');put(old.k,old.i,z);
+  ['l','r'].forEach(function(k){if(nb[k].every(function(v){return v==='_'}))nb[k]=[]});
+  return nb;
+}
 function pnDockTo(side,idx){
-  var B=barGet(true),nb=barMove(B,'pn',side,idx);
+  var B=barGet(true),nb=pnSwap(B,side,idx)||barMove(B,'pn',side,idx);
   if(pnRmHeld&&!nb.f&&nb.p.indexOf('rm')>=0){nb.p.splice(nb.p.indexOf('rm'),1);nb.f='rm';S.rmPos=null}
   else if(B.f==='pn'&&nb.f==='rm')S.rmPos=null;/* the reminder bubble comes back to its own default place, not on top of the icon that just settled */
   pnRmHeld=false;
@@ -6654,41 +6684,45 @@ function pnFloatAt(x,y){
 /* press and hold (a finger) or drag (a mouse) the docked panel icon: it follows the pointer, settles into a place when let go close to one, otherwise floats where it was dropped */
 function pnPullWire(b){
   var st=null,ghost=null;
+  function lifts(f){[b,pnBtn].forEach(function(x){if(x)f(x.classList)})}
   function done(){
     if(st&&st.tm)clearTimeout(st.tm);
+    window.removeEventListener('pointermove',move,true);window.removeEventListener('pointerup',up,true);window.removeEventListener('pointercancel',cancel,true);
     if(ghost&&ghost.parentNode)ghost.parentNode.removeChild(ghost);ghost=null;
-    b.classList.remove('pnarm','pnlift');pnMagShow(null);st=null;
+    lifts(function(c){c.remove('pnarm','pnlift')});pnMagShow(null);st=null;
   }
-  b.addEventListener('pointerdown',function(e){
-    if(e.button>0||spFloat())return;
-    st={id:e.pointerId,sx:e.clientX,sy:e.clientY,on:false,touch:e.pointerType!=='mouse',armed:false,tm:0,x:e.clientX,y:e.clientY};
-    if(st.touch){var s0=st;s0.tm=setTimeout(function(){if(st!==s0)return;s0.armed=true;b.classList.add('pnarm');try{navigator.vibrate&&navigator.vibrate(12)}catch(_){}},380)}
-    try{b.setPointerCapture(e.pointerId)}catch(_){}
-  });
-  b.addEventListener('pointermove',function(e){
+  /* the listeners live on the window: opening or closing the panel strip replaces the buttons while the pointer is down */
+  function move(e){
     if(!st||e.pointerId!==st.id)return;
     var dx=e.clientX-st.sx,dy=e.clientY-st.sy;
     if(!st.on){
-      if(st.touch&&!st.armed){if(Math.abs(dx)+Math.abs(dy)>10){clearTimeout(st.tm);st=null}return}
-      if(Math.abs(dx)+Math.abs(dy)<8)return;
+      if(Math.abs(dx)+Math.abs(dy)<8)return;/* the button takes no scrolling (touch-action none), so a finger can simply drag it: no hold needed */
       st.on=true;if(spOpen)spClose();spNoH=true;
-      ghost=h('div',{class:'pnghost','aria-hidden':'true',html:pnIcon()});document.body.appendChild(ghost);b.classList.add('pnlift');
+      ghost=h('div',{class:'pnghost','aria-hidden':'true',html:pnIcon()});document.body.appendChild(ghost);lifts(function(c){c.add('pnlift')});
     }
-    var sn=pnSlotNear(e.clientX,e.clientY);st.snap=sn;pnMagShow(sn);
+    var sn=pnSlotNear(e.clientX,e.clientY,32);st.snap=sn;pnMagShow(sn);
     var cx=sn?sn.x:e.clientX,cy=sn?sn.y:e.clientY;
     ghost.style.left=Math.round(cx-23)+'px';ghost.style.top=Math.round(cy-23)+'px';
     st.x=e.clientX;st.y=e.clientY;e.preventDefault();
-  });
-  function end(e,cancel){
+  }
+  function end(e,cancelled){
     if(!st||e.pointerId!==st.id)return;
     var on=st.on,sn=st.snap,x=st.x,y=st.y;done();
     if(!on)return;
     pnSkip=true;setTimeout(function(){pnSkip=false},120);
-    if(cancel)return;
+    if(cancelled)return;
     if(sn)pnDockTo(sn.side,sn.idx);else pnFloatAt(x,y);
   }
-  b.addEventListener('pointerup',function(e){end(e,false)});
-  b.addEventListener('pointercancel',function(e){end(e,true)});
+  function up(e){end(e,false)}
+  function cancel(e){end(e,true)}
+  b.addEventListener('pointerdown',function(e){
+    if(e.button>0||spFloat())return;
+    if(st)done();
+    st={id:e.pointerId,sx:e.clientX,sy:e.clientY,on:false,touch:e.pointerType!=='mouse',armed:false,tm:0,x:e.clientX,y:e.clientY};
+    if(st.touch){var s0=st;s0.tm=setTimeout(function(){if(st!==s0)return;s0.armed=true;lifts(function(c){c.add('pnarm')});try{navigator.vibrate&&navigator.vibrate(12)}catch(_){}},380)}
+    window.addEventListener('pointermove',move,true);window.addEventListener('pointerup',up,true);window.addEventListener('pointercancel',cancel,true);
+    try{b.setPointerCapture(e.pointerId)}catch(_){}
+  });
   b.addEventListener('contextmenu',function(e){e.preventDefault()});
 }
 function pnBtnGet(){
@@ -6750,9 +6784,9 @@ function spLayoutDn(side,ir){
 }
 /* vertical panel: opens upward when the icon row is at the bottom, downward when it is at the top */
 function spMode(){
-  if(!spFloat())return S.barDn?'up':'dn';
+  if(!spFx())return S.barDn?'up':'dn';
   var o=S.flOpen;if(o==='left'||o==='right')return 'h';
-  var b=rmEl0;if(!b||b.hidden)return 'up';var r=b.getBoundingClientRect();
+  var b=spAnch();if(!b||b.hidden)return 'up';var r=b.getBoundingClientRect();
   if(o==='up'||o==='down'){
     var need=Math.min(spUnits()*40+10,260),ru=r.top-8,rd=window.innerHeight-r.bottom-8;
     if(o==='up')return (ru<need&&rd>ru)?'dn':'up';
@@ -6800,7 +6834,7 @@ function spLayoutV(ir,mode,fl){
   return true;
 }
 function spLayout(){
-  var fl=spFloat(),anchor=fl?rmEl0:pnBtn;
+  var fl=spFx(),anchor=spAnch();
   if(!spStrip||!anchor||!spStrip.parentNode)return;
   if(spVert()&&spLayoutV(anchor.getBoundingClientRect(),spMode(),fl))return;
   spStrip.classList.remove('v','up','dn','sc');spStrip.style.removeProperty('--spu');['top','height','paddingTop','paddingBottom'].forEach(function(k){spStrip.style[k]=''});
@@ -6835,9 +6869,10 @@ function spFill(){
     nodes.push(h('button',{class:'spb'+(spPend(id)?' pend':'')+(id==='mk'?' w':''),type:'button',role:'menuitem','aria-label':lab,title:lab,html:id==='sync'?SYNC_I:(id==='rm'?ALARM_I:el.innerHTML),onclick:function(){spClose();setTimeout(function(){el.click()},0)}}));
   });
   /* the panel's own icon sits inside the open strip (same place as the real one), and a cog at the far end leads to the panel settings */
-  var me=h('button',{class:'spb spself',type:'button','aria-label':BSt('panel'),title:BSt('panel'),html:pnIcon(),onclick:spToggle});
+  var me=h('button',{class:'spb spself',type:'button','aria-label':BSt('panel'),title:BSt('panel'),html:pnIcon(),onclick:function(){if(pnSkip)return;spToggle()}});
+  pnPullWire(me);
   var cog=h('button',{class:'spb spcog',type:'button',role:'menuitem','aria-label':BSt('secT'),title:BSt('secT'),html:MK_GEAR,onclick:function(){spClose();setTimeout(openBarSet,0)}});
-  var inner=spFloat();
+  var inner=spFx();
   /* the fixed Timeless Notes button only stands in when that icon has no place of its own anywhere (top bar, panel, floating) */
   var grp=spNbGrp()?[spGroup()]:[];
   (spVert()?(inner?[]:[me]).concat(nodes,grp,[cog]):r?[cog].concat(grp,nodes,inner?[]:[me]):(inner?[]:[me]).concat(nodes,grp,[cog])).forEach(function(n){spStrip.appendChild(n)});
@@ -6906,7 +6941,7 @@ function barSetNodes(){
     function applyMove(id,to,idx){return barMove(B,id,to,idx)}
     function okTo(id,to,from){
       if(to==='x'&&id==='gear')return false;
-      if(id==='pn'&&(to==='p'||to==='x'||to==='a'||to==='b'))return false;
+      if(id==='pn'&&(to==='p'||to==='x'))return false;
       if(to==='l'||to==='r'){var n=B[to].filter(function(v){return v!=='_'&&v!==id}).length;if(n>=3)return false}
       return true;
     }
@@ -10683,7 +10718,7 @@ function rmBtnEl(){
       var tch=e.pointerType!=='mouse';
       rmDrag={id:e.pointerId,sx:e.clientX,sy:e.clientY,ox:r.left,oy:r.top,moved:false,touch:tch,armed:false};
       /* a finger drags the icon only after a short hold; a quick tap (even a slightly sliding one) just opens it */
-      if(tch){var d0=rmDrag;d0.tm=setTimeout(function(){if(rmDrag!==d0)return;d0.armed=true;b.classList.add('drag');try{navigator.vibrate&&navigator.vibrate(12)}catch(_){}},380)}
+      if(tch){var d0=rmDrag;d0.tm=setTimeout(function(){if(rmDrag!==d0)return;d0.armed=true;b.classList.add('drag');try{navigator.vibrate&&navigator.vibrate(12)}catch(_){}},b._fl==='pn'?160:380)}
       try{b.setPointerCapture(e.pointerId)}catch(_){}
     });
     b.addEventListener('pointermove',function(e){
@@ -13850,7 +13885,7 @@ function demoNote(){
   wrap.appendChild(h('div',{class:'hnh'},[ti,pr]));wrap.appendChild(list);wrap.appendChild(h('div',{class:'imbar'},[imgs]));upd();
   return dmBox([wrap]);
 }
-function dmSw(title,ico,on,fn){
+function dmSw(title,ico,on,fn,sub){
   var sw=h('button',{class:'bsw',type:'button',role:'switch','aria-checked':String(!!on),'aria-label':title,onclick:function(){var v=sw.getAttribute('aria-checked')!=='true';sw.setAttribute('aria-checked',String(v));if(fn)fn(v)}});
   var row=h('div',{class:'bcell',onclick:function(e){if(e.target!==sw&&!sw.contains(e.target))sw.click()}},[h('i',{class:'bci',html:'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+ico+'</svg>'}),h('span',sub?{class:'bct'}:{class:'bct',text:title},sub?[h('span',{text:title}),h('span',{class:'bsub',text:sub})]:null),sw]);return row;
 }
@@ -13990,8 +14025,8 @@ var HELP_DEMO={
 var UPD={
 tr:[
 ['Son güncellemeler',[
-['Panel simgesi mıknatıs gibi','Yüzen panel simgesini üst barın bir yerine yaklaştırınca oraya oturur; basılı tutup çekince yeniden yüzer.'],
-['Nasıl kullanılır güncellendi','Hızlı notlar sekmesi Panel oldu; Zamansız Notlar sekmesinde artık Projeler de anlatılıyor.'],
+['Panel simgesi mıknatıs gibi','Yüzen panel simgesini üst barın bir yerine yaklaştırınca oraya oturur; oturmuş simgeyi tutup çekmeniz yeterli, yeniden yüzer. Hap içinde simgelerle yer değiştirir, tarihin yanındaki üst yerlere de oturur.'],
+['Nasıl kullanılır yeniden düzenlendi','Bölümler kullanım biçimine göre beş sekmede: Defter, Taşıma (tekrar ve rutinler dahil), Notlar ve projeler, Panel ve hızlı notlar, Diğer. Projeler de anlatılıyor.'],
 ['Zamansız Notlar simgesi tek yerde','Simgeyi üst bara ya da panele taşıdığınızda alttaki ∞ düğmesi kalkar; simge iki kez görünmez. Gizlerseniz ya da Sıfırlarsanız ∞ geri gelir.'],
 ['Boş bir defterle başlarsınız','İlk açılışta örnek içerik eklenmiyor; temiz bir defter sizi karşılar. İsterseniz Ayarlar › Hakkında’dan örnekleri sonradan ekleyebilirsiniz.'],
 ['yarindefteri.com adresine taşındık','Yarın Defteri artık yarindefteri.com adresinde. Drive eşitlemesi açıksa aynı Google hesabıyla bağlandığınızda verileriniz yeni adreste de gelir.'],
@@ -14054,8 +14089,8 @@ tr:[
 ],
 en:[
 ['Latest updates',[
-['Panel icon like a magnet','Bring the floating panel icon near a place in the top bar and it settles there; press and hold to pull it out and float it again.'],
-['How to use updated','The Quick notes tab is now Panel; the Timeless Notes tab now covers Projects too.'],
+['Panel icon like a magnet','Bring the floating panel icon near a place in the top bar and it settles there; just grab a docked icon and pull to float it again. It swaps places with other icons and can also sit beside the date.'],
+['How to use reorganised','Sections are grouped by how you use them, in five tabs: Notebook, Moving (with repeats and routines), Notes and projects, Panel and quick notes, More. Projects are explained too.'],
 ['Timeless Notes icon in one place','When you move the icon to the top bar or the panel, the ∞ button in the bottom bar goes away, so it never shows twice. Hide it or Reset and ∞ comes back.'],
 ['You start with an empty notebook','No example content is added on first launch; a clean notebook greets you. You can still add the examples later from Settings › About.'],
 ['Now at yarindefteri.com','Yarın Defteri now lives at yarindefteri.com. If Drive sync is on, your data comes along when you connect with the same Google account.'],
@@ -14273,7 +14308,6 @@ function openHelp(){
     });
     return h('div',{class:'hx'},[btn,pn]);
   }
-  p.appendChild(h('div',{class:'hdragq'},[acc(DRAG_I,T.dragT,T.dragTx,false)]));
   var htab=0;
   var hseg=h('div',{class:'seg hseg',role:'tablist'});
   var G=function(d){return '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'+d+'</svg>'};
@@ -14307,13 +14341,27 @@ function openHelp(){
     G('<path d="M6 9l6 6 6-6z"/>'),
     GRIP_I,TRASH_I,LATER_I,G('<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>'),
     G('<path d="M3 8a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>'),G('<path d="M4 6h16M4 12h10M4 18h6"/><path d="M16 14l2 2 3-4"/>'),G('<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 14h8M8 17h8"/>'),TRASH_I];
+  var HGROUPS=[
+    ['a0','a1','a2','a3','a4','a5','a6','a8','a9'],
+    ['d','a7','a11','a14'],
+    ['n0','n1','n2','n3','n4','n5','n6','n7','n8','n9','n10','n11','n12','n13'],
+    ['p0','a16','p1','p2','p3','p4','p5'],
+    ['a12','a15','a10']
+  ];
   function drawHelp(){
     cols.innerHTML='';
     Array.prototype.forEach.call(hseg.children,function(b,k){b.setAttribute('aria-pressed',String(k===htab));b.setAttribute('aria-selected',String(k===htab))});
-    var secs=htab===0?T.help:htab===1?T.helpPin:T.helpNb;
-    secs.forEach(function(sec,i){
-      var txt=sec[1],ic=htab===0?HI[i]:htab===1?HI_PIN[i]:HI_NB[i];
-      cols.appendChild(acc(ic,sec[0],txt,true,HELP_DEMO[htab+':'+i]));
+    /* sections are grouped by how they are used: a = T.help, p = T.helpPin, n = T.helpNb (the order inside each list is the same in both languages); d = the drag-and-drop box */
+    HGROUPS[htab].forEach(function(tok){
+      var sec,ic,demo,html=true;
+      if(tok==='d'){sec=[T.dragT,T.dragTx];ic=DRAG_I;demo=null;html=false}
+      else{
+        var k=tok.charAt(0),i=+tok.slice(1);
+        sec=(k==='a'?T.help:k==='p'?T.helpPin:T.helpNb)[i];
+        ic=(k==='a'?HI:k==='p'?HI_PIN:HI_NB)[i];
+        demo=HELP_DEMO[(k==='a'?0:k==='p'?1:2)+':'+i];
+      }
+      if(sec)cols.appendChild(acc(ic,sec[0],sec[1],html,demo));
     });
   }
   T.helpTabs.forEach(function(nm,k){
