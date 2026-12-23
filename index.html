@@ -2282,6 +2282,7 @@ body.dragging-now{-webkit-user-select:none;user-select:none;cursor:grabbing}
 .row.dragging,.qrow.dragging{opacity:.3}
 body.arrows-on .arrow{box-shadow:0 0 0 1.5px var(--blue-soft);color:var(--blue);background:var(--blue-wash)}
 body.tabs-on .tab:not(.on){box-shadow:inset 0 0 0 1.5px var(--blue-soft)}
+body.dragging-now .gear.nbbar.over{background:var(--blue-wash);box-shadow:inset 0 0 0 2px var(--blue);color:var(--blue)}
 body.tabs-on .tab.over{background:var(--blue-wash);box-shadow:inset 0 0 0 2px var(--blue);color:var(--blue)}
 body.arrows-on .arrow.over{background:var(--blue-soft);box-shadow:0 0 0 2px var(--blue)}
 /* header in two rows: the date as a title between the two period arrows, and below it the icons (left and right, as many as needed); a held note can be dropped on an arrow */
@@ -3315,7 +3316,7 @@ function load(){
     var raw=localStorage.getItem(STORE);
     if(raw){
       var o=JSON.parse(raw);
-      return {lang:o&&o.lang==='tr'?'tr':'en',font:'plain',pinDark:(o&&typeof o.pinDark==='boolean')?o.pinDark:null,seeded:!!(o&&o.seeded),tours:(o&&o.tours&&typeof o.tours==='object'&&!Array.isArray(o.tours))?o.tours:{},mfold:(o&&o.mfold&&typeof o.mfold==='object'&&!Array.isArray(o.mfold))?o.mfold:{},decadeStart:(o&&typeof o.decadeStart==='number')?o.decadeStart:new Date().getFullYear(),zoom:zoomOk(o&&o.zoom),theme:(o&&(o.theme==='light'||o.theme==='dark'))?o.theme:null,yrev:!!(o&&o.yrev),noDec:!!(o&&o.noDec),decOffN:(o&&typeof o.decOffN==='number')?Math.max(0,Math.min(3,Math.floor(o.decOffN))):0,lite:false/* Rafine mod ayarlardan kaldırıldı; kod duruyor, eski kayıtlar normal modda açılır */,selbar:!(o&&o.selbar===false),tbar:!(o&&o.tbar===false),rmOn:!(o&&o.rmOn===false),rtOn:!(o&&o.rtOn===false),encOn:!!(o&&o.encOn),bkEnc:!!(o&&o.bkEnc),bkSalt:(o&&typeof o.bkSalt==='string')?o.bkSalt.slice(0,64):'',bkKey:(o&&typeof o.bkKey==='string')?o.bkKey.slice(0,80):'',encSalt:(o&&typeof o.encSalt==='string')?o.encSalt.slice(0,64):'',encChk:(o&&typeof o.encChk==='string')?o.encChk.slice(0,200):'',encRem:(o&&typeof o.encRem==='string')?o.encRem.slice(0,80):'',rmPos:rmPosOk(o&&o.rmPos),hideDone:!!(o&&o.hideDone),mailOn:!!(o&&o.mailOn),mks:mkLoadList(o),mkTab:(o&&typeof o.mkTab==='string')?o.mkTab.slice(0,26):'all',mkRead:mkReadClean(o&&o.mkRead),mkName:(o&&typeof o.mkName==='string')?o.mkName.slice(0,40):'',mkLock:mkLockClean(o&&o.mkLock),mkDraft:mkDraftClean(o&&o.mkDraft),mkHide:mkHideClean(o&&o.mkHide),bar:barClean(o&&o.bar)||(o&&o.v===1?barClean({l:['_','jr'],r:['_','gear'],p:['mk','pin','rm','search','sync'],f:'pn'}):null),panelSide:(o&&o.panelSide==='r')?'r':'l',flOpen:(o&&['up','down','left','right'].indexOf(o.flOpen)>=0)?o.flOpen:'auto',panelOff:!!(o&&o.panelOff),barDn:!!(o&&o.barDn),mkView:(o&&(o.mkView==='two'||o.mkView==='card'))?o.mkView:'one',mkSort:(o&&o.mkSort==='old')?'old':'new',mkTSort:(o&&o.mkTSort==='new')?'new':'old',mkFs:(o&&typeof o.mkFs==='number'&&o.mkFs>=.8&&o.mkFs<=1.6)?o.mkFs:1,mkAt:(o&&typeof o.mkAt==='number')?o.mkAt:0,mkSg:(o&&typeof o.mkSg==='string')?o.mkSg:null,syncOn:!!(o&&o.syncOn),syncEmail:(o&&typeof o.syncEmail==='string')?o.syncEmail:'',syncRev:(o&&typeof o.syncRev==='number')?o.syncRev:null,editAt:(o&&typeof o.editAt==='number')?o.editAt:0,dirty:!!(o&&o.dirty),syncLast:(o&&typeof o.syncLast==='number')?o.syncLast:0,pins:cleanPins(o&&o.pins)||[],nb:cleanNb(o&&o.nb),projects:cleanProjects(o&&o.projects)||[],items:clean(o)||[]};
+      return {lang:o&&o.lang==='tr'?'tr':'en',font:'plain',pinDark:(o&&typeof o.pinDark==='boolean')?o.pinDark:null,seeded:!!(o&&o.seeded),tours:(o&&o.tours&&typeof o.tours==='object'&&!Array.isArray(o.tours))?o.tours:{},mfold:(o&&o.mfold&&typeof o.mfold==='object'&&!Array.isArray(o.mfold))?o.mfold:{},decadeStart:(o&&typeof o.decadeStart==='number')?o.decadeStart:new Date().getFullYear(),zoom:zoomOk(o&&o.zoom),theme:(o&&(o.theme==='light'||o.theme==='dark'))?o.theme:null,yrev:!!(o&&o.yrev),noDec:!!(o&&o.noDec),decOffN:(o&&typeof o.decOffN==='number')?Math.max(0,Math.min(3,Math.floor(o.decOffN))):0,lite:false/* Rafine mod ayarlardan kaldırıldı; kod duruyor, eski kayıtlar normal modda açılır */,selbar:!(o&&o.selbar===false),tbar:!(o&&o.tbar===false),rmOn:!(o&&o.rmOn===false),rtOn:!(o&&o.rtOn===false),encOn:!!(o&&o.encOn),bkEnc:!!(o&&o.bkEnc),bkSalt:(o&&typeof o.bkSalt==='string')?o.bkSalt.slice(0,64):'',bkKey:(o&&typeof o.bkKey==='string')?o.bkKey.slice(0,80):'',encSalt:(o&&typeof o.encSalt==='string')?o.encSalt.slice(0,64):'',encChk:(o&&typeof o.encChk==='string')?o.encChk.slice(0,200):'',encRem:(o&&typeof o.encRem==='string')?o.encRem.slice(0,80):'',rmPos:rmPosOk(o&&o.rmPos),hideDone:!!(o&&o.hideDone),mailOn:!!(o&&o.mailOn),mks:mkLoadList(o),mkTab:(o&&typeof o.mkTab==='string')?o.mkTab.slice(0,26):'all',mkRead:mkReadClean(o&&o.mkRead),mkName:(o&&typeof o.mkName==='string')?o.mkName.slice(0,40):'',mkLock:mkLockClean(o&&o.mkLock),mkDraft:mkDraftClean(o&&o.mkDraft),mkHide:mkHideClean(o&&o.mkHide),bar:barClean(o&&o.bar)||(o&&o.v===1?barClean({l:['_','jr'],r:['_','gear'],p:['mk','pin','rm','search','sync'],f:'pn'}):null),panelSide:(o&&o.panelSide==='r')?'r':'l',flOpen:(o&&['up','down','left','right'].indexOf(o.flOpen)>=0)?o.flOpen:'auto',panelOff:!!(o&&o.panelOff),barDn:!!(o&&o.barDn),nbOut:!!(o&&o.nbOut),mkView:(o&&(o.mkView==='two'||o.mkView==='card'))?o.mkView:'one',mkSort:(o&&o.mkSort==='old')?'old':'new',mkTSort:(o&&o.mkTSort==='new')?'new':'old',mkFs:(o&&typeof o.mkFs==='number'&&o.mkFs>=.8&&o.mkFs<=1.6)?o.mkFs:1,mkAt:(o&&typeof o.mkAt==='number')?o.mkAt:0,mkSg:(o&&typeof o.mkSg==='string')?o.mkSg:null,syncOn:!!(o&&o.syncOn),syncEmail:(o&&typeof o.syncEmail==='string')?o.syncEmail:'',syncRev:(o&&typeof o.syncRev==='number')?o.syncRev:null,editAt:(o&&typeof o.editAt==='number')?o.editAt:0,dirty:!!(o&&o.dirty),syncLast:(o&&typeof o.syncLast==='number')?o.syncLast:0,pins:cleanPins(o&&o.pins)||[],nb:cleanNb(o&&o.nb),projects:cleanProjects(o&&o.projects)||[],items:clean(o)||[]};
     }
   }catch(e){storageOK=false}
   return {barDn:true,lang:'en',font:'plain',pinDark:null,seeded:false,tours:{},mfold:{},decadeStart:new Date().getFullYear(),zoom:1,theme:null,lite:false,selbar:true,tbar:true,yrev:false,noDec:false,decOffN:0,hideDone:false,mailOn:false,mks:[],mkTab:'all',mkRead:{},mkName:'',mkDraft:{},mkLock:null,mkAt:0,mkSg:null,mkHide:{},encOn:false,bkEnc:false,bkSalt:'',bkKey:'',encSalt:'',encChk:'',encRem:'',syncOn:false,syncEmail:'',syncRev:null,editAt:0,dirty:false,syncLast:0,pins:[],nb:{tabs:[],notes:[]},projects:[],items:[]};
@@ -3326,7 +3327,7 @@ function persist(){
   try{lnSync()}catch(e){}
   mkXfTouch();
   if(idbOK)imFill();
-  try{localStorage.setItem(STORE,JSON.stringify({v:1,lang:S.lang,font:S.font,pinDark:S.pinDark,seeded:S.seeded,tours:S.tours,mfold:S.mfold,zoom:S.zoom,theme:S.theme,yrev:S.yrev,noDec:S.noDec,decOffN:S.decOffN||0,lite:S.lite,selbar:S.selbar,tbar:S.tbar!==false,hideDone:S.hideDone,mailOn:!!S.mailOn,mks:mkSavedLocal(),mkTab:S.mkTab||'all',mkRead:S.mkRead,mkName:S.mkName||'',mkDraft:S.mkLock?{}:(S.mkDraft||{}),mkLock:S.mkLock||null,mkAt:S.mkAt||0,mkSg:S.mkSg==null?null:S.mkSg,mkHide:S.mkHide||{},bar:S.bar||null,panelSide:S.panelSide==='r'?'r':'l',flOpen:S.flOpen||'auto',panelOff:!!S.panelOff,barDn:!!S.barDn,mkView:S.mkView==='two'||S.mkView==='card'?S.mkView:'one',mkSort:S.mkSort==='old'?'old':'new',mkTSort:S.mkTSort==='new'?'new':'old',mkFs:(typeof S.mkFs==='number'&&S.mkFs>=.8&&S.mkFs<=1.6)?S.mkFs:1,rmOn:S.rmOn!==false,rtOn:S.rtOn!==false,encOn:!!S.encOn,bkEnc:!!S.bkEnc,bkSalt:S.bkSalt||'',bkKey:S.bkKey||'',encSalt:S.encSalt||'',encChk:S.encChk||'',encRem:S.encRem||'',rmPos:S.rmPos||null,syncOn:S.syncOn,syncEmail:S.syncEmail||'',syncRev:S.syncRev,editAt:S.editAt||0,dirty:S.dirty,syncLast:S.syncLast,decadeStart:S.decadeStart,pins:S.pins,nb:imNb(),projects:imSlim(S.projects),items:imSlim(realItems())}));}
+  try{localStorage.setItem(STORE,JSON.stringify({v:1,lang:S.lang,font:S.font,pinDark:S.pinDark,seeded:S.seeded,tours:S.tours,mfold:S.mfold,zoom:S.zoom,theme:S.theme,yrev:S.yrev,noDec:S.noDec,decOffN:S.decOffN||0,lite:S.lite,selbar:S.selbar,tbar:S.tbar!==false,hideDone:S.hideDone,mailOn:!!S.mailOn,mks:mkSavedLocal(),mkTab:S.mkTab||'all',mkRead:S.mkRead,mkName:S.mkName||'',mkDraft:S.mkLock?{}:(S.mkDraft||{}),mkLock:S.mkLock||null,mkAt:S.mkAt||0,mkSg:S.mkSg==null?null:S.mkSg,mkHide:S.mkHide||{},bar:S.bar||null,panelSide:S.panelSide==='r'?'r':'l',flOpen:S.flOpen||'auto',panelOff:!!S.panelOff,barDn:!!S.barDn,nbOut:!!S.nbOut,mkView:S.mkView==='two'||S.mkView==='card'?S.mkView:'one',mkSort:S.mkSort==='old'?'old':'new',mkTSort:S.mkTSort==='new'?'new':'old',mkFs:(typeof S.mkFs==='number'&&S.mkFs>=.8&&S.mkFs<=1.6)?S.mkFs:1,rmOn:S.rmOn!==false,rtOn:S.rtOn!==false,encOn:!!S.encOn,bkEnc:!!S.bkEnc,bkSalt:S.bkSalt||'',bkKey:S.bkKey||'',encSalt:S.encSalt||'',encChk:S.encChk||'',encRem:S.encRem||'',rmPos:S.rmPos||null,syncOn:S.syncOn,syncEmail:S.syncEmail||'',syncRev:S.syncRev,editAt:S.editAt||0,dirty:S.dirty,syncLast:S.syncLast,decadeStart:S.decadeStart,pins:S.pins,nb:imNb(),projects:imSlim(S.projects),items:imSlim(realItems())}));}
   catch(e){storageOK=false;if(!warned){warned=true;toast(T.noStore)}}
   if(idbOK)imSync();
 }
@@ -6038,7 +6039,12 @@ function buildTabs(){
   visLayers().forEach(function(l){
     box.appendChild(h('button',{class:'tab'+(l===view?' on':''),type:'button',text:T[l],'data-layer':l,'aria-current':l===view?'page':null,onclick:function(){view=l;render();window.scrollTo(0,0);if(l==='week')weekToday()}}));
   });
-  box.appendChild(h('button',{class:'tab tabnb'+(view==='nb'?' on':''),type:'button',html:NB_I,'data-layer':'nb','aria-label':T.nb,title:T.nb,'aria-current':view==='nb'?'page':null,onclick:function(){openNotebook()}}));
+  if(!nbBarShown())box.appendChild(h('button',{class:'tab tabnb'+(view==='nb'?' on':''),type:'button',html:NB_I,'data-layer':'nb','aria-label':T.nb,title:T.nb,'aria-current':view==='nb'?'page':null,onclick:function(){openNotebook()}}));
+}
+/* the Timeless Notes icon the person moved into the top bar or panel replaces the one in the bottom bar */
+function nbBarShown(){
+  if(!S.nbOut)return false;
+  var g=barGet();return g.l.concat(g.r,g.p,g.a,g.b,[g.f]).indexOf('nb')>=0;
 }
 var lastNav='';
 /* ---------- back button: step back through views, close sheets, then ask before leaving ---------- */
@@ -6751,7 +6757,13 @@ function flUpdate(){
 }
 function barSetNodes(){
   var box=h('div',{class:'barbox'});
-  function save(nb){S.bar=nb;persist();render();spUpdate();draw()}
+  /* where the Timeless Notes icon sits in a layout: a group letter, or 'x' when it is hidden */
+  function nbGrp(b){b=b||BAR_DEF;if(b.f==='nb')return 'f';var g=null;['l','r','p'].forEach(function(k){if(b[k]&&b[k].indexOf('nb')>=0)g=k});['a','b'].forEach(function(k){if(b[k]&&b[k].indexOf('nb')>=0)g=k});return g||'x'}
+  function save(nb){
+    /* once the icon is moved to any place of the top bar or panel, the bottom bar gives up its own copy (no icon twice); hiding it brings the bottom one back */
+    var og=nbGrp(barClean(S.bar)||BAR_DEF),ng=nbGrp(barClean(nb)||nb);if(og!==ng)S.nbOut=(ng!=='x');
+    S.bar=nb;persist();buildTabs();render();spUpdate();draw()
+  }
   function copy(B){return {l:B.l.slice(),r:B.r.slice(),p:B.p.slice(),f:B.f,a:B.a.slice(),b:B.b.slice()}}
   var GRIP='<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><circle cx="9" cy="6" r="1.6"/><circle cx="15" cy="6" r="1.6"/><circle cx="9" cy="12" r="1.6"/><circle cx="15" cy="12" r="1.6"/><circle cx="9" cy="18" r="1.6"/><circle cx="15" cy="18" r="1.6"/></svg>';
   function draw(){
@@ -6937,7 +6949,7 @@ function barSetNodes(){
       h('button',{type:'button',class:!S.barDn?'on':'',text:BSt('rowU'),onclick:function(){S.barDn=false;persist();render();draw()}}),
       h('button',{type:'button',class:S.barDn?'on':'',text:BSt('rowD'),onclick:function(){S.barDn=true;persist();render();draw()}})
     ])]));
-    box.appendChild(h('div',{class:'sbtns'},[h('button',{type:'button',class:'sbtn',text:BSt('reset'),onclick:function(){S.bar=null;S.panelSide='l';S.flOpen='auto';S.barDn=true;persist();render();draw()}})]));
+    box.appendChild(h('div',{class:'sbtns'},[h('button',{type:'button',class:'sbtn',text:BSt('reset'),onclick:function(){S.bar=null;S.nbOut=false;S.panelSide='l';S.flOpen='auto';S.barDn=true;persist();buildTabs();render();draw()}})]));
     box.appendChild(h('p',{class:'snote',text:BSt('note')}));
     if(S.panelOff)box.appendChild(h('p',{class:'snote',text:BSt('pOff')}));
   }
@@ -13874,6 +13886,7 @@ var HELP_DEMO={
 var UPD={
 tr:[
 ['Son güncellemeler',[
+['Zamansız Notlar simgesi tek yerde','Simgeyi üst bara ya da panele taşıdığınızda alttaki ∞ düğmesi kalkar; simge iki kez görünmez. Gizlerseniz ya da Sıfırlarsanız ∞ geri gelir.'],
 ['Boş bir defterle başlarsınız','İlk açılışta örnek içerik eklenmiyor; temiz bir defter sizi karşılar. İsterseniz Ayarlar › Hakkında’dan örnekleri sonradan ekleyebilirsiniz.'],
 ['yarindefteri.com adresine taşındık','Yarın Defteri artık yarindefteri.com adresinde. Drive eşitlemesi açıksa aynı Google hesabıyla bağlandığınızda verileriniz yeni adreste de gelir.'],
 ['Notlar ve yedekte düzeltmeler','Zamansız Notlar’da yazdığınız metin artık yazarken kaydolur; sekme kapansa da kaybolmaz. Not çöpündeki her notun altında “Geri koyun” düğmesi var. Yedek dosyasını seçince sonuç mesajı ve “Bu cihaza yükleyin” düğmesi ekrana kayar.'],
@@ -13935,6 +13948,7 @@ tr:[
 ],
 en:[
 ['Latest updates',[
+['Timeless Notes icon in one place','When you move the icon to the top bar or the panel, the ∞ button in the bottom bar goes away, so it never shows twice. Hide it or Reset and ∞ comes back.'],
 ['You start with an empty notebook','No example content is added on first launch; a clean notebook greets you. You can still add the examples later from Settings › About.'],
 ['Now at yarindefteri.com','Yarın Defteri now lives at yarindefteri.com. If Drive sync is on, your data comes along when you connect with the same Google account.'],
 ['Notes and backup fixes','Text you type in Timeless Notes is now saved as you type, so closing the tab can’t lose it. Every note in the notes Trash has a “Put back” button. After choosing a backup file, the result message and the “Load onto this device” button scroll into view.'],
@@ -14024,7 +14038,7 @@ function openInstall(back){
   p.appendChild(ol);
   showSheet(p,true);
 }
-var UPD_IC=[['add','upd','nbd','tbr','cal','pin','ent','arch','pjd','play','rep','tbr','rtn','rtn','jr','srch','lock','cal','play','upd','set','pjd','pjd','set','cal','cal','lock','nbd','add','nbd','cld','cal','arch','sy','sy','ent','arch','set','add','rep','pin','rep','rm','rm','bub','rpn','tbl','upd'],['rep','arch','img','nbd','set','trash',null]];
+var UPD_IC=[['nbd','add','upd','nbd','tbr','cal','pin','ent','arch','pjd','play','rep','tbr','rtn','rtn','jr','srch','lock','cal','play','upd','set','pjd','pjd','set','cal','cal','lock','nbd','add','nbd','cld','cal','arch','sy','sy','ent','arch','set','add','rep','pin','rep','rm','rm','bub','rpn','tbl','upd'],['rep','arch','img','nbd','set','trash',null]];
 function upIc(k){
   var G=function(d){return '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+d+'</svg>'};
   return {tbr:'<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="9.5" width="18" height="5" rx="2.5"/><path d="M6.5 12h5"/></svg>',rtn:RT_I,add:'<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M12 8v6M9 11h6"/></svg>',pin:NOTE,sy:SYNC_I,dec:DEC_I,ent:ENT_I,rm:ALARM_I,bub:ALARM_I,rpn:REP_I,rep:REP_I,arch:ARCH_I,img:IMG_I,nbd:NB_I,trash:TRASH_I,cal:CAL_I,cld:wxIcon('part',20),
@@ -14712,12 +14726,12 @@ function updateDrag(){
   ghost.style.transform='translate('+Math.round(x+16)+'px,'+Math.round(y-26)+'px)';
   var el=document.elementFromPoint(x,y);
   var zone=el&&el.closest?el.closest('[data-layer][data-key]'):null;
-  var old=document.querySelectorAll('.dz-over,.dchip.over,.arrow.over,.tab.over,.tdrop.over');
+  var old=document.querySelectorAll('.dz-over,.dchip.over,.arrow.over,.tab.over,.nbbar.over,.tdrop.over');
   for(var i=0;i<old.length;i++){old[i].classList.remove('dz-over');old[i].classList.remove('over')}
   drag.target=null;drag.overChip=false;dropline.hidden=true;
   var tdz=el&&el.closest?el.closest('.tdrop'):null;
   if(tdz&&!tdz.hidden){drag.overChip=true;tdz.classList.add('over');drag.target={trash:true};return}
-  var nt=el&&el.closest?el.closest('.tabnb'):null;
+  var nt=el&&el.closest?el.closest('.tabnb,.nbbar'):null;
   if(nt){drag.overChip=true;nt.classList.add('over');drag.target={pin:true};return}
   var tb=el&&el.closest?el.closest('.tab[data-layer]'):null;
   if(tb){drag.overChip=true;tb.classList.add('over');drag.target={layer:tb.dataset.layer,key:keyOf(tb.dataset.layer,anchor),beforeId:null};return}
@@ -14844,7 +14858,7 @@ function finishDrag(commit){
   if(ghost){ghost.remove();ghost=null}
   var tdz=document.getElementById('trashDrop');if(tdz){tdz.hidden=true;tdz.classList.remove('over')}
   dock.hidden=true;dropline.hidden=true;document.body.classList.remove('dragging-now');document.body.classList.remove('arrows-on');document.body.classList.remove('tabs-on');
-  var l=document.querySelectorAll('.dz-over,.dchip.over,.dragging,.arrow.over,.tab.over');
+  var l=document.querySelectorAll('.dz-over,.dchip.over,.dragging,.arrow.over,.tab.over,.nbbar.over');
   for(var i=0;i<l.length;i++){l[i].classList.remove('dz-over');l[i].classList.remove('over');l[i].classList.remove('dragging')}
   setTimeout(function(){suppressClick=false},80);
   if(commit&&d&&d.target){applyDrop(d);if(mfRedraw)mfRedraw()}
