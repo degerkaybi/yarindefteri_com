@@ -2,7 +2,7 @@
 
 **Sade, katmanlı, telaşsız.** · *Simple, layered, unhurried.*
 
-[**Uygulamayı açın · Open the app**](https://degerkaybi.github.io/yarindefteri/)
+[**Uygulamayı açın · Open the app**](https://yarindefteri.com/)
 
 <img src="icon-512.png" alt="Yarın Defteri" width="96">
 
@@ -23,7 +23,7 @@ Yarın Defteri, kâğıt defterde sürekli karşılaşılan iki yorucu durumdan 
 - Türkçe ve İngilizce arayüz, açık ve koyu tema
 - Telefona uygulama gibi kurulur (PWA), çevrimdışı çalışır
 
-**Gizlilik:** Verileriniz yalnızca cihazınızda durur; hesap ve sunucu yoktur. İsteğe bağlı Google Drive eşitlemesi yalnızca uygulamaya ait gizli bir klasörü kullanır ve parolayla şifrelenebilir. İsteğe bağlı Mektuplar da yalnızca sizin seçtiğiniz iki dosyaya erişir ve mektuplar tarayıcıda şifrelenir. Ayrıntılar: [Gizlilik Politikası](https://degerkaybi.github.io/yarindefteri/gizlilik.html) · [Kullanım Şartları](https://degerkaybi.github.io/yarindefteri/sartlar.html)
+**Gizlilik:** Verileriniz yalnızca cihazınızda durur; hesap ve sunucu yoktur. İsteğe bağlı Google Drive eşitlemesi yalnızca uygulamaya ait gizli bir klasörü kullanır ve parolayla şifrelenebilir. İsteğe bağlı Mektuplar da yalnızca sizin seçtiğiniz iki dosyaya erişir ve mektuplar tarayıcıda şifrelenir. Ayrıntılar: [Gizlilik Politikası](https://yarindefteri.com/gizlilik.html) · [Kullanım Şartları](https://yarindefteri.com/sartlar.html)
 
 ## English
 
@@ -40,7 +40,7 @@ Yarın Defteri ("Tomorrow's Notebook") grew out of two tiring things about paper
 - Turkish and English interface, light and dark themes
 - Installs on your phone like an app (PWA) and works offline
 
-**Privacy:** your data stays on your device; there is no account and no server. Optional Google Drive sync uses only a hidden app-specific folder and can be password-encrypted. Optional Letters reach only the two files you pick, and letters are encrypted in the browser. Details: [Privacy Policy](https://degerkaybi.github.io/yarindefteri/gizlilik.html#en) · [Terms](https://degerkaybi.github.io/yarindefteri/sartlar.html#en)
+**Privacy:** your data stays on your device; there is no account and no server. Optional Google Drive sync uses only a hidden app-specific folder and can be password-encrypted. Optional Letters reach only the two files you pick, and letters are encrypted in the browser. Details: [Privacy Policy](https://yarindefteri.com/gizlilik.html#en) · [Terms](https://yarindefteri.com/sartlar.html#en)
 
 ## Teknik notlar · Technical notes
 

@@ -4,7 +4,7 @@ Mektuplar çalışmak için Google Cloud'da (Defter'in mevcut OAuth projesi, pro
 
 1. OAuth onay ekranı (Google Auth Platform > Data Access / Veri erişimi): `https://www.googleapis.com/auth/drive.file` kapsamını ekle ve Save de. Bu kapsam "hassas olmayan" gruptadır; ek doğrulama gerekmez. Uygulama "Testing" durumundaysa (Audience), mektuplaşacak herkesi "Test users" listesine ekle (kendini de).
 2. APIs & Services > Library: **Google Picker API**'yi etkinleştir.
-3. APIs & Services > Credentials > Create credentials > API key: Application restrictions = Websites, `https://degerkaybi.github.io/*`; API restrictions = Google Picker API. Anahtar index.html'de `var MKEY='...';` satırına yazılıdır (herkese açık bir tarayıcı anahtarıdır; site kısıtı ile korunur).
+3. APIs & Services > Credentials > Create credentials > API key: Application restrictions = Websites, `https://yarindefteri.com/*`, `https://www.yarindefteri.com/*` ve (eski adres açık kaldığı sürece) `https://degerkaybi.github.io/*`; API restrictions = Google Picker API. Anahtar index.html'de `var MKEY='...';` satırına yazılıdır (herkese açık bir tarayıcı anahtarıdır; site kısıtı ile korunur).
 
 Ayrıca Drive API'nin projede açık olması gerekir (yedek eşitleme için zaten açık).
 
