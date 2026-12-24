@@ -2044,6 +2044,7 @@ select option:disabled{color:var(--ink-faint)}
 @media (prefers-reduced-motion:reduce){.stabp.slR,.stabp.slL{animation:none}}
 .bsec{border-top:1px solid var(--rule)}.bsec:first-child{border-top:0}
 .bhead{font:600 12px/1 var(--sans);letter-spacing:.02em;color:var(--blue);padding:16px 0 12px}
+.sbtn.mkok{color:var(--blue)}
 .sbtn.pend::after{content:'';display:inline-block;width:7px;height:7px;margin-left:7px;border-radius:50%;background:var(--blue);vertical-align:5px}
 .bhead.pend::after{content:'';display:inline-block;width:7px;height:7px;margin-left:8px;border-radius:50%;background:var(--blue);vertical-align:middle}
 .bcells{display:block;margin:14px 0 8px;padding:0 14px;border-radius:14px;background:var(--chip)}
@@ -12287,7 +12288,7 @@ Object.assign(MKS.tr,{
   inviteB:'Karşındakinin Google e-postasını ve kendi adını yaz; adın karşıda görünür. Bununla bir davet linki oluşur; karşındakine kendiliğinden bir şey gitmez, linki ona sen iletirsin. En fazla 5 kişiyle yazışabilirsin; her biriyle ayrı, özel.',
   nameLbl:'Adın (karşındakine görünür)',namePh:'örn. Ada',inviteGo:'Linki oluştur',
   readyT:'Davet linki oluşturuldu',readyB:'Link hazır, ama karşındakine henüz bir şey gitmedi. Bunu ilgili kişiye sen ilet: e-postasına yaz, mesajla ya da hesabından gönder. Aşağıdaki düğmeler yardımcı olur. O linke dokunup katılınca kendiliğinden bağlanırsınız.',
-  creating:'Oluşturuluyor…',joining:'Bağlanıyor…',saving:'Kaydediliyor…',
+  copiedBtn:'✓ Kopyalandı',mailOpening:'E-posta açılıyor…',creating:'Oluşturuluyor…',joining:'Bağlanıyor…',saving:'Kaydediliyor…',
   mailBtn:'E-postayla gönder',mailHow:'Linke dokununca adını yaz ve Katıl’a bas. Google’dan izin istenir; açılan pencerede iki dosyayı da seç. Yarın Defteri’nde mektuplar yalnızca sizin ikinizin Google Drive’ında durur.',
   share:'Başka uygulamayla gönder',copyL:'Linki kopyala',ok:'Tamam',
   waitNote2:'Davet linki hazır: {e}. Linki ona henüz iletmediysen aşağıdan gönder; karşındaki linke dokunup katılınca kendiliğinden bağlanırsınız.',
@@ -12308,7 +12309,7 @@ Object.assign(MKS.en,{
   inviteB:'Type the other person’s Google email and your own name; your name shows on their side. This creates an invite link; nothing is sent to them by itself, you pass the link on. You can write with up to 5 people; each one is separate and private.',
   nameLbl:'Your name (shown to them)',namePh:'e.g. Ada',inviteGo:'Create the link',
   readyT:'Invite link created',readyB:'The link is ready, but nothing has gone to them yet. Pass it on to the person yourself: write to their email, send a message or send it to their account. The buttons below help. When they tap it and join, you are connected by itself.',
-  creating:'Creating…',joining:'Connecting…',saving:'Saving…',
+  copiedBtn:'✓ Copied',mailOpening:'Opening your mail app…',creating:'Creating…',joining:'Connecting…',saving:'Saving…',
   mailBtn:'Send by email',mailHow:'Tap the link, type your name and press Join. Google asks for permission; in the window that opens, pick both files. In Yarın Defteri, letters stay only in your two Google Drives.',
   share:'Send with another app',copyL:'Copy the link',ok:'Done',
   waitNote2:'Invite link ready: {e}. If you have not passed the link on yet, send it below; when they tap it and join, you are connected by itself.',
@@ -12413,9 +12414,9 @@ function mkPersonCard(m,locked){
   card.appendChild(h('div',{class:'mkpct'},[dot,h('span',{text:m.st==='on'?(mkWho(m.id)||'—'):(M('waitFor')+': '+(m.other||''))})]));
   if(m.st==='wait'&&m.k){
     card.appendChild(h('p',{class:'snote',text:M('waitNote2').replace('{e}',m.other)}));
-    sb.appendChild(btn(M('mailBtn'),function(){mkMailLink(m)}));
-    sb.appendChild(btn(M('share'),function(){mkShareLink(m)}));
-    sb.appendChild(btn(M('copyL'),function(){mkCopyLink(m)}));
+    sb.appendChild(btn(M('mailBtn'),function(e){mkMailLink(m,e.currentTarget)}));
+    sb.appendChild(btn(M('share'),function(e){mkShareLink(m,e.currentTarget)}));
+    sb.appendChild(btn(M('copyL'),function(e){mkCopyLink(m,e.currentTarget)}));
     sb.appendChild(btn(M('refresh'),function(){
       mkWaitCheck(m,true).then(function(ok){
         if(ok){toast(M('joined').replace('{e}',mkWho(m.id)));mkStart();render()}else toast(M('stillWait'));
@@ -12855,25 +12856,33 @@ function mkRenameForm(c){
     run:function(v){c.nm=v.name.trim().slice(0,40);S.mkName=c.nm;persist();return mkPushName(c)},
     done:function(){toast(M('renamed'));openMkSet()}});
 }
-function mkShareLink(c){
+/* a short answer on the button itself, since the sheet covers the toast */
+function mkFlash(btn,txt){
+  if(!btn)return;
+  if(btn._o==null)btn._o=btn.textContent;
+  btn.textContent=txt;btn.classList.add('mkok');clearTimeout(btn._ft);
+  btn._ft=setTimeout(function(){btn.textContent=btn._o;btn.classList.remove('mkok');btn._o=null},1900);
+}
+function mkShareLink(c,btn){
   if(!c||!c.k)return;
   var url=mkInviteLink(c),txt=M('shText').replace('{n}',c.nm||c.me);
   if(navigator.share){navigator.share({title:M('shTitle'),text:txt,url:url}).catch(function(){})}
-  else fbCopyText(txt+' '+url,function(){toast(M('copied'))});
+  else fbCopyText(txt+' '+url,function(){toast(M('copied'));mkFlash(btn,M('copiedBtn'))});
 }
-function mkMailLink(c){
+function mkMailLink(c,btn){
   if(!c||!c.k)return;
   var url=mkInviteLink(c),body=M('shText').replace('{n}',c.nm||c.me)+'\n\n'+url+'\n\n'+M('mailHow');
   var href='mailto:'+encodeURIComponent(c.other||'').replace(/%40/g,'@')+'?subject='+encodeURIComponent(M('shTitle'))+'&body='+encodeURIComponent(body);
   var a=document.createElement('a');a.href=href;a.style.display='none';document.body.appendChild(a);a.click();a.remove();
+  mkFlash(btn,M('mailOpening'));
 }
-function mkCopyLink(c){if(c&&c.k)fbCopyText(M('shText').replace('{n}',c.nm||c.me)+' '+mkInviteLink(c),function(){toast(M('copied'))})}
+function mkCopyLink(c,btn){if(c&&c.k)fbCopyText(M('shText').replace('{n}',c.nm||c.me)+' '+mkInviteLink(c),function(){toast(M('copied'));mkFlash(btn,M('copiedBtn'))})}
 function mkInviteReady(c){
   var p=mkShell(M('readyT')),sb=h('div',{class:'sbtns'});
   p.appendChild(h('p',{class:'snote',text:M('readyB')}));
-  sb.appendChild(h('button',{class:'sbtn bkgo',type:'button',text:M('mailBtn'),onclick:function(){mkMailLink(c)}}));
-  sb.appendChild(h('button',{class:'sbtn',type:'button',text:M('share'),onclick:function(){mkShareLink(c)}}));
-  sb.appendChild(h('button',{class:'sbtn',type:'button',text:M('copyL'),onclick:function(){mkCopyLink(c)}}));
+  sb.appendChild(h('button',{class:'sbtn bkgo',type:'button',text:M('mailBtn'),onclick:function(e){mkMailLink(c,e.currentTarget)}}));
+  sb.appendChild(h('button',{class:'sbtn',type:'button',text:M('share'),onclick:function(e){mkShareLink(c,e.currentTarget)}}));
+  sb.appendChild(h('button',{class:'sbtn',type:'button',text:M('copyL'),onclick:function(e){mkCopyLink(c,e.currentTarget)}}));
   sb.appendChild(h('button',{class:'sbtn',type:'button',text:M('ok'),onclick:function(){render();openMkSet()}}));
   p.appendChild(sb);showSheet(p,true);
 }
@@ -14414,7 +14423,7 @@ var HELP_DEMO={
 var UPD={
 tr:[
 ['Son güncellemeler',[
-['Mektuplar artık hazır','Mektuplar varsayılan olarak açık geliyor; zarf simgesi günlüğün yanında duruyor. Henüz kimseyle bağlanmadıysanız simgeye basınca davet ekranı açılır. Ayarlar’dan kapatabilirsiniz.'],
+['Mektuplar artık hazır','Mektuplar varsayılan olarak açık geliyor; zarf simgesi günlüğün yanında duruyor. Henüz kimseyle bağlanmadıysanız simgeye basınca davet ekranı açılır. Davet linki ekranındaki düğmeler artık basınca yanıt veriyor (“✓ Kopyalandı” gibi). Ayarlar’dan kapatabilirsiniz.'],
 ['Mektuplar: davet linki','“Davet et” yerine <b>Davet linki oluştur</b> yazıyor; link oluşunca ekran, karşı tarafa kendiliğinden bir şey gitmediğini ve linki ilgili kişiye sizin iletmeniz gerektiğini açıkça söylüyor. Yeni <b>E-postayla gönder</b> düğmesi kendi e-posta uygulamanızı hazır metin ve bağlantıyla açar.'],
 ['Bağlantı ve biçim, Vakti gelince ile notlarda','Vakti gelince listesinde yeni yazdığınız satıra bağlantı eklerken satır kapanıp bağlantı kayboluyordu; düzeldi. Zamansız Notlar’daki tam ekran not düzenleyicisi de, alandan çıkınca kalın, vurgu ve bağlantıları işlenmiş olarak gösteriyor (==**yazı**== gibi kodlar görünmez); yazmaya dönmek için metne dokunun.'],
 ['Vakti gelince sekmesi','“Bu ay içinde” satırının yanında yeni bir sekme var: bu aya sığmayan, günü belli olmayan işler için tek bir liste. Satırı iki sekme arasında sürükleyebilir ya da satır menüsünden taşıyabilirsiniz. Başka sayfaya geçip dönünce yine “Bu ay içinde” açılır.'],
@@ -14483,7 +14492,7 @@ tr:[
 ],
 en:[
 ['Latest updates',[
-['Letters is ready','Letters now comes switched on, and the envelope sits beside the Journal. If you are not connected to anyone yet, tapping it opens the invite screen. You can switch it off in Settings.'],
+['Letters is ready','Letters now comes switched on, and the envelope sits beside the Journal. If you are not connected to anyone yet, tapping it opens the invite screen. The buttons on the invite link screen now answer when you tap them (“✓ Copied”). You can switch it off in Settings.'],
 ['Letters: the invite link','“Invite someone” is now <b>Create invite link</b>; once the link exists, the screen says plainly that nothing goes to the other person by itself and that you pass the link on. A new <b>Send by email</b> button opens your own mail app with the text and link ready.'],
 ['Links and formatting in When the time comes and notes','Adding a link to a freshly typed line in the When the time comes list closed the line and lost the link; fixed. The full-screen note editor in Timeless Notes now shows bold, highlight and links as they will look when you leave the field (no more ==**text**== code); tap the text to keep writing.'],
 ['When the time comes tab','Next to “Sometime this month” there is a new tab: one list for tasks that do not fit this month and have no day. Drag a line between the two tabs or move it from the line menu. When you leave the page and come back, “Sometime this month” opens again.'],
