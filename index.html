@@ -6646,6 +6646,17 @@ function jrNavKey(){
   if(view==='nb'||view==='year'||view==='decade')return tk;
   return dkey(anchor);
 }
+/* ← / → in the open journal change the day: plain arrows when the text field is empty or not focused, Alt + arrow always (plain arrows move the caret while writing) */
+document.addEventListener('keydown',function(e){
+  if((e.key!=='ArrowLeft'&&e.key!=='ArrowRight')||e.isComposing||e.ctrlKey||e.metaKey||e.shiftKey)return;
+  if(!jrCur||!jrCur.ta||!jrCur.kp||sheet.hidden||!sheet.querySelector('.jrpanel'))return;
+  var a=document.activeElement,ta=jrCur.ta;
+  if(a&&a!==ta&&a!==document.body&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)||a&&a.isContentEditable)return;
+  if(a===ta&&!e.altKey&&ta.value!=='')return;
+  e.preventDefault();
+  var left=e.key==='ArrowLeft';
+  jrCommit();openJournal(left?jrCur.kp:jrCur.kn,left?-1:1);
+},true);
 var jrSbEl=null,jrCur=null,jrBtnEl=h('button',{class:'gear jrbtn',id:'jrBtn',type:'button',html:JR_I,onclick:function(){openJournal(jrNavKey())}});
 function jrNavBtn(){
   jrBtnEl.setAttribute('aria-label',T.jrTi);jrBtnEl.title=T.jrTi;
@@ -7593,6 +7604,7 @@ function openJournal(key,dir){
     jrIns((before===''||/\n$/.test(before)?'':'\n')+'──────────────\n');
   }});
   var kPrev=dkey(addDays(d,-1)),kNext=dkey(addDays(d,1));
+  jrCur.kp=kPrev;jrCur.kn=kNext;
   function nv(k,left){
     var b=h('button',{type:'button',class:'jrnv','aria-label':left?T.jrPrev:T.jrNext,onclick:function(){jrCommit();openJournal(k,left?-1:1)}});
     if(k){var lb=shortDate(pd(k));if(left){b.appendChild(h('span',{text:'‹'}));b.appendChild(h('span',{text:lb}))}else{b.appendChild(h('span',{text:lb}));b.appendChild(h('span',{text:'›'}))}}
@@ -7634,8 +7646,9 @@ function openJournal(key,dir){
   p.addEventListener('touchend',function(e){
     if(!tOn)return;tOn=false;
     var t=e.changedTouches[0],dx=t.clientX-tx0,dy=t.clientY-ty0;
-    if(Math.abs(dx)<70||Math.abs(dx)<Math.abs(dy)*1.8||Date.now()-tt0>900)return;
-    if(ta.selectionStart!==ta.selectionEnd)return;
+    if(Math.abs(dx)<50||Math.abs(dx)<Math.abs(dy)*1.5||Date.now()-tt0>1200)return;
+    if(e.target&&e.target.closest&&e.target.closest('.jrimgs'))return;
+    if(document.activeElement===ta&&ta.selectionStart!==ta.selectionEnd)return;
     jrCommit();openJournal(dx<0?kNext:kPrev,dx<0?1:-1);
   },{passive:true});
   showSheet(p,true);
@@ -14592,6 +14605,7 @@ var HELP_DEMO={
 var UPD={
 tr:[
 ['Son güncellemeler',[
+['Günlükte gün değiştirme','Günlük açıkken ← / → tuşları (yazarken Alt + ok) ya da parmakla sağa-sola kaydırmak önceki ve sonraki güne geçirir.'],
 ['Günlüğe emoji','Günlüğün başlığındaki yüz simgesinden bir emoji seçin; Ay görünümünde o günün günlük simgesi yerine görünür.'],
 ['Simgeleri basılı tutup taşıyın','Üstteki ya da alttaki herhangi bir simgeye yarım saniye basılı tutun; bırakma yerleri açılır. Boş bir yere bırakınca taşınır, başka bir simgenin üstüne bırakınca ikisi yer değiştirir, “Gizli”ye bırakınca kalkar.'],
 ['Vakti gelince sekmesi','“Bu ay içinde” satırının yanında yeni bir sekme var: bu aya sığmayan, günü belli olmayan işler için tek bir liste. Satırı iki sekme arasında sürükleyebilir ya da satır menüsünden taşıyabilirsiniz. Başka sayfaya geçip dönünce yine “Bu ay içinde” açılır.'],
@@ -14660,6 +14674,7 @@ tr:[
 ],
 en:[
 ['Latest updates',[
+['Change days in the journal','With the journal open, the ← / → keys (Alt + arrow while typing) or a swipe left or right move to the previous or next day.'],
 ['An emoji for your journal','Pick an emoji with the face icon in the journal header; the month view shows it in place of that day’s journal icon.'],
 ['Hold an icon to move it','Press and hold any icon, top or bottom, for half a second and the places open. Drop it on an empty place to move it, on another icon to swap the two, or on “Hidden” to remove it.'],
 ['When the time comes tab','Next to “Sometime this month” there is a new tab: one list for tasks that do not fit this month and have no day. Drag a line between the two tabs or move it from the line menu. When you leave the page and come back, “Sometime this month” opens again.'],
@@ -14756,7 +14771,7 @@ function openInstall(back){
   p.appendChild(ol);
   showSheet(p,true);
 }
-var UPD_IC=[['jr','set','arch','set','add','sy','pin','nbd','upd','nbd','tbr','cal','pin','ent','arch','pjd','play','rep','tbr','rtn','rtn','jr','srch','lock','cal','play','upd','set','pjd','pjd','set','cal','cal','lock','nbd','add','nbd','cld','cal','arch','sy','sy','ent','arch','set','add','rep','pin','rep','rm','rm','bub','rpn','tbl','upd'],['rep','arch','img','nbd','set','trash',null]];
+var UPD_IC=[['jr','jr','set','arch','set','add','sy','pin','nbd','upd','nbd','tbr','cal','pin','ent','arch','pjd','play','rep','tbr','rtn','rtn','jr','srch','lock','cal','play','upd','set','pjd','pjd','set','cal','cal','lock','nbd','add','nbd','cld','cal','arch','sy','sy','ent','arch','set','add','rep','pin','rep','rm','rm','bub','rpn','tbl','upd'],['rep','arch','img','nbd','set','trash',null]];
 function upIc(k){
   var G=function(d){return '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+d+'</svg>'};
   return {tbr:'<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="9.5" width="18" height="5" rx="2.5"/><path d="M6.5 12h5"/></svg>',rtn:RT_I,add:'<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M12 8v6M9 11h6"/></svg>',pin:NOTE,sy:SYNC_I,dec:DEC_I,ent:ENT_I,rm:ALARM_I,bub:ALARM_I,rpn:REP_I,rep:REP_I,arch:ARCH_I,img:IMG_I,nbd:NB_I,trash:TRASH_I,cal:CAL_I,cld:wxIcon('part',20),
