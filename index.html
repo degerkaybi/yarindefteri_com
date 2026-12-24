@@ -12878,7 +12878,7 @@ function mkMailLink(c,btn){
 }
 function mkCopyLink(c,btn){if(c&&c.k)fbCopyText(M('shText').replace('{n}',c.nm||c.me)+' '+mkInviteLink(c),function(){toast(M('copied'));mkFlash(btn,M('copiedBtn'))})}
 function mkInviteReady(c){
-  var p=mkShell(M('readyT')),sb=h('div',{class:'sbtns'});
+  var p=mkShell(M('readyT')),sb=h('div',{class:'sbtns'});p.classList.add('mknar');
   p.appendChild(h('p',{class:'snote',text:M('readyB')}));
   sb.appendChild(h('button',{class:'sbtn bkgo',type:'button',text:M('mailBtn'),onclick:function(e){mkMailLink(c,e.currentTarget)}}));
   sb.appendChild(h('button',{class:'sbtn',type:'button',text:M('share'),onclick:function(e){mkShareLink(c,e.currentTarget)}}));
