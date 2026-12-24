@@ -3438,10 +3438,10 @@ function load(){
     var raw=localStorage.getItem(STORE);
     if(raw){
       var o=JSON.parse(raw);
-      return {lang:o&&o.lang==='tr'?'tr':'en',font:'plain',pinDark:(o&&typeof o.pinDark==='boolean')?o.pinDark:null,seeded:!!(o&&o.seeded),tours:(o&&o.tours&&typeof o.tours==='object'&&!Array.isArray(o.tours))?o.tours:{},mfold:(o&&o.mfold&&typeof o.mfold==='object'&&!Array.isArray(o.mfold))?o.mfold:{},decadeStart:(o&&typeof o.decadeStart==='number')?o.decadeStart:new Date().getFullYear(),zoom:zoomOk(o&&o.zoom),theme:(o&&(o.theme==='light'||o.theme==='dark'))?o.theme:null,yrev:!!(o&&o.yrev),noDec:!!(o&&o.noDec),decOffN:(o&&typeof o.decOffN==='number')?Math.max(0,Math.min(3,Math.floor(o.decOffN))):0,lite:false/* Rafine mod ayarlardan kaldırıldı; kod duruyor, eski kayıtlar normal modda açılır */,selbar:!(o&&o.selbar===false),tbar:!(o&&o.tbar===false),rmOn:!(o&&o.rmOn===false),rtOn:!(o&&o.rtOn===false),encOn:!!(o&&o.encOn),bkEnc:!!(o&&o.bkEnc),bkSalt:(o&&typeof o.bkSalt==='string')?o.bkSalt.slice(0,64):'',bkKey:(o&&typeof o.bkKey==='string')?o.bkKey.slice(0,80):'',encSalt:(o&&typeof o.encSalt==='string')?o.encSalt.slice(0,64):'',encChk:(o&&typeof o.encChk==='string')?o.encChk.slice(0,200):'',encRem:(o&&typeof o.encRem==='string')?o.encRem.slice(0,80):'',rmPos:rmPosOk(o&&o.rmPos),hideDone:!!(o&&o.hideDone),mailOn:!!(o&&o.mailOn),mks:mkLoadList(o),mkTab:(o&&typeof o.mkTab==='string')?o.mkTab.slice(0,26):'all',mkRead:mkReadClean(o&&o.mkRead),mkName:(o&&typeof o.mkName==='string')?o.mkName.slice(0,40):'',mkLock:mkLockClean(o&&o.mkLock),mkDraft:mkDraftClean(o&&o.mkDraft),mkHide:mkHideClean(o&&o.mkHide),bar:barClean(o&&o.bar)||(o&&o.v===1?barClean({l:['_','jr'],r:['_','gear'],p:['mk','pin','rm','search','sync'],f:'pn'}):null),panelSide:(o&&o.panelSide==='r')?'r':'l',flOpen:(o&&['up','down','left','right'].indexOf(o.flOpen)>=0)?o.flOpen:'auto',panelOff:!!(o&&o.panelOff),barDn:!!(o&&o.barDn),nbOut:!!(o&&o.nbOut),mkView:(o&&(o.mkView==='two'||o.mkView==='card'))?o.mkView:'one',mkSort:(o&&o.mkSort==='old')?'old':'new',mkTSort:(o&&o.mkTSort==='new')?'new':'old',mkFs:(o&&typeof o.mkFs==='number'&&o.mkFs>=.8&&o.mkFs<=1.6)?o.mkFs:1,mkAt:(o&&typeof o.mkAt==='number')?o.mkAt:0,mkSg:(o&&typeof o.mkSg==='string')?o.mkSg:null,syncOn:!!(o&&o.syncOn),syncEmail:(o&&typeof o.syncEmail==='string')?o.syncEmail:'',syncRev:(o&&typeof o.syncRev==='number')?o.syncRev:null,editAt:(o&&typeof o.editAt==='number')?o.editAt:0,dirty:!!(o&&o.dirty),syncLast:(o&&typeof o.syncLast==='number')?o.syncLast:0,pins:cleanPins(o&&o.pins)||[],nb:cleanNb(o&&o.nb),projects:cleanProjects(o&&o.projects)||[],items:clean(o)||[]};
+      return {lang:o&&o.lang==='tr'?'tr':'en',font:'plain',pinDark:(o&&typeof o.pinDark==='boolean')?o.pinDark:null,seeded:!!(o&&o.seeded),tours:(o&&o.tours&&typeof o.tours==='object'&&!Array.isArray(o.tours))?o.tours:{},mfold:(o&&o.mfold&&typeof o.mfold==='object'&&!Array.isArray(o.mfold))?o.mfold:{},decadeStart:(o&&typeof o.decadeStart==='number')?o.decadeStart:new Date().getFullYear(),zoom:zoomOk(o&&o.zoom),theme:(o&&(o.theme==='light'||o.theme==='dark'))?o.theme:null,yrev:!!(o&&o.yrev),noDec:!!(o&&o.noDec),decOffN:(o&&typeof o.decOffN==='number')?Math.max(0,Math.min(3,Math.floor(o.decOffN))):0,lite:false/* Rafine mod ayarlardan kaldırıldı; kod duruyor, eski kayıtlar normal modda açılır */,selbar:!(o&&o.selbar===false),tbar:!(o&&o.tbar===false),rmOn:!(o&&o.rmOn===false),rtOn:!(o&&o.rtOn===false),encOn:!!(o&&o.encOn),bkEnc:!!(o&&o.bkEnc),bkSalt:(o&&typeof o.bkSalt==='string')?o.bkSalt.slice(0,64):'',bkKey:(o&&typeof o.bkKey==='string')?o.bkKey.slice(0,80):'',encSalt:(o&&typeof o.encSalt==='string')?o.encSalt.slice(0,64):'',encChk:(o&&typeof o.encChk==='string')?o.encChk.slice(0,200):'',encRem:(o&&typeof o.encRem==='string')?o.encRem.slice(0,80):'',rmPos:rmPosOk(o&&o.rmPos),hideDone:!!(o&&o.hideDone),mailOn:(o&&o.mailV===2)?!!o.mailOn:true,mailV:2,mailMig:!!(o&&o.mailV!==2),mks:mkLoadList(o),mkTab:(o&&typeof o.mkTab==='string')?o.mkTab.slice(0,26):'all',mkRead:mkReadClean(o&&o.mkRead),mkName:(o&&typeof o.mkName==='string')?o.mkName.slice(0,40):'',mkLock:mkLockClean(o&&o.mkLock),mkDraft:mkDraftClean(o&&o.mkDraft),mkHide:mkHideClean(o&&o.mkHide),bar:barClean(o&&o.bar)||(o&&o.v===1?barClean({l:['_','jr'],r:['_','gear'],p:['mk','pin','rm','search','sync'],f:'pn'}):null),panelSide:(o&&o.panelSide==='r')?'r':'l',flOpen:(o&&['up','down','left','right'].indexOf(o.flOpen)>=0)?o.flOpen:'auto',panelOff:!!(o&&o.panelOff),barDn:!!(o&&o.barDn),nbOut:!!(o&&o.nbOut),mkView:(o&&(o.mkView==='two'||o.mkView==='card'))?o.mkView:'one',mkSort:(o&&o.mkSort==='old')?'old':'new',mkTSort:(o&&o.mkTSort==='new')?'new':'old',mkFs:(o&&typeof o.mkFs==='number'&&o.mkFs>=.8&&o.mkFs<=1.6)?o.mkFs:1,mkAt:(o&&typeof o.mkAt==='number')?o.mkAt:0,mkSg:(o&&typeof o.mkSg==='string')?o.mkSg:null,syncOn:!!(o&&o.syncOn),syncEmail:(o&&typeof o.syncEmail==='string')?o.syncEmail:'',syncRev:(o&&typeof o.syncRev==='number')?o.syncRev:null,editAt:(o&&typeof o.editAt==='number')?o.editAt:0,dirty:!!(o&&o.dirty),syncLast:(o&&typeof o.syncLast==='number')?o.syncLast:0,pins:cleanPins(o&&o.pins)||[],nb:cleanNb(o&&o.nb),projects:cleanProjects(o&&o.projects)||[],items:clean(o)||[]};
     }
   }catch(e){storageOK=false}
-  return {barDn:true,lang:'en',font:'plain',pinDark:null,seeded:false,tours:{},mfold:{},decadeStart:new Date().getFullYear(),zoom:1,theme:null,lite:false,selbar:true,tbar:true,yrev:false,noDec:false,decOffN:0,hideDone:false,mailOn:false,mks:[],mkTab:'all',mkRead:{},mkName:'',mkDraft:{},mkLock:null,mkAt:0,mkSg:null,mkHide:{},encOn:false,bkEnc:false,bkSalt:'',bkKey:'',encSalt:'',encChk:'',encRem:'',syncOn:false,syncEmail:'',syncRev:null,editAt:0,dirty:false,syncLast:0,pins:[],nb:{tabs:[],notes:[]},projects:[],items:[]};
+  return {barDn:true,lang:'en',font:'plain',pinDark:null,seeded:false,tours:{},mfold:{},decadeStart:new Date().getFullYear(),zoom:1,theme:null,lite:false,selbar:true,tbar:true,yrev:false,noDec:false,decOffN:0,hideDone:false,mailOn:true,mailV:2,mks:[],mkTab:'all',mkRead:{},mkName:'',mkDraft:{},mkLock:null,mkAt:0,mkSg:null,mkHide:{},encOn:false,bkEnc:false,bkSalt:'',bkKey:'',encSalt:'',encChk:'',encRem:'',syncOn:false,syncEmail:'',syncRev:null,editAt:0,dirty:false,syncLast:0,pins:[],nb:{tabs:[],notes:[]},projects:[],items:[]};
 }
 function imNb(){var nb=realNb();if(idbOK){nb.notes=imSlim(nb.notes);if(Array.isArray(nb.jr))nb.jr=imSlim(nb.jr)}return nb}
 function persist(){
@@ -3449,7 +3449,7 @@ function persist(){
   try{lnSync()}catch(e){}
   mkXfTouch();
   if(idbOK)imFill();
-  try{localStorage.setItem(STORE,JSON.stringify({v:1,lang:S.lang,font:S.font,pinDark:S.pinDark,seeded:S.seeded,tours:S.tours,mfold:S.mfold,zoom:S.zoom,theme:S.theme,yrev:S.yrev,noDec:S.noDec,decOffN:S.decOffN||0,lite:S.lite,selbar:S.selbar,tbar:S.tbar!==false,hideDone:S.hideDone,mailOn:!!S.mailOn,mks:mkSavedLocal(),mkTab:S.mkTab||'all',mkRead:S.mkRead,mkName:S.mkName||'',mkDraft:S.mkLock?{}:(S.mkDraft||{}),mkLock:S.mkLock||null,mkAt:S.mkAt||0,mkSg:S.mkSg==null?null:S.mkSg,mkHide:S.mkHide||{},bar:S.bar||null,panelSide:S.panelSide==='r'?'r':'l',flOpen:S.flOpen||'auto',panelOff:!!S.panelOff,barDn:!!S.barDn,nbOut:!!S.nbOut,mkView:S.mkView==='two'||S.mkView==='card'?S.mkView:'one',mkSort:S.mkSort==='old'?'old':'new',mkTSort:S.mkTSort==='new'?'new':'old',mkFs:(typeof S.mkFs==='number'&&S.mkFs>=.8&&S.mkFs<=1.6)?S.mkFs:1,rmOn:S.rmOn!==false,rtOn:S.rtOn!==false,encOn:!!S.encOn,bkEnc:!!S.bkEnc,bkSalt:S.bkSalt||'',bkKey:S.bkKey||'',encSalt:S.encSalt||'',encChk:S.encChk||'',encRem:S.encRem||'',rmPos:S.rmPos||null,syncOn:S.syncOn,syncEmail:S.syncEmail||'',syncRev:S.syncRev,editAt:S.editAt||0,dirty:S.dirty,syncLast:S.syncLast,decadeStart:S.decadeStart,pins:S.pins,nb:imNb(),projects:imSlim(S.projects),items:imSlim(realItems())}));}
+  try{localStorage.setItem(STORE,JSON.stringify({v:1,lang:S.lang,font:S.font,pinDark:S.pinDark,seeded:S.seeded,tours:S.tours,mfold:S.mfold,zoom:S.zoom,theme:S.theme,yrev:S.yrev,noDec:S.noDec,decOffN:S.decOffN||0,lite:S.lite,selbar:S.selbar,tbar:S.tbar!==false,hideDone:S.hideDone,mailOn:!!S.mailOn,mailV:2,mks:mkSavedLocal(),mkTab:S.mkTab||'all',mkRead:S.mkRead,mkName:S.mkName||'',mkDraft:S.mkLock?{}:(S.mkDraft||{}),mkLock:S.mkLock||null,mkAt:S.mkAt||0,mkSg:S.mkSg==null?null:S.mkSg,mkHide:S.mkHide||{},bar:S.bar||null,panelSide:S.panelSide==='r'?'r':'l',flOpen:S.flOpen||'auto',panelOff:!!S.panelOff,barDn:!!S.barDn,nbOut:!!S.nbOut,mkView:S.mkView==='two'||S.mkView==='card'?S.mkView:'one',mkSort:S.mkSort==='old'?'old':'new',mkTSort:S.mkTSort==='new'?'new':'old',mkFs:(typeof S.mkFs==='number'&&S.mkFs>=.8&&S.mkFs<=1.6)?S.mkFs:1,rmOn:S.rmOn!==false,rtOn:S.rtOn!==false,encOn:!!S.encOn,bkEnc:!!S.bkEnc,bkSalt:S.bkSalt||'',bkKey:S.bkKey||'',encSalt:S.encSalt||'',encChk:S.encChk||'',encRem:S.encRem||'',rmPos:S.rmPos||null,syncOn:S.syncOn,syncEmail:S.syncEmail||'',syncRev:S.syncRev,editAt:S.editAt||0,dirty:S.dirty,syncLast:S.syncLast,decadeStart:S.decadeStart,pins:S.pins,nb:imNb(),projects:imSlim(S.projects),items:imSlim(realItems())}));}
   catch(e){storageOK=false;if(!warned){warned=true;toast(T.noStore)}}
   if(idbOK)imSync();
 }
@@ -3908,6 +3908,17 @@ document.addEventListener('focusout',function(){if(xtabPend)setTimeout(function(
 var S=load(),imReadyP=imHydrate(),T=TX[S.lang],pastOpen=false,view='day',anchor=today(),lastToday=dkey(today());
 /* the default top bar changed for brand-new people; anyone who already used the app keeps the layout they had */
 if(!S.bar&&(S.items.length||S.projects.length||S.nb.notes.length||S.pins.length||Object.keys(S.tours||{}).some(function(k){return k!=='_v'})))S.bar={l:['jr'],r:['search','gear'],p:['pin','mk','sync'],f:'rm'};
+/* Letters now comes switched on, and its envelope sits beside the Journal in the top bar; people who already had a layout get it there once (unless they had already put it in the top bar) */
+if(S.mailMig){
+  S.mailMig=false;
+  var mgb=barClean(S.bar);
+  if(mgb&&mgb.l.indexOf('mk')<0&&mgb.r.indexOf('mk')<0&&(!mgb.a||mgb.a.indexOf('mk')<0)&&(!mgb.b||mgb.b.indexOf('mk')<0)&&mgb.f!=='mk'){
+    mgb.p=mgb.p.filter(function(x){return x!=='mk'});
+    var mgj=mgb.l.indexOf('jr');
+    if(mgj>=0)mgb.l.splice(mgj+1,0,'mk');else mgb.l.push('mk');
+    S.bar=mgb;
+  }
+}
 document.documentElement.lang=S.lang;
 document.documentElement.setAttribute('data-font',S.font);
 function isDark(){
@@ -6695,7 +6706,7 @@ function nbBarGet(){if(!nbBarEl)nbBarEl=h('button',{class:'gear nbbar',id:'nbBar
 function pjBarGet(){if(!pjBarEl)pjBarEl=h('button',{class:'gear pjbar',id:'pjBar',type:'button',html:'<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3.8 7.4a2 2 0 0 1 2-2h3.6l2 2.3h6.8a2 2 0 0 1 2 2v7.5a2 2 0 0 1-2 2H5.8a2 2 0 0 1-2-2z"/></svg>',onclick:function(){nbMode='projects';openNotebook()}});return pjBarEl}
 function barEls(){return {pin:document.getElementById('pinBtn'),jr:jrBtnEl,search:document.getElementById('searchBtn'),mk:mkBtnEl,sync:syBtnEl,rm:rmBarGet(),nb:nbBarGet(),pj:pjBarGet(),gear:document.getElementById('gear')}}
 function barLabel(id){return {pin:T.pins,jr:T.jrTi,search:T.srchTi,mk:M('envLbl'),sync:BSt('sync'),rm:T.rmTitle,nb:T.nb,pj:T.projects,gear:T.settings,pn:BSt('panel')}[id]||id}
-function barAvail(id){if(id==='rm')return S.rmOn!==false;if(id==='mk')return mkReady();if(id==='sync')return !!(SYNC_OK&&S.syncOn);return true}
+function barAvail(id){if(id==='rm')return S.rmOn!==false;if(id==='mk')return !!S.mailOn;if(id==='sync')return !!(SYNC_OK&&S.syncOn);return true}
 function barGet(raw){
   var b=barClean(S.bar)||BAR_DEF,out={l:[],r:[],p:[],f:null,a:[null,null],b:[null,null]},seen={},over=[];
   ['a','b'].forEach(function(k){var v=b[k],r=[null,null];if(v)for(var i=0;i<2;i++){if(v[i]&&!seen[v[i]]){seen[v[i]]=1;r[i]=v[i]}}out[k]=r});
@@ -6741,6 +6752,9 @@ function nhAlign(){
   function pick(box,last){if(!box)return null;var k=[].filter.call(box.children,function(c){return !c.hidden&&c.offsetWidth});return k.length?k[last?k.length-1:0]:null}
   var bl=pick(nav.querySelector('.nslot.l'),false),br=pick(nav.querySelector('.nslot.r'),true);
   var oa=bl?Math.round(bl.getBoundingClientRect().left+bl.offsetWidth/2-nr.left):0,ob=br?Math.round(nr.right-br.getBoundingClientRect().left-br.offsetWidth/2):0;
+  /* the right place beside the date lines up with the Timeless Notes icon at the end of the bottom bar (the same column as the row menus), when that bar is on screen */
+  var tb=document.querySelector('#page .tabnb,.tabs .tabnb');
+  if(tb&&tb.offsetWidth&&!tb.hidden){var tr=tb.getBoundingClientRect(),tx=Math.round(nr.right-tr.left-tr.width/2);if(tx>0&&tx<120)ob=tx}
   if(!(oa>0&&oa<120))oa=0;if(!(ob>0&&ob<120))ob=0;
   if(!oa)oa=ob;if(!ob)ob=oa;
   if(oa)nav.style.setProperty('--nhoffa',oa+'px');else nav.style.removeProperty('--nhoffa');
@@ -12273,6 +12287,7 @@ Object.assign(MKS.tr,{
   inviteB:'Karşındakinin Google e-postasını ve kendi adını yaz; adın karşıda görünür. Bununla bir davet linki oluşur; karşındakine kendiliğinden bir şey gitmez, linki ona sen iletirsin. En fazla 5 kişiyle yazışabilirsin; her biriyle ayrı, özel.',
   nameLbl:'Adın (karşındakine görünür)',namePh:'örn. Ada',inviteGo:'Linki oluştur',
   readyT:'Davet linki oluşturuldu',readyB:'Link hazır, ama karşındakine henüz bir şey gitmedi. Bunu ilgili kişiye sen ilet: e-postasına yaz, mesajla ya da hesabından gönder. Aşağıdaki düğmeler yardımcı olur. O linke dokunup katılınca kendiliğinden bağlanırsınız.',
+  creating:'Oluşturuluyor…',joining:'Bağlanıyor…',saving:'Kaydediliyor…',
   mailBtn:'E-postayla gönder',mailHow:'Linke dokununca adını yaz ve Katıl’a bas. Google’dan izin istenir; açılan pencerede iki dosyayı da seç. Yarın Defteri’nde mektuplar yalnızca sizin ikinizin Google Drive’ında durur.',
   share:'Başka uygulamayla gönder',copyL:'Linki kopyala',ok:'Tamam',
   waitNote2:'Davet linki hazır: {e}. Linki ona henüz iletmediysen aşağıdan gönder; karşındaki linke dokunup katılınca kendiliğinden bağlanırsınız.',
@@ -12293,6 +12308,7 @@ Object.assign(MKS.en,{
   inviteB:'Type the other person’s Google email and your own name; your name shows on their side. This creates an invite link; nothing is sent to them by itself, you pass the link on. You can write with up to 5 people; each one is separate and private.',
   nameLbl:'Your name (shown to them)',namePh:'e.g. Ada',inviteGo:'Create the link',
   readyT:'Invite link created',readyB:'The link is ready, but nothing has gone to them yet. Pass it on to the person yourself: write to their email, send a message or send it to their account. The buttons below help. When they tap it and join, you are connected by itself.',
+  creating:'Creating…',joining:'Connecting…',saving:'Saving…',
   mailBtn:'Send by email',mailHow:'Tap the link, type your name and press Join. Google asks for permission; in the window that opens, pick both files. In Yarın Defteri, letters stay only in your two Google Drives.',
   share:'Send with another app',copyL:'Copy the link',ok:'Done',
   waitNote2:'Invite link ready: {e}. If you have not passed the link on yet, send it below; when they tap it and join, you are connected by itself.',
@@ -12657,7 +12673,7 @@ function mkUnread(){return mkThreads().filter(function(t){return t.unread}).leng
 function mkSentence(b){var s=String(b||'').trim().match(/^[^.!?\n]*[.!?]?/)[0].trim();return s.length>90?s.slice(0,88)+'…':s}
 function mkBtnUpdate(){
   if(!mkBtnEl)return;
-  var show=mkReady();mkBtnEl.hidden=!show;
+  var show=!!S.mailOn;mkBtnEl.hidden=!show;
   var u=false;
   if(show)mkOnes().forEach(function(c){var rt=mkRTof(c);if(rt.data?mkUnreadOf(c.id)>0:c.nw===true)u=true});
   mkBtnEl.classList.toggle('pend',!!u);
@@ -12797,7 +12813,7 @@ function mkForm(o){
     if(busy)return;
     err.textContent='';var vals={};Object.keys(inputs).forEach(function(k){vals[k]=inputs[k].value.trim?inputs[k].value:inputs[k].value});
     var bad=o.check?o.check(vals):'';if(bad){err.textContent=bad;return}
-    busy=true;go.disabled=true;go.textContent=M('sending');
+    busy=true;go.disabled=true;go.textContent=o.busy||M('sending');
     Promise.resolve().then(function(){return o.run(vals)}).then(function(){busy=false;if(o.done)o.done()},function(e){
       busy=false;go.disabled=false;go.textContent=o.go;err.textContent=mkErr(e);
     });
@@ -12809,7 +12825,7 @@ function mkForm(o){
 function mkInviteForm(back){
   if(mkConns().length>=mkMax()){toast(M('maxPpl'));return}
   var made=null;
-  mkForm({title:M('invite'),body:M('inviteB'),go:M('inviteGo'),back:typeof back==='function'?back:openMkSet,
+  mkForm({title:M('invite'),body:M('inviteB'),go:M('inviteGo'),busy:M('creating'),back:typeof back==='function'?back:openMkSet,
     fields:[{k:'email',lbl:M('emailLbl'),ph:M('emailPh'),type:'email',ac:'email'},{k:'name',lbl:M('nameLbl'),ph:M('namePh'),val:S.mkName||'',ac:'nickname'}],
     check:function(v){return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email.trim())?'':M('badEmail')},
     run:function(v){return mkInvite(v.email.trim(),v.name.trim()).then(function(c){made=c})},
@@ -12817,7 +12833,7 @@ function mkInviteForm(back){
 }
 function mkJoinForm(back){
   if(mkConns().length>=mkMax()){toast(M('maxPpl'));return}
-  mkForm({title:M('paste'),body:M('pasteB'),go:M('pasteGo'),back:typeof back==='function'?back:openMkSet,
+  mkForm({title:M('paste'),body:M('pasteB'),go:M('pasteGo'),busy:M('joining'),back:typeof back==='function'?back:openMkSet,
     fields:[{k:'link',lbl:M('linkLbl'),ph:M('linkPh')},{k:'name',lbl:M('nameLbl'),ph:M('namePh'),val:S.mkName||'',ac:'nickname'}],
     check:function(v){var i=mkParseLink(v.link);return i?(mkConns().some(function(c){return c.code===i.code})?M('linkedSame'):''):M('badLink')},
     run:function(v){return mkJoinGo(mkParseLink(v.link),v.name.trim())},
@@ -12828,13 +12844,13 @@ function mkJoinGo(info,name){
   return mkJoin(info,name).catch(function(e){S.mailOn=was;throw e});
 }
 function mkJoinDialog(info){
-  mkForm({title:M('joinT'),body:M('joinB'),go:M('joinGo'),back:openMkSet,
+  mkForm({title:M('joinT'),body:M('joinB'),go:M('joinGo'),busy:M('joining'),back:openMkSet,
     fields:[{k:'name',lbl:M('nameLbl'),ph:M('namePh'),val:S.mkName||'',ac:'nickname'}],
     run:function(v){return mkJoinGo(info,v.name.trim())},
     done:function(){persist();toast(M('connected'));mkStart();render();openMkSet()}});
 }
 function mkRenameForm(c){
-  mkForm({title:M('renameT'),body:M('renameB'),go:M('renameGo'),back:openMkSet,
+  mkForm({title:M('renameT'),body:M('renameB'),go:M('renameGo'),busy:M('saving'),back:openMkSet,
     fields:[{k:'name',lbl:M('nameLbl'),ph:M('namePh'),val:c.nm||S.mkName||'',ac:'nickname'}],
     run:function(v){c.nm=v.name.trim().slice(0,40);S.mkName=c.nm;persist();return mkPushName(c)},
     done:function(){toast(M('renamed'));openMkSet()}});
@@ -13055,7 +13071,8 @@ function mkExport(th,cid){
   },cid);
 }
 function openMk(q0){
-  if(!mkReady())return;
+  if(!S.mailOn)return;
+  if(!mkOnes().length){openMkSet(false);return}
   mkEnsureKey(function(){
     var ons=mkOnes();
     if(!ons.length)return;
@@ -14397,6 +14414,7 @@ var HELP_DEMO={
 var UPD={
 tr:[
 ['Son güncellemeler',[
+['Mektuplar artık hazır','Mektuplar varsayılan olarak açık geliyor; zarf simgesi günlüğün yanında duruyor. Henüz kimseyle bağlanmadıysanız simgeye basınca davet ekranı açılır. Ayarlar’dan kapatabilirsiniz.'],
 ['Mektuplar: davet linki','“Davet et” yerine <b>Davet linki oluştur</b> yazıyor; link oluşunca ekran, karşı tarafa kendiliğinden bir şey gitmediğini ve linki ilgili kişiye sizin iletmeniz gerektiğini açıkça söylüyor. Yeni <b>E-postayla gönder</b> düğmesi kendi e-posta uygulamanızı hazır metin ve bağlantıyla açar.'],
 ['Bağlantı ve biçim, Vakti gelince ile notlarda','Vakti gelince listesinde yeni yazdığınız satıra bağlantı eklerken satır kapanıp bağlantı kayboluyordu; düzeldi. Zamansız Notlar’daki tam ekran not düzenleyicisi de, alandan çıkınca kalın, vurgu ve bağlantıları işlenmiş olarak gösteriyor (==**yazı**== gibi kodlar görünmez); yazmaya dönmek için metne dokunun.'],
 ['Vakti gelince sekmesi','“Bu ay içinde” satırının yanında yeni bir sekme var: bu aya sığmayan, günü belli olmayan işler için tek bir liste. Satırı iki sekme arasında sürükleyebilir ya da satır menüsünden taşıyabilirsiniz. Başka sayfaya geçip dönünce yine “Bu ay içinde” açılır.'],
@@ -14465,6 +14483,7 @@ tr:[
 ],
 en:[
 ['Latest updates',[
+['Letters is ready','Letters now comes switched on, and the envelope sits beside the Journal. If you are not connected to anyone yet, tapping it opens the invite screen. You can switch it off in Settings.'],
 ['Letters: the invite link','“Invite someone” is now <b>Create invite link</b>; once the link exists, the screen says plainly that nothing goes to the other person by itself and that you pass the link on. A new <b>Send by email</b> button opens your own mail app with the text and link ready.'],
 ['Links and formatting in When the time comes and notes','Adding a link to a freshly typed line in the When the time comes list closed the line and lost the link; fixed. The full-screen note editor in Timeless Notes now shows bold, highlight and links as they will look when you leave the field (no more ==**text**== code); tap the text to keep writing.'],
 ['When the time comes tab','Next to “Sometime this month” there is a new tab: one list for tasks that do not fit this month and have no day. Drag a line between the two tabs or move it from the line menu. When you leave the page and come back, “Sometime this month” opens again.'],
@@ -14561,7 +14580,7 @@ function openInstall(back){
   p.appendChild(ol);
   showSheet(p,true);
 }
-var UPD_IC=[['mk','pin','arch','set','add','sy','pin','nbd','upd','nbd','tbr','cal','pin','ent','arch','pjd','play','rep','tbr','rtn','rtn','jr','srch','lock','cal','play','upd','set','pjd','pjd','set','cal','cal','lock','nbd','add','nbd','cld','cal','arch','sy','sy','ent','arch','set','add','rep','pin','rep','rm','rm','bub','rpn','tbl','upd'],['rep','arch','img','nbd','set','trash',null]];
+var UPD_IC=[['mk','mk','pin','arch','set','add','sy','pin','nbd','upd','nbd','tbr','cal','pin','ent','arch','pjd','play','rep','tbr','rtn','rtn','jr','srch','lock','cal','play','upd','set','pjd','pjd','set','cal','cal','lock','nbd','add','nbd','cld','cal','arch','sy','sy','ent','arch','set','add','rep','pin','rep','rm','rm','bub','rpn','tbl','upd'],['rep','arch','img','nbd','set','trash',null]];
 function upIc(k){
   var G=function(d){return '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+d+'</svg>'};
   return {tbr:'<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="9.5" width="18" height="5" rx="2.5"/><path d="M6.5 12h5"/></svg>',rtn:RT_I,add:'<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M12 8v6M9 11h6"/></svg>',pin:NOTE,sy:SYNC_I,dec:DEC_I,ent:ENT_I,rm:ALARM_I,bub:ALARM_I,rpn:REP_I,rep:REP_I,arch:ARCH_I,img:IMG_I,nbd:NB_I,trash:TRASH_I,cal:CAL_I,cld:wxIcon('part',20),
