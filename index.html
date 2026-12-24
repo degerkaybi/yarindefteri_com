@@ -814,6 +814,7 @@ body:has(.nbmov){overflow:hidden}
 .qtab+.qtab{margin-left:2px;padding-left:12px;border-left:1.5px solid var(--rule-strong,var(--rule))}
 .qdest{position:fixed;z-index:72;transform:translateX(-50%);pointer-events:none;padding:7px 14px;border-radius:999px;background:var(--blue);color:var(--paper);font:500 15px/1.2 var(--sans);white-space:nowrap;box-shadow:var(--shadow)}
 .qdest[hidden]{display:none}
+.qn{font:500 13px/1 var(--sans);color:var(--ink-faint);margin-left:5px;letter-spacing:0}
 .qtab.over{opacity:1;background:var(--chip);border-radius:8px;box-shadow:0 0 0 5px var(--chip)}
 .qfoldb{margin:-4px -6px -4px auto;width:32px;height:30px;display:grid;place-items:center;border-radius:8px;color:var(--ink-faint);flex:none}
 .qfoldb svg{width:16px;height:16px;display:block}
@@ -1684,7 +1685,7 @@ body.nbdragging .argr .arcp.over{box-shadow:inset 0 0 0 2px var(--blue)}
 .wstrip{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:0 2px;margin:0;padding:5px 12px 6px}
 .wstrip+.wday{border-top:1px solid var(--rule)}
 .wday.wfold.empty .wlab{opacity:.55}
-.wsum .mcnt{padding:2px 7px;min-width:18px;font-size:11.5px;opacity:.5}
+.wsum .mcnt{font-size:11.5px;opacity:.7}
 .wcell{min-height:44px;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:1px;position:relative;padding:3px 0 3px;border:0;border-radius:9px;background:none;font:400 calc(17px*var(--hs))/1 var(--hand);color:var(--ink)}
 .wcell .n{line-height:1.1;display:grid;place-items:center;min-width:22px;height:22px;padding:0 3px}
 .wcell .wn{font:500 9.5px/1 var(--sans);color:var(--ink-soft)}
@@ -1751,7 +1752,7 @@ html{overscroll-behavior-x:none;scrollbar-gutter:stable;scrollbar-color:var(--ru
 .pclip{margin:0 -16px;padding:0 16px;overflow-x:clip}
 #page{touch-action:pan-y pinch-zoom}
 #pbody{will-change:auto}
-.mcnt{display:inline-block;align-self:center;margin-left:2px;min-width:22px;padding:3px 8px;border-radius:999px;background:var(--chip);font:500 13px/1 var(--sans);color:var(--ink-soft);text-align:center}
+.mcnt{display:inline-block;align-self:center;margin-left:2px;padding:0;background:none;font:500 13px/1 var(--sans);color:var(--ink-faint);text-align:center}
 .mfold{position:absolute;right:8px;top:8px;width:34px;height:34px;display:grid;place-items:center;border-radius:10px;color:var(--ink-faint)}
 .mfold svg{width:18px;height:18px;display:block}
 .msec.empty .mfold{top:3px;width:32px;height:32px}
@@ -5375,33 +5376,36 @@ function qKeepTop(fn){
   g.style.marginTop=Math.max(0,mt+d)+'px';
 }
 function quiet(layer,always){
-  var later=(layer==='month'&&qLater),key=later?'later':keyOf(layer,anchor),labK=later?'laterL':'lab_'+layer;
-  var allIts=listFor(layer,key).filter(function(i){return i.text.trim()});
+  var tabbed=(layer==='month'||layer==='year'),later=(tabbed&&qLater),L2=later?'month':layer,key=later?'later':keyOf(layer,anchor),labK=later?'laterL':'lab_'+layer;
+  function qCnt(l,k){return listFor(l,k).filter(function(i){return i.text.trim()&&!i.done}).length}
+  var allIts=listFor(L2,key).filter(function(i){return i.text.trim()});
   var its=allIts.filter(function(i){return !(hideOn()&&i.done&&!justDone[i.id])});
   var hid=allIts.length-its.length,anyDone=allIts.some(function(i){return i.done});
   if(!later){hidN+=hid;doneN+=allIts.filter(function(i){return i.done}).length}
   function hidChip(){return null}
   /* on the month line the title is a pair of tabs: this month / when the time comes; a dragged line dropped on a tab moves there */
   function qHead(qtoggle,qfold){
-    if(layer!=='month')return [h('button',{class:'qlabt',type:'button','aria-expanded':String(!qfold),text:T['lab_'+layer],onclick:qtoggle})];
+    if(!tabbed)return [h('button',{class:'qlabt',type:'button','aria-expanded':String(!qfold),text:T['lab_'+layer],onclick:qtoggle})];
     function tab(isL){
       var on=isL===later;
-      return h('button',{class:'qlabt qtab'+(on?' on':''),type:'button','data-qt':isL?'l':'m','aria-pressed':String(on),text:isL?T.laterL:T.lab_month,onclick:function(){if(qfold){qKeepTop(function(){if(S.mfold)delete S.mfold['q:month'];qLater=isL;persist();render()});return}if(on){if(qtoggle)qtoggle()}else{qKeepTop(function(){qLater=isL;render()})}}});
+      var nn=isL?qCnt('month','later'):qCnt(layer,keyOf(layer,anchor)),kids=[document.createTextNode(isL?T.laterL:T['lab_'+layer])];
+      if(nn)kids.push(h('span',{class:'qn',text:String(nn)}));
+      return h('button',{class:'qlabt qtab'+(on?' on':''),type:'button','data-qt':isL?'l':'m','data-ql':layer,'aria-pressed':String(on),onclick:function(){if(qfold){qKeepTop(function(){if(S.mfold)delete S.mfold['q:'+layer];qLater=isL;persist();render()});return}if(on){if(qtoggle)qtoggle()}else{qKeepTop(function(){qLater=isL;render()})}}},kids);
     }
     return [tab(false),tab(true)];
   }
   if(!its.length){
     if(!always)return null;
-    var e=h('section',{class:'quiet qempty','data-layer':layer,'data-key':key});
-    e.appendChild(h('div',{class:'label qlab'},qHead(null,false).concat([qAdd(layer,key,true)])));var hc0=hidChip();if(hc0)e.appendChild(hc0);return e;
+    var e=h('section',{class:'quiet qempty','data-layer':L2,'data-key':key});
+    e.appendChild(h('div',{class:'label qlab'},qHead(null,false).concat([qAdd(L2,key,true)])));var hc0=hidChip();if(hc0)e.appendChild(hc0);return e;
   }
   var nud=nudgeOn(layer,key);
   var qk='q:'+layer,qfold=!!(S.mfold&&S.mfold[qk]);
   function qtoggle(){qKeepTop(function(){if(!S.mfold)S.mfold={};if(qfold)delete S.mfold[qk];else S.mfold[qk]=1;persist();render()})}
   var lkids=qHead(qtoggle,qfold);
-  if(qfold&&layer!=='month')lkids.push(h('span',{class:'mcnt',text:String(its.length)}));
+  if(qfold&&!tabbed){var qcn=qCnt(L2,key);if(qcn)lkids.push(h('span',{class:'mcnt',text:String(qcn)}))}
   lkids.push(h('button',{class:'qfoldb',type:'button','aria-expanded':String(!qfold),'aria-label':qfold?T.secUnfold:T.secFold,title:qfold?T.secUnfold:T.secFold,html:qfold?TRI_DN:TRI_UP,onclick:qtoggle}));
-  var box=h('section',{class:'quiet'+(qfold?' qfolded':''),'data-layer':layer,'data-key':key},[h('div',{class:'label qlab'},lkids)]);
+  var box=h('section',{class:'quiet'+(qfold?' qfolded':''),'data-layer':L2,'data-key':key},[h('div',{class:'label qlab'},lkids)]);
   if(qfold)return box;
   its.forEach(function(it){
     var row=h('div',{class:'qrow'+(it.done?' done':'')});
@@ -5445,7 +5449,7 @@ function quiet(layer,always){
     }}));
   }
   var hc=hidChip();
-  if(always){var ft=h('div',{class:'qfoot'},[qAdd(layer,key,false)]);if(hc)ft.appendChild(hc);box.appendChild(ft)}
+  if(always){var ft=h('div',{class:'qfoot'},[qAdd(L2,key,false)]);if(hc)ft.appendChild(hc);box.appendChild(ft)}
   else if(hc)box.appendChild(h('div',{class:'qfoot'},[hc]));
   return box;
 }
@@ -14118,6 +14122,7 @@ var HELP_DEMO={
 var UPD={
 tr:[
 ['Son güncellemeler',[
+['Sayaçlar sadeleşti','“Bu ay içinde” ve “Vakti gelince” sekmelerinin yanında artık yapılmamış iş sayısı görünüyor. “Vakti gelince” sekmesi “Bu yıl içinde” satırında da var. Diğer sayaçlar kutusuz, sade bir sayıya döndü.'],
 ['Vakti gelince sekmesi','“Bu ay içinde” satırının yanında yeni bir sekme var: bu aya sığmayan, günü belli olmayan işler için tek bir liste. Satırı iki sekme arasında sürükleyebilir ya da satır menüsünden taşıyabilirsiniz. Başka sayfaya geçip dönünce yine “Bu ay içinde” açılır.'],
 ['Biçim çubuğu her görünümde açılır','Klavyenin açıldığını bildirmeyen görünümlerde (örneğin uygulama içi sayfa görüntüleyici) biçim çubuğu hiç açılmıyordu. Artık böyle yerlerde seçili sözcüğün biraz altında, kelime seçici tutucularının ve sistem menüsünün dışında, büyük düğmeli yüzen bir çubuk olarak çıkar.'],
 ['Bağlantı ekleme telefonda düzeldi','Seçtiğiniz sözcüğe bağlantı verirken adres artık klavyenin üstünde değil, ekranın üstündeki küçük bir kartta soruluyor. Sayfa kaymaz; klavyeyi kapatsanız da kart açık kalır ve Tamam çalışır.'],
@@ -14186,6 +14191,7 @@ tr:[
 ],
 en:[
 ['Latest updates',[
+['Simpler counters','“Sometime this month” and “When the time comes” now show how many tasks are still open. The “When the time comes” tab is also on the “Sometime this year” line. The other counters are plain numbers without a pill.'],
 ['When the time comes tab','Next to “Sometime this month” there is a new tab: one list for tasks that do not fit this month and have no day. Drag a line between the two tabs or move it from the line menu. When you leave the page and come back, “Sometime this month” opens again.'],
 ['Format bar opens in every view','In views that never report the keyboard opening (an in-app page viewer, for example) the format bar never appeared. There it now shows as a floating bar with bigger buttons, placed below the selected word, clear of the selection handles and the system menu.'],
 ['Adding a link fixed on phones','When you link a selected word, the address is now asked in a small card at the top of the screen instead of above the keyboard. The page no longer slides; if you put the keyboard away the card stays and OK works.'],
@@ -14282,7 +14288,7 @@ function openInstall(back){
   p.appendChild(ol);
   showSheet(p,true);
 }
-var UPD_IC=[['arch','set','add','sy','pin','upd','nbd','add','upd','nbd','tbr','cal','pin','ent','arch','pjd','play','rep','tbr','rtn','rtn','jr','srch','lock','cal','play','upd','set','pjd','pjd','set','cal','cal','lock','nbd','add','nbd','cld','cal','arch','sy','sy','ent','arch','set','add','rep','pin','rep','rm','rm','bub','rpn','tbl','upd'],['rep','arch','img','nbd','set','trash',null]];
+var UPD_IC=[['set','arch','set','add','sy','pin','upd','nbd','add','upd','nbd','tbr','cal','pin','ent','arch','pjd','play','rep','tbr','rtn','rtn','jr','srch','lock','cal','play','upd','set','pjd','pjd','set','cal','cal','lock','nbd','add','nbd','cld','cal','arch','sy','sy','ent','arch','set','add','rep','pin','rep','rm','rm','bub','rpn','tbl','upd'],['rep','arch','img','nbd','set','trash',null]];
 function upIc(k){
   var G=function(d){return '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+d+'</svg>'};
   return {tbr:'<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="9.5" width="18" height="5" rx="2.5"/><path d="M6.5 12h5"/></svg>',rtn:RT_I,add:'<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M12 8v6M9 11h6"/></svg>',pin:NOTE,sy:SYNC_I,dec:DEC_I,ent:ENT_I,rm:ALARM_I,bub:ALARM_I,rpn:REP_I,rep:REP_I,arch:ARCH_I,img:IMG_I,nbd:NB_I,trash:TRASH_I,cal:CAL_I,cld:wxIcon('part',20),
@@ -15002,7 +15008,7 @@ function updateDrag(){
   var nt=el&&el.closest?el.closest('.tabnb,.nbbar'):null;
   if(nt){drag.overChip=true;nt.classList.add('over');drag.target={pin:true};return}
   var qtb=el&&el.closest?el.closest('.qtab[data-qt]'):null;
-  if(qtb){drag.overChip=true;qtb.classList.add('over');qdShow(qtb.textContent,x,y);drag.target={layer:'month',key:qtb.dataset.qt==='l'?'later':keyOf('month',anchor),beforeId:null};return}
+  if(qtb){drag.overChip=true;qtb.classList.add('over');qdShow(qtb.firstChild.textContent,x,y);var qL=qtb.dataset.ql||'month';drag.target=qtb.dataset.qt==='l'?{layer:'month',key:'later',beforeId:null}:{layer:qL,key:keyOf(qL,anchor),beforeId:null};return}
   var tb=el&&el.closest?el.closest('.tab[data-layer]'):null;
   if(tb){drag.overChip=true;tb.classList.add('over');drag.target={layer:tb.dataset.layer,key:keyOf(tb.dataset.layer,anchor),beforeId:null};return}
   var ar=view!=='nb'&&el&&el.closest?el.closest('.arrow'):null;
