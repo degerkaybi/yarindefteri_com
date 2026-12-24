@@ -496,6 +496,7 @@ body.nbdragging .nbtabs .nbt[data-nbtab]{box-shadow:inset 0 0 0 1.5px var(--blue
 .nti.nbfti{font-size:calc(26px*var(--hs));padding:6px 0 6px}
 .nbfta{flex:1 1 auto;min-height:0;width:100%;box-sizing:border-box;resize:none;border:0;outline:0;background:none;padding:6px 0 64px;font:400 calc(22px*var(--hs))/1.5 var(--hand);color:var(--ink)}
 .nbfta:focus,.nbfta:focus-visible{outline:0;box-shadow:none}
+.nbfwrap{position:relative;flex:1 1 auto;min-height:0;display:flex;flex-direction:column}.nbfta.nbvhid{opacity:0}.nbfview{position:absolute;left:0;top:0;right:0;bottom:0;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;cursor:text;-webkit-tap-highlight-color:transparent}.nbfview[hidden]{display:none}
 body.nfopen{overflow:hidden}
 .nbhome{display:flex;flex-direction:column}
 .nhdef{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
@@ -688,7 +689,7 @@ body:has(.nbmov){overflow:hidden}
 .nview{display:none;font:400 calc(21px*var(--hs))/1.3 var(--hand);color:var(--ink);white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;overflow:hidden;min-height:1.3em;cursor:text}
 .nrow:not(.ntbl):not(.ntr) .ntx:not(.ed) .nview{display:block}
 .nrow:not(.ntbl):not(.ntr) .ntx:not(.ed) textarea{position:absolute;left:0;right:0;top:0;opacity:0;pointer-events:none}
-.nview .ilk{color:var(--blue);font-weight:700;text-decoration:none}
+.nview .ilk,.nbfview .ilk{color:var(--blue);font-weight:700;text-decoration:none}
 
 .nrow textarea{display:block;width:100%;box-sizing:border-box;resize:none;border:0;outline:0;background:none;padding:0;overflow:hidden;font:400 calc(21px*var(--hs))/1.3 var(--hand);color:var(--ink)}
 .nside{flex:none;display:flex;flex-direction:column;align-items:center;gap:0}
@@ -5430,7 +5431,15 @@ function qAdd(layer,key,empty){
     var ft=b.parentNode&&b.parentNode.classList.contains('qfoot')?b.parentNode:null,sec=empty?b.closest('.qempty'):null;
     if(sec){b.remove();sec.appendChild(lb)}else if(ft)ft.replaceWith(lb);else b.replaceWith(lb);
     r.querySelector('textarea').focus();
-    lb.addEventListener('focusout',function(){setTimeout(function(){if(lb.isConnected&&!lb.contains(document.activeElement)&&!sheet.querySelector('.panel'))render()},280)});
+    lb.addEventListener('focusout',function(){
+      /* a link being typed in the format bar (or the link card) keeps this field open; it closes once focus really leaves */
+      (function chk(){setTimeout(function(){
+        if(!lb.isConnected)return;var a=document.activeElement;
+        if(lb.contains(a))return;
+        if(a&&((SB&&SB.contains(a))||(a.closest&&a.closest('.lkask')))){chk();return}
+        if(!sheet.querySelector('.panel'))render();
+      },280)})();
+    });
   }},[h('span',{class:'qp',text:'+'})]);
   return b;
 }
@@ -5497,11 +5506,20 @@ function quiet(layer,always){
       ta.value=it.text;qt.replaceWith(ta);fit(ta);ta.focus();try{ta.setSelectionRange(ta.value.length,ta.value.length)}catch(x){}
       ta.addEventListener('input',function(){it.text=ta.value.replace(/\n/g,' ');queueSave();fit(ta);refreshLink(qlb,it.text)});
       ta.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();ta.blur()}});
-      ta.addEventListener('blur',function(){
+      function qDone(){
         if(!row.isConnected)return;
         if(!ta.value.trim()){removeItem(it.id);row.remove();return}
         qt.textContent='';renderInline(qt,it.text);ta.replaceWith(qt);
-      });
+      }
+      /* while a link is being entered (format bar input or link card) the field keeps its place; it closes once focus really leaves */
+      function qHeld(a){return !!(a&&((SB&&SB.contains(a))||(a.closest&&a.closest('.lkask'))))}
+      function qChk(){
+        if(!ta.isConnected||!row.isConnected)return;
+        var a=document.activeElement;if(a===ta)return;
+        if(qHeld(a)){ta._bt=setTimeout(qChk,300);return}
+        qDone();
+      }
+      ta.addEventListener('blur',function(){clearTimeout(ta._bt);ta._bt=setTimeout(qChk,120)});
       tpkBind(ta);
     }
     renderInline(qt,it.text);
@@ -9137,7 +9155,20 @@ function nbFullOpen(n,opts){
   }
   drawIm();
   imDropOn(ov,n,drawIm);imPaste(ta,n,drawIm);
-  var bodyEl=h('div',{class:'nbfbody'},[ti,ta]);
+  /* the text field shows what it will look like once you step out of it: bold, highlight, links; tap the text to write again */
+  var vw=h('div',{class:'nbfta nbfview',hidden:true});
+  function nbvDraw(){vw.textContent='';renderInline(vw,ta.value)}
+  function nbvShow(){if(!ta.isConnected||document.activeElement===ta||!ta.value.trim())return;nbvDraw();vw.hidden=false;ta.classList.add('nbvhid')}
+  function nbvHide(){vw.hidden=true;ta.classList.remove('nbvhid')}
+  vw._bx=function(i){ta.value=toggleBox(ta.value,i);n.text=ta.value.slice(0,4000);queueSave();nbvDraw()};
+  vw.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('a.ilk'))return;nbvHide();ta.focus();try{ta.setSelectionRange(ta.value.length,ta.value.length)}catch(x){}});
+  ta.addEventListener('focus',nbvHide);
+  ta.addEventListener('blur',function(){clearTimeout(vw._t);(function chk(){vw._t=setTimeout(function(){
+    if(!ta.isConnected)return;var a=document.activeElement;if(a===ta)return;
+    if(a&&((SB&&SB.contains(a))||(a.closest&&a.closest('.lkask')))){chk();return}
+    nbvShow();
+  },160)})()});
+  var bodyEl=h('div',{class:'nbfbody'},[ti,h('div',{class:'nbfwrap'},[ta,vw])]);
   if(q){
     ov.classList.add('nbq');
     ov.appendChild(h('div',{class:'nbqcard'},[fhead,bodyEl,imRow,foot]));
@@ -14339,6 +14370,7 @@ var HELP_DEMO={
 var UPD={
 tr:[
 ['Son güncellemeler',[
+['Bağlantı ve biçim, Vakti gelince ile notlarda','Vakti gelince listesinde yeni yazdığınız satıra bağlantı eklerken satır kapanıp bağlantı kayboluyordu; düzeldi. Zamansız Notlar’daki tam ekran not düzenleyicisi de, alandan çıkınca kalın, vurgu ve bağlantıları işlenmiş olarak gösteriyor (==**yazı**== gibi kodlar görünmez); yazmaya dönmek için metne dokunun.'],
 ['Vakti gelince sekmesi','“Bu ay içinde” satırının yanında yeni bir sekme var: bu aya sığmayan, günü belli olmayan işler için tek bir liste. Satırı iki sekme arasında sürükleyebilir ya da satır menüsünden taşıyabilirsiniz. Başka sayfaya geçip dönünce yine “Bu ay içinde” açılır.'],
 ['Biçim çubuğu her görünümde açılır','Klavyenin açıldığını bildirmeyen görünümlerde (örneğin uygulama içi sayfa görüntüleyici) biçim çubuğu hiç açılmıyordu. Artık böyle yerlerde seçili sözcüğün biraz altında, kelime seçici tutucularının ve sistem menüsünün dışında, büyük düğmeli yüzen bir çubuk olarak çıkar.'],
 ['Bağlantı ekleme telefonda düzeldi','Seçtiğiniz sözcüğe bağlantı verirken adres artık klavyenin üstünde değil, ekranın üstündeki küçük bir kartta soruluyor. Sayfa kaymaz; klavyeyi kapatsanız da kart açık kalır ve Tamam çalışır.'],
@@ -14405,6 +14437,7 @@ tr:[
 ],
 en:[
 ['Latest updates',[
+['Links and formatting in When the time comes and notes','Adding a link to a freshly typed line in the When the time comes list closed the line and lost the link; fixed. The full-screen note editor in Timeless Notes now shows bold, highlight and links as they will look when you leave the field (no more ==**text**== code); tap the text to keep writing.'],
 ['When the time comes tab','Next to “Sometime this month” there is a new tab: one list for tasks that do not fit this month and have no day. Drag a line between the two tabs or move it from the line menu. When you leave the page and come back, “Sometime this month” opens again.'],
 ['Format bar opens in every view','In views that never report the keyboard opening (an in-app page viewer, for example) the format bar never appeared. There it now shows as a floating bar with bigger buttons, placed below the selected word, clear of the selection handles and the system menu.'],
 ['Adding a link fixed on phones','When you link a selected word, the address is now asked in a small card at the top of the screen instead of above the keyboard. The page no longer slides; if you put the keyboard away the card stays and OK works.'],
@@ -14499,7 +14532,7 @@ function openInstall(back){
   p.appendChild(ol);
   showSheet(p,true);
 }
-var UPD_IC=[['arch','set','add','sy','pin','nbd','upd','nbd','tbr','cal','pin','ent','arch','pjd','play','rep','tbr','rtn','rtn','jr','srch','lock','cal','play','upd','set','pjd','pjd','set','cal','cal','lock','nbd','add','nbd','cld','cal','arch','sy','sy','ent','arch','set','add','rep','pin','rep','rm','rm','bub','rpn','tbl','upd'],['rep','arch','img','nbd','set','trash',null]];
+var UPD_IC=[['pin','arch','set','add','sy','pin','nbd','upd','nbd','tbr','cal','pin','ent','arch','pjd','play','rep','tbr','rtn','rtn','jr','srch','lock','cal','play','upd','set','pjd','pjd','set','cal','cal','lock','nbd','add','nbd','cld','cal','arch','sy','sy','ent','arch','set','add','rep','pin','rep','rm','rm','bub','rpn','tbl','upd'],['rep','arch','img','nbd','set','trash',null]];
 function upIc(k){
   var G=function(d){return '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+d+'</svg>'};
   return {tbr:'<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="9.5" width="18" height="5" rx="2.5"/><path d="M6.5 12h5"/></svg>',rtn:RT_I,add:'<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M12 8v6M9 11h6"/></svg>',pin:NOTE,sy:SYNC_I,dec:DEC_I,ent:ENT_I,rm:ALARM_I,bub:ALARM_I,rpn:REP_I,rep:REP_I,arch:ARCH_I,img:IMG_I,nbd:NB_I,trash:TRASH_I,cal:CAL_I,cld:wxIcon('part',20),
