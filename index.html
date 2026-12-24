@@ -173,6 +173,12 @@ html body .spstrip.v .spb{flex:0 0 var(--spu,38px);width:100%;height:var(--spu,3
 .bardg{flex:none;width:26px;height:36px;display:grid;place-items:center;color:var(--ink-faint);cursor:grab;touch-action:none;margin-left:-6px;user-select:none;-webkit-user-select:none}
 .barnone{padding:13px 4px;color:var(--ink-faint);font:italic 13px var(--sans)}
 .barrow.fixed{opacity:.65}.barrow.fixed .bardg{cursor:default}
+[data-bid],.tabnb{touch-action:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.bqm{position:fixed;inset:0;z-index:99990;display:flex;align-items:center;justify-content:center;padding:14px;box-sizing:border-box;background:rgba(0,0,0,.5);touch-action:none;-webkit-user-select:none;user-select:none}
+.bqcard{width:100%;max-width:430px;max-height:100%;overflow:auto;box-sizing:border-box;padding:4px 14px 16px;border-radius:18px;background:var(--sheet);color:var(--ink);box-shadow:0 14px 40px rgba(0,0,0,.45)}
+.bqt{font:600 15px/1.3 var(--sans);margin:14px 2px 0}
+.bqm .barchip{cursor:default}.bqm .bqlist{flex-wrap:wrap;min-height:54px}.bqm .bqlist .barchip{flex:0 0 auto;min-width:68px}
+.bqg{width:46px;height:46px;border-radius:50%!important;display:grid;place-items:center;color:var(--ink)}.bqg svg{width:22px;height:22px;stroke:currentColor}
 .dragging{opacity:.3}.barghost{position:fixed;z-index:99999;pointer-events:none;opacity:.96;background:var(--sheet);border-radius:10px;box-shadow:0 8px 22px rgba(0,0,0,.4);box-sizing:border-box}
 .barrow.barghost{padding:0 8px;border:1px solid var(--rule-strong)}
 body.bardragging,body.bardragging *{cursor:grabbing!important;user-select:none;-webkit-user-select:none}
@@ -2917,8 +2923,8 @@ syncNote:'Bir kez bağlanın, gerisini Defter halleder: notlarınız Drive’ın
       ['Güne ya da Zamansız Notlara taşıyın','Alttaki ikonlar hızlı notu başka yere taşır. <b>Okla güneşli sayfa ikonu</b> hızlı notu bütünüyle bugünün sayfasına gönderir: başlık görevin kendisi olur, altına yazdıklarınız görevin notuna, ☐ ile işaretli satırlar ise notun madde listesine geçer. Başlık boşsa ilk satır görev olur. <b>Okla defter ikonu</b> hızlı notu Zamansız Notlar’a gönderir; birden fazla kategoriniz varsa hangisine gideceğini seçersiniz.'],
       ['Çöp','Çöp ikonu hızlı notu siler, ama hemen kaybolmaz: üstteki çöp ikonuyla <b>Çöp</b> görünümünü açarsınız. Oradan <b>Geri koyun</b> düğmesiyle hızlı notu geri getirir, satırdaki çöp ikonuyla tamamen kaldırır, <b>Çöpü boşaltın</b> düğmesiyle hepsini silersiniz (emin olmak için iki kere dokunursunuz).'],
       ['Simge satırı: aşağıda ya da yukarıda','Simgeler varsayılan olarak iki küçük hap hâlinde sekme çubuğunun hemen üstünde, başparmağınızın erişeceği yerde durur. Ayarlar’da <b>Üst bar ve panel</b> bölümünden <b>Simge satırı</b>nı <b>Yukarıda</b> yaparsanız simgeler sayfanın üst çubuğuna çıkar. Panel her zaman dikey açılır: satır aşağıdaysa kendi hapının üstüne kapak gibi yukarı doğru, yukarıdaysa aşağı doğru; yandaki simgelerle karışmaz. Bugünde değilseniz iki hapın arasında <b>Bugün</b> düğmesi çıkar.'],
-      ['Her simgenin yerini siz seçin','Bölümü iki yoldan açarsınız: panelin ucundaki dişliden ya da Ayarlar’da <b>Panel</b>’in yanındaki dişliden. Her simge şu yerlerden birinde durabilir: <b>üst barın solu ya da sağı</b> (her yanda en fazla 3), <b>tarihin solu ya da sağı</b> (parmağın sık uzanmadığı simgeler için; alt satır hafifler), <b>panel</b>, <b>yüzen simge</b> ya da <b>gizli</b>. Simgeleri tutup sürükleyerek sıralar ya da başka bir yere bırakırsınız; dolu bir yere bıraktığınızda iki simge yer değiştirir, boş bıraktığınız yer boş kalır. Ayarlar her zaman erişilebilir kalır; Mektuplar ve Eşitle ilgili özellik açıkken görünür. Panel simgesinin kendi yeri de seçilir: sol, sağ ya da yüzen.'],
-      ['Yüzen panel ve mıknatıs','Panel simgesini <b>yüzen</b> yaparsanız ekranda istediğiniz yere sürükleyebileceğiniz tek yüzen simge olur; şerit onun yanında açılır. Yüzen simgeyi üst bara yaklaştırın: mıknatıs gibi oraya oturur. Oturmuş simgeyi tutup hızlıca çekerseniz (beklemenize gerek yok) bardan çıkar ve yeniden yüzer; bar yakınında bırakırsanız başka bir yere oturur. Panelin hangi yöne açılacağını, yüzen simgedeyken Ayarlar’daki <b>Panel şöyle açılır</b> satırından seçersiniz: otomatik, yukarı, aşağı, sola ya da sağa. İsterseniz tüm simgeleri panele alıp tek bir yüzen panelde toplarsınız.'],
+      ['Her simgenin yerini siz seçin','Bölümü iki yoldan açarsınız: panelin ucundaki dişliden ya da Ayarlar’da <b>Panel</b>’in yanındaki dişliden. Her simge şu yerlerden birinde durabilir: <b>üst barın solu ya da sağı</b> (her yanda en fazla 3), <b>tarihin solu ya da sağı</b> (parmağın sık uzanmadığı simgeler için; alt satır hafifler), <b>panel</b>, <b>yüzen simge</b> ya da <b>gizli</b>. Simgeleri tutup sürükleyerek sıralar ya da başka bir yere bırakırsınız; dolu bir yere bıraktığınızda iki simge yer değiştirir, boş bıraktığınız yer boş kalır. Ayarlar’a girmeden de taşıyabilirsiniz: üstteki ya da alttaki herhangi bir simgeye yarım saniye basılı tutun, açılan yerlerden birine bırakın. Ayarlar her zaman erişilebilir kalır; Mektuplar ve Eşitle ilgili özellik açıkken görünür. Panel simgesinin kendi yeri de seçilir: sol, sağ ya da yüzen.'],
+      ['Yüzen panel ve mıknatıs','Panel simgesini <b>yüzen</b> yaparsanız ekranda istediğiniz yere sürükleyebileceğiniz tek yüzen simge olur; şerit onun yanında açılır. Yüzen simgeyi (panel ya da başka bir simge) bara yaklaştırın: mıknatıs gibi oraya oturur. Oturmuş simgeyi tutup hızlıca çekerseniz (beklemenize gerek yok) bardan çıkar ve yeniden yüzer; bar yakınında bırakırsanız başka bir yere oturur. Panelin hangi yöne açılacağını, yüzen simgedeyken Ayarlar’daki <b>Panel şöyle açılır</b> satırından seçersiniz: otomatik, yukarı, aşağı, sola ya da sağa. İsterseniz tüm simgeleri panele alıp tek bir yüzen panelde toplarsınız.'],
       ['Varsayılana dönün','Düzeni bozarsanız <b>Üst bar ve panel</b> bölümündeki <b>Varsayılana dön</b> düğmesi simgeleri ilk yerlerine koyar. Zamansız Notlar simgesini panele ya da üst bara taşırsanız alttaki ∞ düğmesi kalkar; böylece simge iki kez görünmez.'],
       ['Diğer kişiselleştirmeler','Ayarlar’da dili (TR / EN), yazı boyutunu, açık ya da koyu temayı ve tam ekranı seçersiniz. Anahtarlarla şunları açıp kapatırsınız: <b>Hava durumu</b>, <b>Biçim çubuğu</b>, <b>Üst zaman çubuğu</b>, <b>10 Yıl sekmesi</b>, <b>Rutinleri göster</b>, <b>Bitenleri gizleyin</b>, <b>Hatırlatıcı</b> balonu, <b>Mektuplar</b> ve <b>Panel</b>. Böylece defteri yalnızca kullandığınız parçalarla bırakabilirsiniz.'],
     ],
@@ -3086,7 +3092,7 @@ syncNote:'Connect once and Defter does the rest: your notes are saved in a hidde
       ['Move to a day or to Timeless Notes','The icons at the bottom move a quick note elsewhere. The <b>arrow with the sunny page</b> sends the whole quick note to today\u2019s page: the title becomes the task, what you wrote below becomes the task\u2019s note, and lines marked with \u2610 become the note\u2019s list items. If the title is empty, the first line becomes the task. The <b>arrow with the notebook</b> sends it to Timeless Notes; if you have several categories you choose which one.'],
       ['Trash','The trash icon deletes a quick note, but it does not vanish at once: open the <b>Trash</b> view with the trash icon at the top. There <b>Put back</b> restores a quick note, the trash icon on its row removes it for good, and <b>Empty trash</b> clears everything (tap twice to be sure).'],
       ['Icon row: bottom or top','By default the icons sit in two small pills right above the tab bar, where your thumb reaches. In Settings, under <b>Top bar and panel</b>, set <b>Icon row</b> to <b>Top</b> and the icons move to the page\u2019s top bar. The panel always opens vertically: upward over its own pill like a lid when the row is at the bottom, downward when it is at the top, so it never mixes with the icons beside it. When you are not on today, a <b>Today</b> button appears between the two pills.'],
-      ['Put every icon where you want it','Open the section in two ways: the cog at the end of the panel, or the cog next to <b>Panel</b> in Settings. Each icon can sit in one of these places: <b>left or right of the top bar</b> (up to 3 on each side), <b>left or right of the date</b> (for icons your thumb rarely needs, so the bottom row gets lighter), the <b>panel</b>, the <b>floating icon</b> or <b>hidden</b>. Press and drag icons to reorder or drop them elsewhere; drop one on a taken place and the two swap, a place you leave empty stays empty. Settings always stays reachable; Letters and Sync show once that feature is on. The panel icon itself has a position too: left, right or floating.'],
+      ['Put every icon where you want it','Open the section in two ways: the cog at the end of the panel, or the cog next to <b>Panel</b> in Settings. Each icon can sit in one of these places: <b>left or right of the top bar</b> (up to 3 on each side), <b>left or right of the date</b> (for icons your thumb rarely needs, so the bottom row gets lighter), the <b>panel</b>, the <b>floating icon</b> or <b>hidden</b>. Press and drag icons to reorder or drop them elsewhere; drop one on a taken place and the two swap, a place you leave empty stays empty. You can also move them without opening Settings: press and hold any icon for half a second, then drop it in one of the places that appear. Settings always stays reachable; Letters and Sync show once that feature is on. The panel icon itself has a position too: left, right or floating.'],
       ['Floating panel and the magnet','Make the panel icon <b>floating</b> and it becomes the one floating icon you can drag anywhere; the strip opens beside it. Bring it near the top bar and it snaps into place like a magnet. Grab a docked icon and pull quickly (no need to hold) and it leaves the bar and floats again; let go near the bar and it settles into another place. While it floats you choose the direction on the <b>Panel opens</b> row in Settings: auto, up, down, left or right. You can even move every icon into the panel and keep them in a single floating panel.'],
       ['Back to default','If the layout gets messy, <b>Reset to default</b> in the <b>Top bar and panel</b> section puts every icon back. If you move the Timeless Notes icon to the panel or the top bar, the \u221e button in the bottom bar goes away, so the icon never shows twice.'],
       ['Other ways to make it yours','In Settings you choose the language (TR / EN), text size, light or dark theme and full screen. Switches turn these on or off: <b>Weather</b>, <b>Format bar</b>, <b>Top time bar</b>, <b>10-year tab</b>, <b>Show routines</b>, <b>Hide done</b>, the <b>Reminder</b> bubble, <b>Letters</b> and <b>Panel</b>. Keep only the parts of the notebook you use.'],
@@ -6626,9 +6632,9 @@ function jrNavBtn(){
 /* ---- top bar and side panel: which buttons sit where is the person's choice ---- */
 var BAR_IDS=['pin','jr','search','mk','sync','rm','nb','pj','gear'],BAR_DEF={l:['pn','jr','mk'],r:['_','sync','gear'],p:['pin','search','pj','nb'],f:'rm'};/* people who saved settings before the bottom row became the default keep the old layout (see load) */
 var BARS={
-  tr:{dz:'Buraya sürükleyin',drag:'Sürükleyerek taşıyın',cellT:'Panel',pOff:'Panel kapalı: “Panel” grubundaki simgeler şimdilik görünmez. Düğmeyi açınca geri gelirler.',panel:'Panel',sync:'Eşitle',secT:'Üst bar ve panel',rowT:'Simge satırı',fo:'Panel şöyle açılır',foA:'Otomatik',foU:'Yukarı',foD:'Aşağı',foL:'Sola',foR:'Sağa',rowU:'Yukarıda',rowD:'Aşağıda',gl:'Üst bar · sol',gr:'Üst bar · sağ',ga:'Tarihin solu',gb:'Tarihin sağı',oa:'Tarihin solu',ob:'Tarihin sağı',gp:'Panel',gf:'Yüzen simge',gx:'Gizli',ol:'Sol üst',or:'Sağ üst',op:'Panel',of:'Yüzen',ox:'Gizli',side:'Panel simgesinin yeri',sl:'Sol',sr:'Sağ',reset:'Varsayılana dön',up:'Yukarı',down:'Aşağı',
+  tr:{qT:'Simgeyi bırakacağınız yeri seçin',qL:'Alt satır · sol',qR:'Alt satır · sağ',dz:'Buraya sürükleyin',drag:'Sürükleyerek taşıyın',cellT:'Panel',pOff:'Panel kapalı: “Panel” grubundaki simgeler şimdilik görünmez. Düğmeyi açınca geri gelirler.',panel:'Panel',sync:'Eşitle',secT:'Üst bar ve panel',rowT:'Simge satırı',fo:'Panel şöyle açılır',foA:'Otomatik',foU:'Yukarı',foD:'Aşağı',foL:'Sola',foR:'Sağa',rowU:'Yukarıda',rowD:'Aşağıda',gl:'Üst bar · sol',gr:'Üst bar · sağ',ga:'Tarihin solu',gb:'Tarihin sağı',oa:'Tarihin solu',ob:'Tarihin sağı',gp:'Panel',gf:'Yüzen simge',gx:'Gizli',ol:'Sol üst',or:'Sağ üst',op:'Panel',of:'Yüzen',ox:'Gizli',side:'Panel simgesinin yeri',sl:'Sol',sr:'Sağ',reset:'Varsayılana dön',up:'Yukarı',down:'Aşağı',
     note:'Her simge üst barda, panelde, yüzen simge olarak ya da hiçbir yerde olabilir. Yüzen simge olarak yalnızca biri seçilebilir (sürükleyip istediğiniz yere bırakırsınız). Üst barın her yanında en fazla 3 simge durur. Ayarlar her zaman erişilebilir kalır. Tarihin solunda ve sağında da ikişer yer vardır; parmağın sık uzanmadığı bilgi simgelerini oraya alabilirsiniz, böylece alt satır rahatlar. Mektuplar ve Eşitle, ilgili özellik açıkken görünür. Panel simgesine dokununca “Panel” grubundaki simgeler tarihin üstüne doğru bir şerit olarak açılır. Panel simgesi üst barın bir tarafında bir yer tutar; yeri soldan sağa alınabilir. Simgeleri tutup sürükleyerek sıralayabilir ya da başka bir yere bırakabilirsiniz; üst barın her yanında üç yer vardır, tek simgeyi istediğiniz yere alabilir; boş bıraktığınız yer boş kalır, ikinci yere koyduğunuz simge ikinci yerde durur, panel simgesini de aynı şekilde yerleştirebilirsiniz. “Yüzen” seçilirse panel simgesi sürükleyebileceğiniz tek yüzen simge olur ve şerit onun yanında açılır; üst bardaki simgelerin hepsini panele alıp tek bir yüzen panelde toplayabilirsiniz. “Simge satırı” aşağıda seçilirse simgeler, başparmağınızın erişeceği yere, sekme çubuğunun hemen üstüne taşınır; bilgisayarda da aynıdır. Simge satırı aşağıdayken panel, kendi hapının üstüne kapak gibi açılır; yandaki simgeler yerinde kalır.'},
-  en:{dz:'Drag here',drag:'Drag to move',cellT:'Panel',pOff:'The panel is off: icons in the “Panel” group are hidden for now. Switch it on to bring them back.',panel:'Panel',sync:'Sync',secT:'Top bar and panel',rowT:'Icon row',fo:'Panel opens',foA:'Auto',foU:'Up',foD:'Down',foL:'Left',foR:'Right',rowU:'Top',rowD:'Bottom',gl:'Top bar · left',gr:'Top bar · right',ga:'Left of the date',gb:'Right of the date',oa:'Left of date',ob:'Right of date',gp:'Panel',gf:'Floating icon',gx:'Hidden',ol:'Top left',or:'Top right',op:'Panel',of:'Floating',ox:'Hidden',side:'Panel icon position',sl:'Left',sr:'Right',reset:'Reset to default',up:'Up',down:'Down',
+  en:{qT:'Drop the icon where you want it',qL:'Bottom row · left',qR:'Bottom row · right',dz:'Drag here',drag:'Drag to move',cellT:'Panel',pOff:'The panel is off: icons in the “Panel” group are hidden for now. Switch it on to bring them back.',panel:'Panel',sync:'Sync',secT:'Top bar and panel',rowT:'Icon row',fo:'Panel opens',foA:'Auto',foU:'Up',foD:'Down',foL:'Left',foR:'Right',rowU:'Top',rowD:'Bottom',gl:'Top bar · left',gr:'Top bar · right',ga:'Left of the date',gb:'Right of the date',oa:'Left of date',ob:'Right of date',gp:'Panel',gf:'Floating icon',gx:'Hidden',ol:'Top left',or:'Top right',op:'Panel',of:'Floating',ox:'Hidden',side:'Panel icon position',sl:'Left',sr:'Right',reset:'Reset to default',up:'Up',down:'Down',
     note:'Each icon can sit in the top bar, in the panel, as the floating icon or nowhere. Only one can float (drag it wherever you like). Each side of the top bar holds at most 3 icons. Settings always stays reachable. There are also two places on each side of the date, for icons your thumb rarely needs, so the bottom row stays lighter. Letters and Sync show once that feature is on. Tapping the panel icon opens the icons of the “Panel” group as a strip over the date. The panel icon takes one place on its side of the top bar and can sit left or right. Press and drag an icon to reorder it or drop it somewhere else; each side of the top bar has three places, so a single icon can sit in any of them; a place you leave empty stays empty, so an icon in the second place stays in the second place, and the panel icon can be placed the same way. Choose “Floating” to make the panel icon the one floating icon (drag it anywhere); the strip then opens beside it, so you can move everything into a single floating panel. Choose “Bottom” for the icon row and the icons move to thumb height, right above the tab bar; it works the same on a computer. With the icon row at the bottom, the panel opens over its own pill like a lid and the icons beside it stay where they are.'}
 };
 function BSt(k){return BARS[S.lang==='en'?'en':'tr'][k]}
@@ -6766,6 +6772,7 @@ function barPlace(sl,sr,sa,sb){
   spOpen=false;spKey='';spPushReset();var pn=pnBtnGet();
   if(spStrip&&spStrip.parentNode)spStrip.parentNode.removeChild(spStrip);
   var B=barGet(),els=barEls(),jrOk=true;
+  Object.keys(els).forEach(function(k){if(els[k])els[k].setAttribute('data-bid',k)});
   jrNavBtn();
   var ps=null;
   /* an empty place only matters between the icons and on the inner side: left-aligned icons ignore empties after them, right-aligned ones ignore empties before them */
@@ -7082,7 +7089,7 @@ function spFill(){
   spKey=key;spStrip.innerHTML='';var els=barEls(),r=spDir()==='r',nodes=[];
   spItems().forEach(function(id){
     var el=els[id],lab=barLabel(id);
-    nodes.push(h('button',{class:'spb'+(spPend(id)?' pend':'')+(id==='mk'?' w':''),type:'button',role:'menuitem','aria-label':lab,title:lab,html:id==='sync'?SYNC_I:(id==='rm'?ALARM_I:el.innerHTML),onclick:function(){spClose();setTimeout(function(){el.click()},0)}}));
+    nodes.push(h('button',{class:'spb'+(spPend(id)?' pend':'')+(id==='mk'?' w':''),type:'button',role:'menuitem','aria-label':lab,title:lab,'data-bid':id,html:id==='sync'?SYNC_I:(id==='rm'?ALARM_I:el.innerHTML),onclick:function(){spClose();setTimeout(function(){el.click()},0)}}));
   });
   /* the panel's own icon sits inside the open strip (same place as the real one), and a cog at the far end leads to the panel settings */
   var me=h('button',{class:'spb spself',type:'button','aria-label':BSt('panel'),title:BSt('panel'),html:pnIcon(),onclick:function(){if(pnSkip)return;spToggle()}});
@@ -7313,6 +7320,125 @@ function openBarSet(){
   p.appendChild(h('div',{class:'mkset'},[barSetNodes()]));
   showSheet(p,true);
 }
+/* press and hold any icon, then drop it in another place of the layout (Settings has the same thing as a list) */
+function barNbGrp(b){b=b||BAR_DEF;if(b.f==='nb')return 'f';var g=null;['l','r','p'].forEach(function(k){if(b[k]&&b[k].indexOf('nb')>=0)g=k});['a','b'].forEach(function(k){if(b[k]&&b[k].indexOf('nb')>=0)g=k});return g||'x'}
+function barCommit(nb){
+  if(nb.l.indexOf('pn')>=0)S.panelSide='l';else if(nb.r.indexOf('pn')>=0)S.panelSide='r';
+  var og=barNbGrp(barClean(S.bar)||BAR_DEF),ng=barNbGrp(barClean(nb)||nb);if(og!==ng)S.nbOut=(ng!=='x');
+  S.bar=nb;persist();buildTabs();render();spUpdate();
+}
+function barOkTo(B,id,to){
+  if(to==='x'&&id==='gear')return false;
+  if(id==='pn'&&(to==='p'||to==='x'))return false;
+  if(to==='l'||to==='r'){var n=B[to].filter(function(v){return v!=='_'&&v!==id}).length;if(n>=3)return false}
+  return true;
+}
+/* dropping on an icon: the two swap places */
+function barSwap(B,id,to,k){
+  var X=B[to][k];if(!X||X==='_'||X===id)return null;
+  var nb={l:B.l.slice(),r:B.r.slice(),p:B.p.slice(),f:B.f,a:B.a.slice(),b:B.b.slice()},done=false,g,i;
+  for(var gi=0;gi<4&&!done;gi++){g='lrab'.charAt(gi);i=nb[g].indexOf(id);if(i>=0){nb[g][i]=X;done=true}}
+  if(!done){i=nb.p.indexOf(id);if(i>=0){nb.p[i]=X;done=true}}
+  if(!done&&nb.f===id){if(X==='pn')return null;nb.f=X;done=true}
+  if(!done){if(X==='pn'||X==='gear')return null;done=true}/* the dragged icon was hidden: the other one takes its place there */
+  nb[to][k]=id;
+  ['l','r'].forEach(function(q){if(nb[q].every(function(v){return v==='_'}))nb[q]=[]});
+  return nb;
+}
+function barQuickMove(id,pid,px,py){
+  var B=barGet(true),els=barEls(),done=false;
+  function icon(i){return i==='pn'?pnIcon():(i==='sync'?SYNC_I:(els[i]?els[i].innerHTML:''))}
+  var ov=h('div',{class:'bqm',role:'dialog','aria-label':BSt('qT')}),card=h('div',{class:'bqcard'});
+  card.appendChild(h('div',{class:'bqt',text:BSt('qT')}));
+  function chip(i){return h('div',{class:'barchip'+(i===id?' dragging':''),'data-id':i,title:barLabel(i)},[h('span',{class:'bari',html:icon(i)}),h('span',{class:'barcl',text:barLabel(i)})])}
+  function slots(g,label,n){
+    var zone=h('div',{class:'bardz barchips','data-g':g,'data-o':'h'});
+    for(var k=0;k<n;k++){
+      var i=B[g][k],slot=h('div',{class:'barslot','data-k':k});
+      slot.appendChild(i&&i!=='_'?chip(i):h('div',{class:'barempty'}));
+      zone.appendChild(slot);
+    }
+    return h('div',{class:'bartb'},[h('div',{class:'bargh',text:label}),zone]);
+  }
+  function list(g,label,ids){
+    var zone=h('div',{class:'bardz barchips bqlist','data-g':g,'data-o':'h'});
+    if(!ids.length)zone.appendChild(h('div',{class:'barnone',text:BSt('dz')}));
+    ids.forEach(function(i){zone.appendChild(chip(i))});
+    return h('div',{},[h('div',{class:'bargh',text:label}),zone]);
+  }
+  var hid=BAR_IDS.filter(function(i){return B.l.indexOf(i)<0&&B.r.indexOf(i)<0&&B.p.indexOf(i)<0&&B.f!==i&&B.a.indexOf(i)<0&&B.b.indexOf(i)<0});
+  card.appendChild(h('div',{class:'bartb2 bartbd bartbl'},[slots('a',BSt('ga'),2),slots('b',BSt('gb'),2)]));
+  card.appendChild(h('div',{class:'bartb2 bartbd bartbl'},[slots('l',S.barDn?BSt('qL'):BSt('gl'),3),slots('r',S.barDn?BSt('qR'):BSt('gr'),3)]));
+  card.appendChild(list('p',BSt('gp'),B.p));
+  card.appendChild(list('f',BSt('gf'),B.f?[B.f]:[]));
+  card.appendChild(list('x',BSt('gx'),hid));
+  ov.appendChild(card);document.body.appendChild(ov);
+  var ghost=h('div',{class:'barghost bqg',html:icon(id)});document.body.appendChild(ghost);
+  document.body.classList.add('bardragging');
+  var hit=null;
+  function place(x,y){ghost.style.left=(x-23)+'px';ghost.style.top=(y-23)+'px'}
+  function clear(){[].forEach.call(ov.querySelectorAll('.bardz.over,.bardz.bad,.barslot.tgt'),function(z){z.classList.remove('over','bad','tgt')})}
+  function find(x,y){
+    var u=document.elementsFromPoint(x,y);
+    for(var i=0;i<u.length;i++){
+      var z=u[i].closest&&u[i].closest('.bardz');
+      if(z&&ov.contains(z)){
+        var to=z.getAttribute('data-g'),sl=z.querySelectorAll('.barslot'),k=null;
+        if(sl.length){
+          var sh=u[i].closest('.barslot');
+          if(sh)k=+sh.getAttribute('data-k');
+          else{var zr=z.getBoundingClientRect();k=Math.max(0,Math.min(sl.length-1,Math.floor((x-zr.left)/zr.width*sl.length)))}
+        }
+        var occ=k!=null?B[to][k]:null,sw=!!(occ&&occ!=='_'&&occ!==id&&barSwap(B,id,to,k));
+        return {z:z,to:to,k:k,sw:sw,ok:(occ===id)?false:(sw||barOkTo(B,id,to))};
+      }
+    }
+    return null;
+  }
+  function move(e){
+    if(e.pointerId!==pid||done)return;
+    e.preventDefault();place(e.clientX,e.clientY);clear();hit=find(e.clientX,e.clientY);
+    if(!hit)return;
+    hit.z.classList.add(hit.ok?'over':'bad');
+    if(hit.ok&&hit.k!=null){var s2=hit.z.querySelectorAll('.barslot')[hit.k];if(s2)s2.classList.add('tgt')}
+  }
+  function finish(commit){
+    if(done)return;done=true;
+    document.removeEventListener('pointermove',move,true);document.removeEventListener('pointerup',up,true);document.removeEventListener('pointercancel',cn,true);document.removeEventListener('keydown',key,true);
+    bqSupUntil=Date.now()+450;
+    if(ghost.parentNode)ghost.parentNode.removeChild(ghost);if(ov.parentNode)ov.parentNode.removeChild(ov);
+    document.body.classList.remove('bardragging');
+    if(commit&&hit&&hit.ok)barCommit(hit.sw?barSwap(B,id,hit.to,hit.k):barMove(B,id,hit.to,hit.k!=null?hit.k:Infinity));
+  }
+  function up(e){if(e.pointerId===pid)finish(true)}
+  function cn(e){if(e.pointerId===pid)finish(false)}
+  function key(e){if(e.key==='Escape'){e.preventDefault();finish(false)}}
+  document.addEventListener('pointermove',move,true);document.addEventListener('pointerup',up,true);document.addEventListener('pointercancel',cn,true);document.addEventListener('keydown',key,true);
+  place(px,py);
+}
+var bqSupUntil=0;
+(function(){
+  var cur=null;
+  function stop(){if(cur){clearTimeout(cur.t);cur=null}}
+  document.addEventListener('pointerdown',function(e){
+    if(e.button>0||e.isPrimary===false)return;
+    var el=e.target&&e.target.closest&&e.target.closest('[data-bid],.tabnb');if(!el)return;
+    var id=el.getAttribute('data-bid')||'nb';
+    if(id==='pn'||document.body.classList.contains('bardragging'))return;
+    var B=barClean(S.bar)||BAR_DEF;if(B.f===id)return;/* a floating icon has its own drag */
+    stop();
+    cur={pid:e.pointerId,x:e.clientX,y:e.clientY,t:setTimeout(function(){
+      var c=cur;cur=null;if(!c)return;
+      try{if(navigator.vibrate)navigator.vibrate(12)}catch(_){}
+      bqSupUntil=Date.now()+60000;/* the release that ends the hold must not also tap the icon */
+      barQuickMove(id,c.pid,c.x,c.y);
+    },480)};
+  },true);
+  document.addEventListener('pointermove',function(e){if(cur&&e.pointerId===cur.pid&&Math.abs(e.clientX-cur.x)+Math.abs(e.clientY-cur.y)>9)stop()},true);
+  document.addEventListener('pointerup',stop,true);document.addEventListener('pointercancel',stop,true);
+  window.addEventListener('click',function(e){if(Date.now()<bqSupUntil){e.stopPropagation();e.preventDefault()}},true);
+  document.addEventListener('contextmenu',function(e){if(e.target&&e.target.closest&&e.target.closest('[data-bid],.tabnb'))e.preventDefault()},true);
+})();
 function barGearize(cell){
   var g=h('button',{class:'mkgear',type:'button','aria-label':BSt('secT'),title:BSt('secT'),html:MK_GEAR,onclick:function(e){e.stopPropagation();openBarSet()}});
   cell.insertBefore(g,cell.lastChild);
@@ -10956,13 +11082,13 @@ function rmBtnEl(){
       if(!rmDrag.moved&&(rmDrag.touch&&!rmDrag.armed||Math.abs(dx)+Math.abs(dy)<8))return;
       rmDrag.moved=true;b.classList.add('drag');if(spOpen&&b._fl==='pn')spClose();
       var c=rmClamp(rmDrag.ox+dx,rmDrag.oy+dy);
-      if(b._fl==='pn'){var sn=pnSlotNear(c.x+RM_SZ/2,c.y+RM_SZ/2);rmDrag.snap=sn;pnMagShow(sn);if(sn)c={x:sn.x-RM_SZ/2,y:sn.y-RM_SZ/2}}
+      if(b._fl){var sn=pnSlotNear(c.x+RM_SZ/2,c.y+RM_SZ/2);rmDrag.snap=sn;pnMagShow(sn);if(sn)c={x:sn.x-RM_SZ/2,y:sn.y-RM_SZ/2}}
       b.style.left=c.x+'px';b.style.top=c.y+'px';e.preventDefault();
     });
     function end(e){
       if(!rmDrag||e.pointerId!==rmDrag.id)return;
       var mv=rmDrag.moved,held=rmDrag.armed,sn=rmDrag.snap;clearTimeout(rmDrag.tm);rmDrag=null;b.classList.remove('drag');pnMagShow(null);
-      if(mv&&sn&&b._fl==='pn'&&e.type==='pointerup'){rmSkip=true;setTimeout(function(){rmSkip=false},80);pnDockTo(sn.side,sn.idx);return}
+      if(mv&&sn&&b._fl&&e.type==='pointerup'){rmSkip=true;setTimeout(function(){rmSkip=false},80);if(b._fl==='pn')pnDockTo(sn.side,sn.idx);else barCommit(barMove(barGet(true),b._fl,sn.side,sn.idx));return}
       if(mv){rmSavePos();rmSkip=true;setTimeout(function(){rmSkip=false},80)}
       else if(held){rmSkip=true;setTimeout(function(){rmSkip=false},80)}
     }
@@ -14423,6 +14549,7 @@ var HELP_DEMO={
 var UPD={
 tr:[
 ['Son güncellemeler',[
+['Simgeleri basılı tutup taşıyın','Üstteki ya da alttaki herhangi bir simgeye yarım saniye basılı tutun; bırakma yerleri açılır. Boş bir yere bırakınca taşınır, başka bir simgenin üstüne bırakınca ikisi yer değiştirir, “Gizli”ye bırakınca kalkar.'],
 ['Mektuplar artık hazır','Mektuplar varsayılan olarak açık geliyor; zarf simgesi günlüğün yanında duruyor. Henüz kimseyle bağlanmadıysanız simgeye basınca davet ekranı açılır. Davet linki ekranındaki düğmeler artık basınca yanıt veriyor (“✓ Kopyalandı” gibi). Ayarlar’dan kapatabilirsiniz.'],
 ['Mektuplar: davet linki','“Davet et” yerine <b>Davet linki oluştur</b> yazıyor; link oluşunca ekran, karşı tarafa kendiliğinden bir şey gitmediğini ve linki ilgili kişiye sizin iletmeniz gerektiğini açıkça söylüyor. Yeni <b>E-postayla gönder</b> düğmesi kendi e-posta uygulamanızı hazır metin ve bağlantıyla açar.'],
 ['Bağlantı ve biçim, Vakti gelince ile notlarda','Vakti gelince listesinde yeni yazdığınız satıra bağlantı eklerken satır kapanıp bağlantı kayboluyordu; düzeldi. Zamansız Notlar’daki tam ekran not düzenleyicisi de, alandan çıkınca kalın, vurgu ve bağlantıları işlenmiş olarak gösteriyor (==**yazı**== gibi kodlar görünmez); yazmaya dönmek için metne dokunun.'],
@@ -14492,6 +14619,7 @@ tr:[
 ],
 en:[
 ['Latest updates',[
+['Hold an icon to move it','Press and hold any icon, top or bottom, for half a second and the places open. Drop it on an empty place to move it, on another icon to swap the two, or on “Hidden” to remove it.'],
 ['Letters is ready','Letters now comes switched on, and the envelope sits beside the Journal. If you are not connected to anyone yet, tapping it opens the invite screen. The buttons on the invite link screen now answer when you tap them (“✓ Copied”). You can switch it off in Settings.'],
 ['Letters: the invite link','“Invite someone” is now <b>Create invite link</b>; once the link exists, the screen says plainly that nothing goes to the other person by itself and that you pass the link on. A new <b>Send by email</b> button opens your own mail app with the text and link ready.'],
 ['Links and formatting in When the time comes and notes','Adding a link to a freshly typed line in the When the time comes list closed the line and lost the link; fixed. The full-screen note editor in Timeless Notes now shows bold, highlight and links as they will look when you leave the field (no more ==**text**== code); tap the text to keep writing.'],
@@ -14589,7 +14717,7 @@ function openInstall(back){
   p.appendChild(ol);
   showSheet(p,true);
 }
-var UPD_IC=[['mk','mk','pin','arch','set','add','sy','pin','nbd','upd','nbd','tbr','cal','pin','ent','arch','pjd','play','rep','tbr','rtn','rtn','jr','srch','lock','cal','play','upd','set','pjd','pjd','set','cal','cal','lock','nbd','add','nbd','cld','cal','arch','sy','sy','ent','arch','set','add','rep','pin','rep','rm','rm','bub','rpn','tbl','upd'],['rep','arch','img','nbd','set','trash',null]];
+var UPD_IC=[['set','mk','mk','pin','arch','set','add','sy','pin','nbd','upd','nbd','tbr','cal','pin','ent','arch','pjd','play','rep','tbr','rtn','rtn','jr','srch','lock','cal','play','upd','set','pjd','pjd','set','cal','cal','lock','nbd','add','nbd','cld','cal','arch','sy','sy','ent','arch','set','add','rep','pin','rep','rm','rm','bub','rpn','tbl','upd'],['rep','arch','img','nbd','set','trash',null]];
 function upIc(k){
   var G=function(d){return '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+d+'</svg>'};
   return {tbr:'<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="9.5" width="18" height="5" rx="2.5"/><path d="M6.5 12h5"/></svg>',rtn:RT_I,add:'<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M12 8v6M9 11h6"/></svg>',pin:NOTE,sy:SYNC_I,dec:DEC_I,ent:ENT_I,rm:ALARM_I,bub:ALARM_I,rpn:REP_I,rep:REP_I,arch:ARCH_I,img:IMG_I,nbd:NB_I,trash:TRASH_I,cal:CAL_I,cld:wxIcon('part',20),
