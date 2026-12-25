@@ -483,7 +483,8 @@ mark.hl{background:var(--hl,rgba(255,214,10,.34));color:inherit;border-radius:4p
 .nbrow.pjfold>.nbt.plus{align-self:flex-end;padding:0 12px;border-bottom:0}
 /* the card's own top line is the tab baseline: it runs under the tabs, the first tab's left edge is flush with the card's, and the far corner is round */
 .pjin{background:var(--sheet);border:1px solid var(--rule-strong);border-radius:0 18px 18px 18px;padding:4px 14px 14px;margin:-1px -2px 0}
-.nbrow.pjfold.hasar+.pjnbbody .pjin{border-radius:18px}
+.nbrow.pjfold.hasar+.pjnbbody .pjin,.nbrow.pjfold.haslead+.pjnbbody .pjin{border-radius:18px}
+.nbrow.ntabr>.pjswap:first-child{margin:0 8px 2px 2px}
 .pjin .phead{position:static;padding:14px 0 6px;background:none}
 .pjin .phead>.ptask{position:relative;padding-left:12px;align-items:flex-start}
 .pjin .phead>.ptask::before{content:'';position:absolute;left:0;top:3px;bottom:3px;width:3px;border-radius:2px;background:var(--pj)}
@@ -12072,7 +12073,7 @@ function pjInlineEl(pj){
 }
 var TAB_CHV='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3L5 8l5 5"/></svg>';
 /* a row of tabs with small arrows at both ends, a pinned + and, optionally, one more button at the end */
-function tabRowFill(row,strip,plus,tail){
+function tabRowFill(row,strip,plus,tail,lead){
   function mkAr(dir){
     return h('button',{type:'button',class:'nbar '+(dir<0?'l':'r'),'aria-label':dir<0?T.nbScL:T.nbScR,title:dir<0?T.nbScL:T.nbScR,html:TAB_CHV,onmousedown:function(e){e.preventDefault()},onclick:function(){
       var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -12087,7 +12088,7 @@ function tabRowFill(row,strip,plus,tail){
     arL.disabled=strip.scrollLeft<=1;arR.disabled=strip.scrollLeft+strip.clientWidth>=strip.scrollWidth-1;
   }
   strip.addEventListener('scroll',arUpd,{passive:true});
-  row.appendChild(arL);row.appendChild(strip);row.appendChild(arR);if(plus)row.appendChild(plus);if(tail)row.appendChild(tail);
+  if(lead)row.appendChild(lead);row.appendChild(arL);row.appendChild(strip);row.appendChild(arR);if(plus)row.appendChild(plus);if(tail)row.appendChild(tail);
   requestAnimationFrame(function(){requestAnimationFrame(arUpd)});setTimeout(arUpd,300);
 }
 /* project tabs: hold a tab (mouse: just drag) and move it between its neighbours; finished projects stay in their own group at the end */
@@ -12191,7 +12192,7 @@ function pjTabsEl(){
   }});
   var listB=h('button',{type:'button',class:'ntrash ntblb nbhb pjswap','aria-label':T.pjListB,title:T.pjListB,'aria-pressed':String(pjOv),html:VLIST_I,onclick:function(){if(pjOv)pjOvHide(function(){pjOv=false;render()});else{pjOv=true;pjOvAnim=true;render()}}});
   strip.addEventListener('scroll',function(){pjStripX=strip.scrollLeft},{passive:true});
-  tabRowFill(row,strip,plus,listB);
+  row.classList.add('haslead');tabRowFill(row,strip,plus,null,listB);
   requestAnimationFrame(function(){
     if(!strip.isConnected||strip.scrollWidth<=strip.clientWidth)return;
     strip.scrollLeft=pjStripX;
