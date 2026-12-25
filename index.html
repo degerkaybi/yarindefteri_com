@@ -9628,6 +9628,13 @@ function nbTabRename(id,v){
 function nbHomeBtn(on){
   return h('button',{type:'button',class:'ntrash ntblb nbhb','aria-pressed':String(on),'aria-label':on?T.nbHomeOff:T.nbHomeOn,title:on?T.nbHomeOff:T.nbHomeOn,html:HOMET_I,onclick:function(){nbHome=on?'notes':'tabs';nbModal=false;nbRedraw();window.scrollTo(0,0)}});
 }
+/* the default archive name is stored in the language it was made in: recognise it in both and show it in the current one */
+function arIsDef(n){return typeof n==='string'&&(n===TX.tr.arTile||n===TX.en.arTile)}
+function arDisp(n){
+  if(typeof n!=='string')return n;
+  var m=/^(Link arşivi|Link archive)( \d+)$/.exec(n);
+  return m?T.arTile+m[2]:(arIsDef(n)?T.arTile:n);
+}
 function arNewTab(){
   if(S.nb.tabs.length>=12){toast(T.nbTabMax);return null}
   var used={};S.nb.tabs.forEach(function(t){used[t.name]=1});
@@ -9639,7 +9646,7 @@ function arNewTab(){
 function arStripEl(tabs){
   var ars=tabs.filter(function(t){return t.kind==='links'}),strip=arHScroll(h('div',{class:'nbtabs arsts'}),'.nbt.ut'),row=h('div',{class:'nbrow arstrow'},[strip]);
   ars.forEach(function(t){
-    var c=h('button',{type:'button',class:'nbt ut','data-nbtab':t.id,'aria-pressed':String(nbTab===t.id),text:t.name,onclick:function(){nbRedraw(t.id)}});
+    var c=h('button',{type:'button',class:'nbt ut','data-nbtab':t.id,'aria-pressed':String(nbTab===t.id),text:arDisp(t.name),onclick:function(){nbRedraw(t.id)}});
     if(t.lk){c.insertBefore(h('span',{class:'lki','aria-hidden':'true',html:LK[t.id]?LKO_I:LKC_I}),c.firstChild);c.setAttribute('data-lk',LK[t.id]?'open':'locked')}
     tabDrag(c,t,strip);strip.appendChild(c);
   });
@@ -9722,7 +9729,7 @@ function nbHomeEl(tabs){
     return tile;
   }
   ['every','all'].forEach(function(id){defs.appendChild(mkTile({id:id,name:nbTabName(id)},true))});
-  if(arT){var arO=ars.filter(function(t){return t.id===arLast})[0]||arT;defs.appendChild(mkTile({id:arO.id,name:ars.length>1?T.arTile:arT.name,lk:ars.length>1?false:!!arO.lk,ars:ars},true))}
+  if(arT){var arO=ars.filter(function(t){return t.id===arLast})[0]||arT;defs.appendChild(mkTile({id:arO.id,name:ars.length>1?T.arTile:arDisp(arT.name),lk:ars.length>1?false:!!arO.lk,ars:ars},true))}
   /* no link archive yet: its tile still sits in the top three; the archive itself is created the first time it is opened */
   if(!arT){
     var openNew=function(){
@@ -10329,7 +10336,7 @@ function pageNb(){
   /* a thin line between the icon tabs and your own categories */
   strip.appendChild(h('span',{class:'nbsep','aria-hidden':'true'}));
   otherTabs.forEach(addUt);
-  function addUt(t){var lkIco=t.kind==='links'&&lkTabs.length===1&&t.name===T.arTile,c=chip(t.id,lkIco?T.arTabS:t.name);c.classList.add('ut');if(lkIco)icoChip(c,LINK_I,T.arTabS);if(t.lk){c.insertBefore(h('span',{class:'lki','aria-hidden':'true',html:LK[t.id]?LKO_I:LKC_I}),c.firstChild);c.setAttribute('data-lk',LK[t.id]?'open':'locked')}tabDrag(c,t,strip);strip.appendChild(c)}
+  function addUt(t){var lkIco=t.kind==='links'&&lkTabs.length===1&&arIsDef(t.name),c=chip(t.id,lkIco?T.arTabS:(t.kind==='links'?arDisp(t.name):t.name));c.classList.add('ut');if(lkIco)icoChip(c,LINK_I,T.arTabS);if(t.lk){c.insertBefore(h('span',{class:'lki','aria-hidden':'true',html:LK[t.id]?LKO_I:LKC_I}),c.firstChild);c.setAttribute('data-lk',LK[t.id]?'open':'locked')}tabDrag(c,t,strip);strip.appendChild(c)}
   strip.appendChild(h('button',{type:'button',class:'nbt defc','aria-pressed':String(nbTab==='def'),text:nbTabName('def'),onclick:function(){go('def')}}));
   var plus=h('button',{type:'button',class:'nbt plus','aria-label':T.nbNewTab,title:T.nbNewTab,text:'+',onclick:function(){
     if(tabs.length>=12){toast(T.nbTabMax);return}
