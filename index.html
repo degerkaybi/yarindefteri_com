@@ -213,8 +213,17 @@ body.bardragging,body.bardragging *{cursor:grabbing!important;user-select:none;-
 .mkact{flex-wrap:nowrap;margin-top:14px}.mkact .fbgo{flex:1}.mkic{flex:none;width:46px;padding:0;display:grid;place-items:center}.mkic svg{width:20px;height:20px}.mkic.spin svg{animation:spin 1s linear infinite}
 .mkq{margin:4px 0;padding:2px 0 2px 10px;border-left:2px solid var(--rule-strong);color:var(--ink-soft);white-space:pre-wrap}.mkpl{white-space:pre-wrap}
 .mkacts{display:flex;gap:4px;margin-top:6px;margin-left:-6px}.mkact1{display:inline-flex;align-items:center;gap:5px;background:none;border:0;border-radius:8px;padding:5px 7px;color:var(--ink-faint);font:500 12px var(--sans);cursor:pointer}.mkact1:hover{background:var(--chip);color:var(--ink-soft)}.mkai svg{width:14px;height:14px;display:block}
-.mkims{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}.mkims img{width:92px;height:92px;border-radius:10px;cursor:zoom-in;object-fit:cover}
-.mkpim{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.mkpim:empty{display:none}.mkth{position:relative;width:64px;height:64px}.mkth img{width:100%;height:100%;object-fit:cover;border-radius:8px;display:block}.mkth button{position:absolute;top:-6px;right:-6px;width:20px;height:20px;border-radius:50%;border:0;background:var(--ink);color:var(--sheet);font:600 14px/1 var(--sans);cursor:pointer;padding:0}
+.mkcar{position:relative;margin-top:8px;max-width:420px}
+.mkcs{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;border-radius:12px;overscroll-behavior-x:contain;touch-action:pan-x pan-y}
+.mkcs::-webkit-scrollbar{display:none}
+.mkcsl{flex:0 0 100%;min-width:0;scroll-snap-align:center;scroll-snap-stop:always}
+.mkcsl img{display:block;width:100%;height:min(260px,62vw);object-fit:cover;border-radius:12px;cursor:zoom-in;-webkit-user-drag:none;user-select:none}
+.mkccp{margin:6px 2px 0;font:400 13.5px/1.4 var(--sans);color:var(--ink-soft);white-space:pre-wrap;overflow-wrap:anywhere}
+.mkcn{position:absolute;top:calc(min(260px,62vw)/2 - 16px);width:32px;height:32px;border-radius:50%;border:0;background:rgba(0,0,0,.42);color:#fff;display:grid;place-items:center;padding:0;cursor:pointer;opacity:.9}
+.mkcn.l{left:6px}.mkcn.r{right:6px}.mkcn[hidden]{display:none}.mkcn svg{width:18px;height:18px;display:block}
+.mkcd{display:flex;justify-content:center;gap:6px;margin-top:8px}.mkcd i{width:6px;height:6px;border-radius:50%;background:var(--rule);transition:background .15s}.mkcd i.on{background:var(--ink-soft)}
+.mkv .imcmv{cursor:default}
+.mkpim{display:flex;flex-direction:column;gap:8px;margin-top:8px}.mkthr{display:flex;align-items:center;gap:10px}.mkthr .mkth{flex:none}.mkthr .mkcap{flex:1;min-width:0;width:auto}.mkpim:empty{display:none}.mkth{position:relative;width:64px;height:64px}.mkth img{width:100%;height:100%;object-fit:cover;border-radius:8px;display:block}.mkth button{position:absolute;top:-6px;right:-6px;width:20px;height:20px;border-radius:50%;border:0;background:var(--ink);color:var(--sheet);font:600 14px/1 var(--sans);cursor:pointer;padding:0}
 .mklb{position:fixed;inset:0;z-index:300;background:rgba(0,0,0,.88);display:grid;place-items:center;padding:12px;cursor:zoom-out}.mklb img{max-width:100%;max-height:100%;object-fit:contain;border-radius:8px}
 .mkwith{font:500 12px var(--sans);color:var(--ink-soft);margin:0 2px 6px;overflow-wrap:anywhere}
 .mktabs{display:flex;gap:6px;overflow-x:auto;margin:2px 0 8px;padding:2px 0;scrollbar-width:none;align-items:center}.mktabs::-webkit-scrollbar{display:none}.mktabs.one{justify-content:space-between;overflow:visible}.mktabs.one .mkwith{margin:0}.mktabs.wrap{flex-wrap:wrap;overflow:visible;margin:0 0 10px}
@@ -6415,8 +6424,9 @@ function histSync(){
     c.lite=S.lite;histCur=c;
   }catch(e){}
 }
-function histOverlay(){return !!(tour||(!sheet.hidden)||(popEl&&popEl.parentNode)||document.querySelector('.mklb')||spOpen)}
-function histCloseOverlay(){var lb=document.querySelector('.mklb');if(lb){lb.remove();return}if(spOpen){spClose();return}if(tour)tourEnd();if(popEl)popClose();if(!sheet.hidden)closeSheet()}
+var HIST_TOP='.mklb,.mkv,.imv,.bkask';
+function histOverlay(){return !!(tour||(!sheet.hidden)||(popEl&&popEl.parentNode)||document.querySelector(HIST_TOP)||spOpen)}
+function histCloseOverlay(){var lb=document.querySelector(HIST_TOP);if(lb){if(lb._close)lb._close();else if(lb.classList.contains('mklb'))lb.remove();else document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true,cancelable:true}));return}if(spOpen){spClose();return}if(tour)tourEnd();if(popEl)popClose();if(!sheet.hidden)closeSheet()}
 function histApply(c){
   histRestoring=true;
   try{
@@ -6429,7 +6439,7 @@ window.addEventListener('popstate',function(e){
   if(histSkip){histSkip=false;return}
   var st=e.state;if(!st||typeof st.d!=='number')return;
   try{
-    if(!tour&&!(popEl&&popEl.parentNode)&&!sheet.hidden&&sheetBack){var bf=sheetBack;histSkip=true;history.go(1);bf();return}
+    if(!tour&&!(popEl&&popEl.parentNode)&&!document.querySelector(HIST_TOP)&&!sheet.hidden&&sheetBack){var bf=sheetBack;histSkip=true;history.go(1);bf();return}
     if(histOverlay()){histCloseOverlay();histSkip=true;history.go(1);return}
     if(st.d===0){
       if(histArmed){
@@ -13037,8 +13047,8 @@ Object.assign(MKS.en,{
   lockChgT:'Change the password',lockChgB:'First type your current password.',lockChgGo:'Continue',lockNewT:'New password',lockNewB:'<b>If you forget it, you will need to remove the connection and invite again.</b>',
   lockRmT:'Remove the lock?',lockRmB:'Letters will open on this device without a password. Type your current password.',lockRmGo:'Remove'
 });
-Object.assign(MKS.tr,{xfDone:'Mektuplar bağlantısı bu cihaza aktarıldı.'});
-Object.assign(MKS.en,{xfDone:'The Letters connection was brought to this device.'});
+Object.assign(MKS.tr,{xfDone:'Mektuplar bağlantısı bu cihaza aktarıldı.',capPh:'Fotoğrafa yorum (isteğe bağlı)',imgDelMe:'Fotoğrafı yalnızca sizden kaldır',imgDelSure:'Yalnızca sizden kalkar; onaylamak için yeniden dokunun'});
+Object.assign(MKS.en,{xfDone:'The Letters connection was brought to this device.',capPh:'Caption for the photo (optional)',imgDelMe:'Remove photo for you only',imgDelSure:'Removed only for you; tap again to confirm'});
 Object.assign(MKS.tr,{rowEdit:'Değiştir',rowAdd:'Ekle',rowSetLock:'Kilitle',rowLocked:'Kilitli',searchPh:'Mektuplarda ara',noHit:'Eşleşen mektup yok.',sortNew:'Yeniden eskiye',sortOld:'Eskiden yeniye',sortAria:'Sıralama',fsAria:'Yazı boyutu',fsSm:'Yazıyı küçült',fsLg:'Yazıyı büyüt',rowWith:'Yazıştığınız kişi',rowMe:'Adınız',rowNoName:'girilmedi',rowLock:'Parola kilidi',rowLockOn:'Açık',rowLockOff:'Kapalı',grpLetters:'Mektuplar',grpPrivacy:'Gizlilik',grpConn:'Bağlantı',lockHow:'Parola koyarsanız mektuplar bu cihazda kilitli durur: her açılışta parola sorulur; açık değilken 3 dakika sonra kendiliğinden kilitlenir.',expAll:'Mektupları indir',expOne:'Bu yazışmayı indir',expEmpty:'İndirilecek mektup yok.',expNote:'Yazışmanız tek bir sayfa olarak iner; tarayıcıdan yazdırabilir ya da PDF olarak kaydedebilirsiniz.',expHead:'Yarın Defteri · Mektuplar',expOn:'Dışa aktarma tarihi',expLtr:'mektup',vOne:'Tek satır',vTwo:'İkili sıra',vCard:'Kartlar',hasDraft:'Taslak var',copy:'Kopyala',quote:'Alıntıla',copied:'Kopyalandı',addImg:'Görsel ekle',rmImg:'Görseli kaldır',imgFail:'Görsel eklenemedi',imgOnly:'Görsel',reply:'Cevapla',replyCont:'Taslağa devam edin',replyFold:'Küçült',xfNote:'Senkron açık: başka cihazınızda Mektuplar bağlantısı varsa buraya kendiliğinden gelir. Gelmediyse aşağıdaki düğmeyi deneyin.',xfGet:'Senkrondan al',xfWait:'Eşitleniyor…',xfNone:'Senkronda Mektuplar bağlantısı bulunamadı. Diğer cihazda güncel sürümü açıp eşitleyin.',delT:'Mektup silinsin mi?',delHide:'Bu mektup yalnızca sizden silinir; karşı taraf görmeye devam eder. Senkron açıksa diğer cihazlarınızdan da kalkar.',delGo:'Silin',delAria:'Mektubu sil','with':'Yazıştığınız kişi: {n}'});
 Object.assign(MKS.en,{rowEdit:'Change',rowAdd:'Add',rowSetLock:'Lock',rowLocked:'Locked',searchPh:'Search letters',noHit:'No matching letters.',sortNew:'Newest first',sortOld:'Oldest first',sortAria:'Sort order',fsAria:'Text size',fsSm:'Smaller text',fsLg:'Larger text',rowWith:'Writing with',rowMe:'Your name',rowNoName:'not set',rowLock:'Password lock',rowLockOn:'On',rowLockOff:'Off',grpLetters:'Letters',grpPrivacy:'Privacy',grpConn:'Connection',lockHow:'With a password the letters stay locked on this device: it asks every time they are opened, and they lock by themselves 3 minutes after being closed.',expAll:'Download letters',expOne:'Download this thread',expEmpty:'No letters to download.',expNote:'Your letters download as one page; you can print it or save it as a PDF from the browser.',expHead:'Yarın Defteri · Letters',expOn:'Exported on',expLtr:'letters',vOne:'One line',vTwo:'Two columns',vCard:'Cards',hasDraft:'Has a draft',copy:'Copy',quote:'Quote',copied:'Copied',addImg:'Add image',rmImg:'Remove image',imgFail:'Could not add the image',imgOnly:'Image',reply:'Reply',replyCont:'Continue the draft',replyFold:'Collapse',xfNote:'Sync is on: if your other device has a Letters connection it arrives here by itself. If it does not, try the button below.',xfGet:'Get from sync',xfWait:'Syncing…',xfNone:'No Letters connection found in sync. Open the latest version on the other device and sync there.',delT:'Delete this letter?',delHide:'This letter is deleted only for you; the other person still sees it. With sync on it is removed from your other devices too.',delGo:'Delete',delAria:'Delete letter','with':'Writing with {n}'});
 Object.assign(MKS.tr,{tabAll:'Hepsi',tabAdd:'Kişi ekle',maxPpl:'En fazla 5 kişi ekleyebilirsiniz.',linkedSame:'Bu bağlantı zaten ekli.',pickTo:'Önce kime yazacağınızı seçin.',grpPeople:'Kişiler',peopleCount:'{n}/5',grpAdd:'Yeni kişi',addNote:'En fazla 5 kişiyle ayrı ayrı yazışabilirsiniz. Her biri ayrı bir bağlantıdır; grup yazışması yoktur.',expPerson:'Bu kişiyle yazışmaları indirin',rmPerson:'Bu kişiyi kaldırın',rmPersonT:'Bu kişi kaldırılsın mı?',rmPersonB:'Bu kişiyle bağlantı bu cihazdan kalkar; senkron açıksa diğer cihazlarınızdan da. Drive’daki mektup dosyaları silinmez.',waitFor:'Davet bekliyor'});
@@ -13256,9 +13266,9 @@ function mkPayload(j,key){
     var o=JSON.parse(t),a=Array.isArray(o.l)?o.l:[],out=[];
     a.slice(0,5000).forEach(function(x){
       if(x&&typeof x.id==='string'&&typeof x.th==='string'&&typeof x.t==='number'&&typeof x.b==='string')
-        {var lt={id:x.id.slice(0,40),th:x.th.slice(0,40),t:x.t,s:typeof x.s==='string'?x.s.slice(0,200):'',b:x.b.slice(0,20000)},im=[];
-        if(Array.isArray(x.im))x.im.slice(0,4).forEach(function(u){if(typeof u==='string'&&u.length<700000&&/^data:image\/(jpeg|png|webp);base64,/.test(u))im.push(u)});
-        if(im.length)lt.im=im;out.push(lt)}
+        {var lt={id:x.id.slice(0,40),th:x.th.slice(0,40),t:x.t,s:typeof x.s==='string'?x.s.slice(0,200):'',b:x.b.slice(0,20000)},im=[],ic=[];
+        if(Array.isArray(x.im))x.im.slice(0,4).forEach(function(u,k){if(typeof u==='string'&&u.length<700000&&/^data:image\/(jpeg|png|webp);base64,/.test(u)){im.push(u);ic.push(Array.isArray(x.ic)&&typeof x.ic[k]==='string'?x.ic[k].slice(0,200):'')}});
+        if(im.length){lt.im=im;if(ic.some(Boolean))lt.ic=ic}out.push(lt)}
     });
     return {l:out,n:typeof o.n==='string'?o.n.slice(0,40):''};
   },function(){throw new Error('badkey')});
@@ -13460,7 +13470,7 @@ function mkDelLetter(l,th){
     if(t)openThread(th);else openMk();
   });
 }
-function mkSend(th,subj,body,imgs,cid){
+function mkSend(th,subj,body,imgs,cid,caps){
   if(mkSending)return Promise.reject(new Error('busy'));
   var m=null;
   if(th){var tt=mkThreads().filter(function(x){return x.th===th})[0];if(tt)m=mkConn(tt.cid)}
@@ -13473,7 +13483,7 @@ function mkSend(th,subj,body,imgs,cid){
     if(!key)throw new Error('needpw');
     return mkTok(true).then(function(){return mkRd(m.mine)}).then(function(j){return mkLetters(j,key)}).then(function(ls){
       var id=mkRid(10),l={id:id,th:th||id,t:Date.now(),s:th?'':String(subj||'').slice(0,200),b:String(body).slice(0,20000)};
-      if(imgs&&imgs.length)l.im=imgs.slice(0,3);
+      if(imgs&&imgs.length){l.im=imgs.slice(0,3);var cc=(caps||[]).slice(0,l.im.length).map(function(x){return String(x||'').trim().slice(0,200)});if(cc.some(Boolean)){while(cc.length<l.im.length)cc.push('');l.ic=cc}}
       ls.push(l);
       return mkBody(m,key,ls).then(function(b){return mkWr(m.mine,b)}).then(function(){
         if(!rt.data)rt.data={theirs:[],mine:[],at:Date.now()};
@@ -13750,7 +13760,7 @@ function mkExportHtml(ths){
     o.push('<section><h2>'+(one?'':mkEsc(otN||'?')+' · ')+mkEsc(t.subj||mkSentence(t.letters[0].b)||M('noSubj'))+'</h2>');
     t.letters.forEach(function(l){
       o.push('<article class="'+(l.me?'me':'them')+'"><div class="h"><b>'+mkEsc(l.me?meN:(otN||'?'))+'</b> · '+mkEsc(mkExpWhen(l.t))+'</div>'+mkExpBody(l.b));
-      (l.im||[]).forEach(function(u){if(/^data:image\/(jpeg|png|webp|gif);base64,[A-Za-z0-9+\/=]+$/.test(String(u)))o.push('<img src="'+u+'" alt="">')});
+      mkImVis(l).forEach(function(v){if(/^data:image\/(jpeg|png|webp|gif);base64,[A-Za-z0-9+\/=]+$/.test(String(v.u))){o.push('<img src="'+v.u+'" alt="">');if(v.c)o.push('<p class="cap">'+mkEsc(v.c)+'</p>')}});
       o.push('</article>');
     });
     o.push('</section>');
@@ -13893,9 +13903,95 @@ function mkBodyNode(t){
   }
   return box;
 }
-function mkLightbox(src){
-  var o=h('div',{class:'mklb',role:'dialog','aria-modal':'true',onclick:function(){o.remove()}},[h('img',{src:src,alt:''})]);
-  document.body.appendChild(o);
+/* ---- photos in a letter: a swipeable carousel with the sender's caption, a viewer with zoom, and "remove for me" (a letter is never taken back from the other person) ---- */
+function mkImKey(l,k){return 'p'+k+'.'+String(l.id).slice(0,30)}
+function mkImVis(l){
+  var a=[];
+  (l.im||[]).forEach(function(u,k){if(!(S.mkHide&&S.mkHide[mkImKey(l,k)]))a.push({k:k,u:u,c:(l.ic&&typeof l.ic[k]==='string')?l.ic[k]:''})});
+  return a;
+}
+function mkImHide(l,k){
+  (S.mkHide=S.mkHide||{})[mkImKey(l,k)]=1;S.dirty=true;editSeq++;persist();if(S.syncOn)autoPushSoon();
+}
+var MK_CHL='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 6l-6 6 6 6"/></svg>',MK_CHR='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6l6 6-6 6"/></svg>';
+function mkCarousel(l){
+  var vis=mkImVis(l);if(!vis.length)return null;
+  var wrap=h('div',{class:'mkcar'}),trk=h('div',{class:'mkcs'}),cur=0,dots=null,prv=null,nxt=null;
+  function changed(){var nw=mkCarousel(l);if(nw&&wrap.parentNode)wrap.parentNode.replaceChild(nw,wrap);else wrap.remove()}
+  vis.forEach(function(v,n){
+    var sl=h('div',{class:'mkcsl'},[h('img',{src:v.u,alt:'',draggable:'false',onclick:function(){mkViewer(l,n,changed)}})]);
+    if(v.c)sl.appendChild(h('div',{class:'mkccp',text:v.c}));
+    trk.appendChild(sl);
+  });
+  wrap.appendChild(trk);
+  function go(d){var w=trk.clientWidth||1,n=Math.max(0,Math.min(vis.length-1,cur+d));trk.scrollTo({left:n*w,behavior:'smooth'})}
+  function paint(){
+    if(dots)[].forEach.call(dots.children,function(e,n){e.classList.toggle('on',n===cur)});
+    if(prv){prv.hidden=cur<=0;nxt.hidden=cur>=vis.length-1}
+  }
+  if(vis.length>1){
+    dots=h('div',{class:'mkcd','aria-hidden':'true'},vis.map(function(){return h('i')}));
+    prv=h('button',{type:'button',class:'mkcn l','aria-label':T.prev,title:T.prev,html:MK_CHL,onclick:function(){go(-1)}});
+    nxt=h('button',{type:'button',class:'mkcn r','aria-label':T.next,title:T.next,html:MK_CHR,onclick:function(){go(1)}});
+    wrap.appendChild(prv);wrap.appendChild(nxt);wrap.appendChild(dots);
+    var tm=0;
+    trk.addEventListener('scroll',function(){
+      clearTimeout(tm);tm=setTimeout(function(){var w=trk.clientWidth||1,n=Math.round(trk.scrollLeft/w);if(n!==cur){cur=Math.max(0,Math.min(vis.length-1,n));paint()}},40);
+    },{passive:true});
+    paint();
+  }
+  return wrap;
+}
+function mkViewer(l,start,onChange){
+  var list=mkImVis(l);if(!list.length)return;
+  var i=Math.max(0,Math.min(start||0,list.length-1)),zoomed=false,sure=false;
+  var box=h('div',{class:'imv mkv',role:'dialog','aria-modal':'true','aria-label':M('imgOpen')});
+  var img=h('img',{alt:'',draggable:'false'}),imz=h('div',{class:'imz'},[img]),cnt=h('div',{class:'imcnt'});
+  var cap=h('div',{class:'imcmv'}),cmbox=h('div',{class:'imcm'},[cap]);
+  var prv=h('button',{type:'button',class:'imb','aria-label':T.prev,title:T.prev,html:MK_CHL}),nxt=h('button',{type:'button',class:'imb','aria-label':T.next,title:T.next,html:MK_CHR});
+  var del=h('button',{type:'button',class:'imb dng','aria-label':M('imgDelMe'),title:M('imgDelMe'),html:TRASH_I});
+  var cls=h('button',{type:'button',class:'imb','aria-label':T.close,title:T.close,html:X_I});
+  function canZoom(){return img.naturalWidth>img.clientWidth+6||img.naturalHeight>img.clientHeight+6}
+  function setZoom(z){
+    zoomed=!!z;box.classList.toggle('imzoom',zoomed);
+    if(zoomed){img.style.width=img.naturalWidth+'px';img.style.height=img.naturalHeight+'px';imz.scrollLeft=(imz.scrollWidth-imz.clientWidth)/2;imz.scrollTop=(imz.scrollHeight-imz.clientHeight)/2}
+    else{img.style.width='';img.style.height=''}
+  }
+  function show(){
+    setZoom(false);var x=list[i];img.src=x.u;
+    cnt.textContent=list.length>1?(i+1)+' / '+list.length:'';prv.hidden=nxt.hidden=list.length<2;
+    cap.textContent=x.c||'';cmbox.hidden=!x.c;box.classList.toggle('cmopen',!!x.c);
+    sure=false;del.classList.remove('sure');del.setAttribute('aria-label',M('imgDelMe'));del.title=M('imgDelMe');
+  }
+  function close(){document.removeEventListener('keydown',key,true);box.remove()}
+  box._close=close;
+  function step(d){if(list.length>1){i=(i+d+list.length)%list.length;show()}}
+  function key(e){
+    if(e.key==='Escape'){e.preventDefault();e.stopPropagation();close()}
+    else if(e.key==='ArrowRight'){e.preventDefault();step(1)}
+    else if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}
+  }
+  img.addEventListener('click',function(e){e.stopPropagation();if(zoomed){setZoom(false);return}if(canZoom())setZoom(true);else close()});
+  prv.addEventListener('click',function(e){e.stopPropagation();step(-1)});
+  nxt.addEventListener('click',function(e){e.stopPropagation();step(1)});
+  cls.addEventListener('click',function(e){e.stopPropagation();close()});
+  del.addEventListener('click',function(e){
+    e.stopPropagation();
+    if(!sure){sure=true;del.classList.add('sure');del.title=M('imgDelSure');del.setAttribute('aria-label',M('imgDelSure'));toast(M('imgDelSure'));return}
+    mkImHide(l,list[i].k);list=mkImVis(l);
+    if(onChange)onChange();
+    if(!list.length){close();return}
+    if(i>=list.length)i=list.length-1;
+    show();
+  });
+  box.addEventListener('click',function(e){if(e.target===box||e.target.classList.contains('imc'))close()});
+  var tx=null;
+  box.addEventListener('touchstart',function(e){tx=e.touches.length===1?e.touches[0].clientX:null},{passive:true});
+  box.addEventListener('touchend',function(e){if(zoomed||tx===null||!e.changedTouches.length)return;var dx=e.changedTouches[0].clientX-tx;tx=null;if(Math.abs(dx)>50)step(dx<0?1:-1)},{passive:true});
+  box.appendChild(h('div',{class:'imc'},[imz,cmbox,h('div',{class:'imbt'},[del,prv,cnt,nxt,cls])]));
+  document.addEventListener('keydown',key,true);
+  document.body.appendChild(box);show();
+  try{cls.focus({preventScroll:true})}catch(x){}
 }
 function mkShrink(f){
   return new Promise(function(res,rej){
@@ -13914,10 +14010,15 @@ function mkShrink(f){
   });
 }
 function mkImgPicker(){
-  var imgs=[],row=h('div',{class:'mkpim'});
+  var imgs=[],caps=[],row=h('div',{class:'mkpim'});
   function draw(){
     row.innerHTML='';
-    imgs.forEach(function(u,i){row.appendChild(h('div',{class:'mkth'},[h('img',{src:u,alt:''}),h('button',{type:'button','aria-label':M('rmImg'),title:M('rmImg'),text:'×',onclick:function(){imgs.splice(i,1);draw()}})]))});
+    imgs.forEach(function(u,i){
+      var inp=h('input',{type:'text',class:'encin mkin mkcap',maxlength:'200',placeholder:M('capPh'),'aria-label':M('capPh'),autocomplete:'off',spellcheck:'false',enterkeyhint:'done'});
+      inp.value=caps[i]||'';
+      inp.addEventListener('input',function(){caps[i]=inp.value});
+      row.appendChild(h('div',{class:'mkthr'},[h('div',{class:'mkth'},[h('img',{src:u,alt:''}),h('button',{type:'button','aria-label':M('rmImg'),title:M('rmImg'),text:'\u00d7',onclick:function(){imgs.splice(i,1);caps.splice(i,1);draw()}})]),inp]));
+    });
     btn.hidden=imgs.length>=3;
   }
   var btn=h('button',{type:'button',class:'sbtn mkic','aria-label':M('addImg'),title:M('addImg'),html:MK_ICO.img,onclick:function(){
@@ -13926,12 +14027,12 @@ function mkImgPicker(){
       var fs=Array.prototype.slice.call(inp.files||[],0,3-imgs.length),n=0;
       (function nx(i){
         if(i>=fs.length){draw();if(n<fs.length)toast(M('imgFail'));return}
-        mkShrink(fs[i]).then(function(u){if(u&&imgs.length<3){imgs.push(u);n++}nx(i+1)},function(){nx(i+1)});
+        mkShrink(fs[i]).then(function(u){if(u&&imgs.length<3){imgs.push(u);caps.push('');n++}nx(i+1)},function(){nx(i+1)});
       })(0);
     };
     inp.click();
   }});
-  return {imgs:imgs,row:row,btn:btn,draw:draw};
+  return {imgs:imgs,caps:caps,row:row,btn:btn,draw:draw};
 }
 function openCompose(did){
   var d=did&&mkDraftsAll()[did]||null,ons=mkOnes(),to='';
@@ -13965,7 +14066,7 @@ function openCompose(did){
     if(!to){err.textContent=M('pickTo');return}
     if(!ta.value.trim()&&!pi.imgs.length){err.textContent=M('emptyBody');ta.focus();return}
     busy=true;go.disabled=true;go.textContent=M('sending');
-    mkSend('',subj.value.trim(),ta.value.trim(),pi.imgs.slice(),to).then(function(l){clearTimeout(mkDrT);onSheetClose=null;mkDraftDel(did);toast(M('letterSent'));openThread(l.th)},function(e){
+    mkSend('',subj.value.trim(),ta.value.trim(),pi.imgs.slice(),to,pi.caps.slice()).then(function(l){clearTimeout(mkDrT);onSheetClose=null;mkDraftDel(did);toast(M('letterSent'));openThread(l.th)},function(e){
       busy=false;go.disabled=false;go.textContent=M('send');
       if(e&&e.message==='needpw'){mkAskKey(null,null,mkConn(to));return}
       err.textContent=mkErr(e);
@@ -13993,8 +14094,7 @@ function openThread(th,hq){
   }
   var desc=S.mkTSort==='new';
   (desc?t.letters.slice().reverse():t.letters).forEach(function(l){
-    var ims=null;
-    if(l.im&&l.im.length){ims=h('div',{class:'mkims'});l.im.forEach(function(u){ims.appendChild(h('img',{src:u,alt:'',onclick:function(){mkLightbox(u)}}))})}
+    var ims=mkCarousel(l);
     box.appendChild(h('article',{class:'mkl '+(l.me?'me':'them')},[
       h('div',{class:'mkhr'},[h('div',{class:'mkh',text:(l.me?M('you')+' · ':'')+fmtTime(l.t)})]),
       mkBodyNode(l.b),
@@ -14017,7 +14117,7 @@ function openThread(th,hq){
     if(busy)return;err.textContent='';
     if(!ta.value.trim()&&!pi.imgs.length){err.textContent=M('emptyBody');ta.focus();return}
     busy=true;go.disabled=true;go.textContent=M('sending');
-    mkSend(th,'',ta.value.trim(),pi.imgs.slice()).then(function(){clearTimeout(mkDrT);onSheetClose=null;mkDraftDel(rid);toast(M('letterSent'));openThread(th)},function(e){
+    mkSend(th,'',ta.value.trim(),pi.imgs.slice(),'',pi.caps.slice()).then(function(){clearTimeout(mkDrT);onSheetClose=null;mkDraftDel(rid);toast(M('letterSent'));openThread(th)},function(e){
       busy=false;go.disabled=false;go.textContent=M('send');
       if(e&&e.message==='needpw'){mkAskKey(null,null,mkConn(t.cid));return}
       err.textContent=mkErr(e);
@@ -15171,6 +15271,7 @@ var HELP_DEMO={
 var UPD={
 tr:[
 ['Son güncellemeler',[
+    ['Mektuplarda fotoğraflar','Fotoğraflar kaydırılan bir karusel olarak görünür; yazarken yorum eklenir, büyütülür, istenirse yalnızca sizden kaldırılır. Geri tuşu açık fotoğrafı önce kapatır.'],
     ['Düzen paylaşımı','Ayarlar > Senkron bölümünden açılırsa alt çubuk, tema ve yakınlaştırma gibi düzen ayarları bağlı cihazlara taşınır.'],
     ['Hakkında metni','Hakkında kısmına Yarın Defteri’nin kâr amacı gütmediğini anlatan bir paragraf eklendi.'],
     ['Proje arşivi','Arşiv artık sekme değil; proje kartlarının altında kapalı bir kutuda duruyor. Kartlar tek satır.'],
@@ -15246,6 +15347,7 @@ tr:[
 ],
 en:[
 ['Latest updates',[
+    ['Photos in letters','Photos now show as a swipeable carousel with captions you add while writing, a zoom view, and removal for you only. The back button closes an open photo first.'],
     ['Layout sharing','When turned on in Settings > Sync, bottom bar, theme and zoom settings follow you to your other devices.'],
     ['About text','A paragraph in About says Yarın Defteri is not for profit.'],
     ['Project archive','The archive is no longer a tab; it sits closed under the project cards. Cards are one line.'],
@@ -15349,7 +15451,7 @@ function openInstall(back){
   p.appendChild(ol);
   showSheet(p,true);
 }
-var UPD_IC=[['sy','set','arch','tbr','tbr','tbr','pj','nbd','nbd','set','jr','jr','set','arch','set','add','sy','pin','nbd','upd','nbd','tbr','cal','pin','ent','arch','pjd','play','rep','tbr','rtn','rtn','jr','srch','lock','cal','play','upd','set','pjd','pjd','set','cal','cal','lock','nbd','add','nbd','cld','cal','arch','sy','sy','ent','arch','set','add','rep','pin','rep','rm','rm','bub','rpn','tbl','upd'],['rep','arch','img','nbd','set','trash',null]];
+var UPD_IC=[['mk','sy','set','arch','tbr','tbr','tbr','pj','nbd','nbd','set','jr','jr','set','arch','set','add','sy','pin','nbd','upd','nbd','tbr','cal','pin','ent','arch','pjd','play','rep','tbr','rtn','rtn','jr','srch','lock','cal','play','upd','set','pjd','pjd','set','cal','cal','lock','nbd','add','nbd','cld','cal','arch','sy','sy','ent','arch','set','add','rep','pin','rep','rm','rm','bub','rpn','tbl','upd'],['rep','arch','img','nbd','set','trash',null]];
 function upIc(k){
   var G=function(d){return '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+d+'</svg>'};
   return {tbr:'<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="9.5" width="18" height="5" rx="2.5"/><path d="M6.5 12h5"/></svg>',rtn:RT_I,add:'<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M12 8v6M9 11h6"/></svg>',pin:NOTE,sy:SYNC_I,dec:DEC_I,ent:ENT_I,rm:ALARM_I,bub:ALARM_I,rpn:REP_I,rep:REP_I,arch:ARCH_I,img:IMG_I,nbd:NB_I,trash:TRASH_I,cal:CAL_I,cld:wxIcon('part',20),
