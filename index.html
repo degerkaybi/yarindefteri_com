@@ -213,15 +213,10 @@ body.bardragging,body.bardragging *{cursor:grabbing!important;user-select:none;-
 .mkact{flex-wrap:nowrap;margin-top:14px}.mkact .fbgo{flex:1}.mkic{flex:none;width:46px;padding:0;display:grid;place-items:center}.mkic svg{width:20px;height:20px}.mkic.spin svg{animation:spin 1s linear infinite}
 .mkq{margin:4px 0;padding:2px 0 2px 10px;border-left:2px solid var(--rule-strong);color:var(--ink-soft);white-space:pre-wrap}.mkpl{white-space:pre-wrap}
 .mkacts{display:flex;gap:4px;margin-top:6px;margin-left:-6px}.mkact1{display:inline-flex;align-items:center;gap:5px;background:none;border:0;border-radius:8px;padding:5px 7px;color:var(--ink-faint);font:500 12px var(--sans);cursor:pointer}.mkact1:hover{background:var(--chip);color:var(--ink-soft)}.mkai svg{width:14px;height:14px;display:block}
-.mkcar{position:relative;margin-top:8px;max-width:420px}
-.mkcs{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;border-radius:12px;overscroll-behavior-x:contain;touch-action:pan-x pan-y}
-.mkcs::-webkit-scrollbar{display:none}
-.mkcsl{flex:0 0 100%;min-width:0;scroll-snap-align:center;scroll-snap-stop:always}
-.mkcsl img{display:block;width:100%;height:min(260px,62vw);object-fit:cover;border-radius:12px;cursor:zoom-in;-webkit-user-drag:none;user-select:none}
-.mkccp{margin:6px 2px 0;font:400 13.5px/1.4 var(--sans);color:var(--ink-soft);white-space:pre-wrap;overflow-wrap:anywhere}
-.mkcn{position:absolute;top:calc(min(260px,62vw)/2 - 16px);width:32px;height:32px;border-radius:50%;border:0;background:rgba(0,0,0,.42);color:#fff;display:grid;place-items:center;padding:0;cursor:pointer;opacity:.9}
-.mkcn.l{left:6px}.mkcn.r{right:6px}.mkcn[hidden]{display:none}.mkcn svg{width:18px;height:18px;display:block}
-.mkcd{display:flex;justify-content:center;gap:6px;margin-top:8px}.mkcd i{width:6px;height:6px;border-radius:50%;background:var(--rule);transition:background .15s}.mkcd i.on{background:var(--ink-soft)}
+.mkims{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.mkimb{position:relative;width:92px;height:92px;padding:0;border:0;background:none;border-radius:10px;cursor:zoom-in;flex:none}
+.mkimb img{display:block;width:100%;height:100%;object-fit:cover;border-radius:10px;-webkit-user-drag:none;user-select:none}
+.mkimb.cap::after{content:'';position:absolute;right:6px;bottom:6px;width:8px;height:8px;border-radius:50%;background:#7fb0ff;box-shadow:0 0 0 1.5px rgba(255,255,255,.9)}
 .mkv .imcmv{cursor:default}
 .mkpim{display:flex;flex-direction:column;gap:8px;margin-top:8px}.mkthr{display:flex;align-items:center;gap:10px}.mkthr .mkth{flex:none}.mkthr .mkcap{flex:1;min-width:0;width:auto}.mkpim:empty{display:none}.mkth{position:relative;width:64px;height:64px}.mkth img{width:100%;height:100%;object-fit:cover;border-radius:8px;display:block}.mkth button{position:absolute;top:-6px;right:-6px;width:20px;height:20px;border-radius:50%;border:0;background:var(--ink);color:var(--sheet);font:600 14px/1 var(--sans);cursor:pointer;padding:0}
 .mklb{position:fixed;inset:0;z-index:300;background:rgba(0,0,0,.88);display:grid;place-items:center;padding:12px;cursor:zoom-out}.mklb img{max-width:100%;max-height:100%;object-fit:contain;border-radius:8px}
@@ -13938,33 +13933,14 @@ function mkImHide(l,k){
   (S.mkHide=S.mkHide||{})[mkImKey(l,k)]=1;S.dirty=true;editSeq++;persist();if(S.syncOn)autoPushSoon();
 }
 var MK_CHL='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 6l-6 6 6 6"/></svg>',MK_CHR='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6l6 6-6 6"/></svg>';
-function mkCarousel(l){
+function mkThumbs(l){
   var vis=mkImVis(l);if(!vis.length)return null;
-  var wrap=h('div',{class:'mkcar'}),trk=h('div',{class:'mkcs'}),cur=0,dots=null,prv=null,nxt=null;
-  function changed(){var nw=mkCarousel(l);if(nw&&wrap.parentNode)wrap.parentNode.replaceChild(nw,wrap);else wrap.remove()}
+  var row=h('div',{class:'mkims'});
+  function changed(){var nw=mkThumbs(l);if(nw&&row.parentNode)row.parentNode.replaceChild(nw,row);else row.remove()}
   vis.forEach(function(v,n){
-    var sl=h('div',{class:'mkcsl'},[h('img',{src:v.u,alt:'',draggable:'false',onclick:function(){mkViewer(l,n,changed)}})]);
-    if(v.c)sl.appendChild(h('div',{class:'mkccp',text:v.c}));
-    trk.appendChild(sl);
+    row.appendChild(h('button',{type:'button',class:'mkimb'+(v.c?' cap':''),'aria-label':M('imgOpen')+(vis.length>1?' '+(n+1)+'/'+vis.length:''),title:v.c||M('imgOpen'),onclick:function(){mkViewer(l,n,changed)}},[h('img',{src:v.u,alt:'',draggable:'false'})]));
   });
-  wrap.appendChild(trk);
-  function go(d){var w=trk.clientWidth||1,n=Math.max(0,Math.min(vis.length-1,cur+d));trk.scrollTo({left:n*w,behavior:'smooth'})}
-  function paint(){
-    if(dots)[].forEach.call(dots.children,function(e,n){e.classList.toggle('on',n===cur)});
-    if(prv){prv.hidden=cur<=0;nxt.hidden=cur>=vis.length-1}
-  }
-  if(vis.length>1){
-    dots=h('div',{class:'mkcd','aria-hidden':'true'},vis.map(function(){return h('i')}));
-    prv=h('button',{type:'button',class:'mkcn l','aria-label':T.prev,title:T.prev,html:MK_CHL,onclick:function(){go(-1)}});
-    nxt=h('button',{type:'button',class:'mkcn r','aria-label':T.next,title:T.next,html:MK_CHR,onclick:function(){go(1)}});
-    wrap.appendChild(prv);wrap.appendChild(nxt);wrap.appendChild(dots);
-    var tm=0;
-    trk.addEventListener('scroll',function(){
-      clearTimeout(tm);tm=setTimeout(function(){var w=trk.clientWidth||1,n=Math.round(trk.scrollLeft/w);if(n!==cur){cur=Math.max(0,Math.min(vis.length-1,n));paint()}},40);
-    },{passive:true});
-    paint();
-  }
-  return wrap;
+  return row;
 }
 function mkViewer(l,start,onChange){
   var list=mkImVis(l);if(!list.length)return;
@@ -14118,7 +14094,7 @@ function openThread(th,hq){
   }
   var desc=S.mkTSort==='new';
   (desc?t.letters.slice().reverse():t.letters).forEach(function(l){
-    var ims=mkCarousel(l);
+    var ims=mkThumbs(l);
     box.appendChild(h('article',{class:'mkl '+(l.me?'me':'them')},[
       h('div',{class:'mkhr'},[h('div',{class:'mkh',text:(l.me?M('you')+' · ':'')+fmtTime(l.t)})]),
       mkBodyNode(l.b),
@@ -15319,7 +15295,7 @@ var HELP_DEMO={
 var UPD={
 tr:[
 ['Son güncellemeler',[
-    ['Mektuplarda fotoğraflar','Fotoğraflar kaydırılan bir karusel olarak görünür; yazarken yorum eklenir, büyütülür, istenirse yalnızca sizden kaldırılır. Geri tuşu açık fotoğrafı önce kapatır.'],
+    ['Mektuplarda fotoğraflar','Fotoğraflar küçük önizleme olarak durur; dokununca kaydırılan bir karusel açılır. Yazarken yorum eklenir, büyütülür, istenirse yalnızca sizden kaldırılır. Geri tuşu açık fotoğrafı önce kapatır.'],
     ['Düzen paylaşımı','Ayarlar > Senkron bölümünden açılırsa alt çubuk, tema ve yakınlaştırma gibi düzen ayarları bağlı cihazlara taşınır.'],
     ['Hakkında metni','Hakkında kısmına Yarın Defteri’nin kâr amacı gütmediğini anlatan bir paragraf eklendi.'],
     ['Proje arşivi','Arşiv artık sekme değil; proje kartlarının altında kapalı bir kutuda duruyor. Kartlar tek satır.'],
@@ -15395,7 +15371,7 @@ tr:[
 ],
 en:[
 ['Latest updates',[
-    ['Photos in letters','Photos now show as a swipeable carousel with captions you add while writing, a zoom view, and removal for you only. The back button closes an open photo first.'],
+    ['Photos in letters','Photos stay as small previews; tap one to open a swipeable carousel. Add captions while writing, zoom in, remove for you only. The back button closes an open photo first.'],
     ['Layout sharing','When turned on in Settings > Sync, bottom bar, theme and zoom settings follow you to your other devices.'],
     ['About text','A paragraph in About says Yarın Defteri is not for profit.'],
     ['Project archive','The archive is no longer a tab; it sits closed under the project cards. Cards are one line.'],
