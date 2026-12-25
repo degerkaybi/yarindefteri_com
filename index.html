@@ -13043,6 +13043,8 @@ Object.assign(MKS.tr,{rowEdit:'Değiştir',rowAdd:'Ekle',rowSetLock:'Kilitle',ro
 Object.assign(MKS.en,{rowEdit:'Change',rowAdd:'Add',rowSetLock:'Lock',rowLocked:'Locked',searchPh:'Search letters',noHit:'No matching letters.',sortNew:'Newest first',sortOld:'Oldest first',sortAria:'Sort order',fsAria:'Text size',fsSm:'Smaller text',fsLg:'Larger text',rowWith:'Writing with',rowMe:'Your name',rowNoName:'not set',rowLock:'Password lock',rowLockOn:'On',rowLockOff:'Off',grpLetters:'Letters',grpPrivacy:'Privacy',grpConn:'Connection',lockHow:'With a password the letters stay locked on this device: it asks every time they are opened, and they lock by themselves 3 minutes after being closed.',expAll:'Download letters',expOne:'Download this thread',expEmpty:'No letters to download.',expNote:'Your letters download as one page; you can print it or save it as a PDF from the browser.',expHead:'Yarın Defteri · Letters',expOn:'Exported on',expLtr:'letters',vOne:'One line',vTwo:'Two columns',vCard:'Cards',hasDraft:'Has a draft',copy:'Copy',quote:'Quote',copied:'Copied',addImg:'Add image',rmImg:'Remove image',imgFail:'Could not add the image',imgOnly:'Image',reply:'Reply',replyCont:'Continue the draft',replyFold:'Collapse',xfNote:'Sync is on: if your other device has a Letters connection it arrives here by itself. If it does not, try the button below.',xfGet:'Get from sync',xfWait:'Syncing…',xfNone:'No Letters connection found in sync. Open the latest version on the other device and sync there.',delT:'Delete this letter?',delHide:'This letter is deleted only for you; the other person still sees it. With sync on it is removed from your other devices too.',delGo:'Delete',delAria:'Delete letter','with':'Writing with {n}'});
 Object.assign(MKS.tr,{tabAll:'Hepsi',tabAdd:'Kişi ekle',maxPpl:'En fazla 5 kişi ekleyebilirsiniz.',linkedSame:'Bu bağlantı zaten ekli.',pickTo:'Önce kime yazacağınızı seçin.',grpPeople:'Kişiler',peopleCount:'{n}/5',grpAdd:'Yeni kişi',addNote:'En fazla 5 kişiyle ayrı ayrı yazışabilirsiniz. Her biri ayrı bir bağlantıdır; grup yazışması yoktur.',expPerson:'Bu kişiyle yazışmaları indirin',rmPerson:'Bu kişiyi kaldırın',rmPersonT:'Bu kişi kaldırılsın mı?',rmPersonB:'Bu kişiyle bağlantı bu cihazdan kalkar; senkron açıksa diğer cihazlarınızdan da. Drive’daki mektup dosyaları silinmez.',waitFor:'Davet bekliyor'});
 Object.assign(MKS.en,{tabAll:'All',tabAdd:'Add person',maxPpl:'You can add up to 5 people.',linkedSame:'This link is already added.',pickTo:'Choose who you are writing to first.',grpPeople:'People',peopleCount:'{n}/5',grpAdd:'Add a person',addNote:'You can write privately with up to 5 people, one to one. Each is a separate connection; there are no group chats.',expPerson:'Download this correspondence',rmPerson:'Remove this person',rmPersonT:'Remove this person?',rmPersonB:'The connection with this person is removed from this device, and from your other devices if sync is on. The letter files in Drive are not deleted.',waitFor:'Waiting for invite'});
+Object.assign(MKS.tr,{fixT:'Bağlantı anahtarı eksik',fixB:'{e} ile olan mektuplarınızın anahtarı bu cihazda yok; mektuplarınız Drive’da duruyor. Bağlantıyı kurarken kullanılan davet linkini buraya yapıştırın; anahtar linkin içindedir. Linki bulamazsanız, mektupların açıldığı başka bir cihazınızda Drive senkronunu çalıştırın, sonra burada da senkronize edin.',fixGo:'Mektupları açın',fixOther:'Bu link başka bir bağlantıya ait.',fixDone:'Anahtar yerine kondu.',fixBtn:'Anahtarı geri getirin',fixNote:'Bağlantı anahtarı bu cihazda eksik; mektuplar bu yüzden açılmıyor.'});
+Object.assign(MKS.en,{fixT:'The connection key is missing',fixB:'The key to your letters with {e} is not on this device; your letters are still in Drive. Paste the invite link that was used to make the connection; the key is inside it. If you cannot find the link, run the Drive sync on another device where the letters open, then sync here too.',fixGo:'Open the letters',fixOther:'This link belongs to another connection.',fixDone:'The key is back in place.',fixBtn:'Restore the key',fixNote:'The connection key is missing on this device, so the letters cannot be opened.'});
 function M(k){return (MKS[S.lang==='en'?'en':'tr'][k])||k}
 function mkClean(o){
   if(!o||typeof o!=='object')return null;
@@ -13133,7 +13135,8 @@ function mkPersonCard(m,locked){
       row(M('rowWith'),mkWho(m.id)||'—',false),
       row(M('rowMe'),m.nm||M('rowNoName'),!m.nm,locked?null:pb(m.nm?M('rowEdit'):M('rowAdd'),function(){mkRenameForm(m)}))
     ]));
-    if(!locked)sb.appendChild(btn(M('expPerson'),function(){mkExport('',m.id)}));
+    if(!locked&&mkNoKey(m)){card.appendChild(h('p',{class:'snote',text:M('fixNote')}));sb.appendChild(btn(M('fixBtn'),function(){mkFixKey(m)}))}
+    else if(!locked)sb.appendChild(btn(M('expPerson'),function(){mkExport('',m.id)}));
     var ub=btn(M('rmPerson'),function(){mkConfirm(M('rmPersonT'),M('rmPersonB'),M('unlinkGo'),function(){mkRemoveConn(m)})});
     ub.classList.add('mkdgr');sb.appendChild(ub);
   }
@@ -13242,12 +13245,30 @@ function mkKeySet(m,key,remember){
   if(!remember){m.rem='';persist();return Promise.resolve()}
   return crypto.subtle.exportKey('raw',key).then(function(r){m.rem=b64e(new Uint8Array(r));persist()});
 }
+function mkNoKey(m){return !!m&&m.st==='on'&&!m.k&&!m.rem&&!mkRTof(m).key&&!(m.salt&&m.chk)}
 function mkAskKey(then,cancel,m){
   if(mkLocked()){mkLockPanel(then);return}
   m=m||mkOnes()[0];if(!m)return;
+  /* only connections made with the very first version have a password of their own; all others carry a key */
+  if(!(m.salt&&m.chk)){mkFixKey(m,then);return}
   pwDialog({title:M('unlockT'),body:M('unlockB'),goLabel:M('unlockGo'),remember:true,cancel:cancel,go:function(pw,rem){
     return mkCheckPw(pw,m.salt,m.chk).then(function(key){return mkKeySet(m,key,rem)}).then(function(){if(then)then()});
   }});
+}
+/* the key is missing on this device: the invite link of the same connection carries it, so it can be put back */
+function mkFixKey(m,then){
+  mkForm({title:M('fixT'),body:M('fixB').replace('{e}',mkWho(m.id)||m.other||'—'),go:M('fixGo'),busy:M('joining'),back:openMkSet,
+    fields:[{k:'link',lbl:M('linkLbl'),ph:'https://yarindefteri.com/#mk=…'}],
+    check:function(v){var i=mkParseLink(v.link);return !i?M('badLink'):(i.code!==m.code?M('fixOther'):'')},
+    run:function(v){
+      var kb=mkParseLink(v.link).k,key;
+      return mkImport(kb).then(function(k){key=k;return mkTok(true)},function(){throw new Error('badlink')}).then(function(){return mkRd(m.mine)}).then(function(j){return mkPayload(j,key)}).then(function(){
+        var c=mkConn(m.id);if(!c)throw new Error('notmine');
+        if(mkLocked())throw new Error('relock');
+        c.k=kb;c.v=2;mkRTof(c).key=key;persist();return mkSeal();
+      });
+    },
+    done:function(){toast(M('fixDone'));mkStart();render();if(then)then();else openMk()}});
 }
 /* --- file content --- */
 function mkPayload(j,key){
@@ -13490,6 +13511,7 @@ function mkErr(e){
   if(c==='maxppl')return M('maxPpl');
   if(c==='dup')return M('linkedSame');
   if(c==='nokey')return M('noKey');
+  if(c==='relock')return M('lockedToast');
   if(c==='badpw')return T.encBad;
   if(c==='badlink')return M('badLink');
   if(c==='notmine')return M('notMine');
@@ -13614,9 +13636,11 @@ function mkSetNodes(){
   }
   return k;
 }
-function mkEnsureKey(then,cid){
+function mkEnsureKey(then,cid,some){
   if(mkLocked()){mkLockPanel(then);return}
   var list=mkOnes().filter(function(c){return !cid||c.id===cid});
+  /* one missing key must not close the other correspondences */
+  if(some&&list.some(function(c){return !mkNoKey(c)}))list=list.filter(function(c){return !mkNoKey(c)});
   (function nx(i){
     if(i>=list.length){then();return}
     mkKeyGet(list[i]).then(function(k){if(k)nx(i+1);else mkAskKey(function(){nx(i+1)},null,list[i])});
@@ -13863,7 +13887,7 @@ function openMk(q0){
     }
     var need=ons.some(function(c){return !mkRTof(c).data});
     mkLoadAll(need).then(draw,function(e){note.textContent=mkErr(e)||M('fail');draw();note.textContent=mkErr(e)||M('fail')});
-  });
+  },'',true);
 }
 var MK_GEAR='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>';
 var MK_ICO={
@@ -14133,11 +14157,24 @@ function mkXfApply(rm){
   Object.keys(rh).forEach(function(k){if(!(S.mkHide||(S.mkHide={}))[k]){S.mkHide[k]=1;added=true}});
   Object.keys(S.mkHide||{}).forEach(function(k){if(!rh[k])lacks=true});
   if(lacks){S.dirty=true;editSeq++}
-  if(r.at>lAt||(lAt===0&&r.mks.length&&!mkConns().length)){
-    S.mkAt=Math.max(r.at,lAt);
+  /* a device that has lost its key must not take it away from the others, and gets it back from them */
+  function lost(a,lk){return !lk&&a.some(function(c){return c.st==='on'&&!c.k&&!(c.salt&&c.chk)})}
+  var here=mkConns(),lostR=lost(r.mks,r.lock),lostL=lost(here,S.mkLock),adopt=false;
+  if(lostR&&S.mkLock&&r.mks.some(function(c){return !c.k&&here.some(function(o){return o.id===c.id})})){
+    S.mkAt=Math.max(r.at,lAt)+1;S.dirty=true;editSeq++;persist();if(added)render();return false;
+  }
+  if(!S.mkLock&&!r.lock){
+    var hk={},rk={},fixed=false;
+    here.forEach(function(c){if(c.k)hk[c.id]=c.k});r.mks.forEach(function(c){if(c.k)rk[c.id]=c.k});
+    r.mks.forEach(function(c){if(!c.k&&hk[c.id]){c.k=hk[c.id];fixed=true}});
+    here.forEach(function(c){if(!c.k&&rk[c.id]){c.k=rk[c.id];mkRTof(c).key=null;fixed=true}});
+    if(fixed){S.mkSg=mkXfSig();S.mkAt=lAt=lAt>r.at?lAt:r.at;S.dirty=true;editSeq++;persist();if(lostL){mkStart();added=true}}
+  }else if(lostL&&r.lock&&here.some(function(c){return !c.k&&r.mks.some(function(x){return x.id===c.id})}))adopt=true;
+  if(adopt||r.at>lAt||(lAt===0&&r.mks.length&&!mkConns().length)){
+    S.mkAt=Math.max(r.at,lAt)+(adopt?1:0);
     if(mkXfSigOf(r.mks,r.name,r.lock)===mkXfSig()){persist();if(added){render()}return false}
     var old={};mkConns().forEach(function(c){old[c.id]=c});
-    S.mks=r.mks.map(function(c){var o=old[c.id];if(o){c.md=o.md;c.nw=o.nw}return c});
+    S.mks=r.mks.map(function(c){var o=old[c.id];if(o){c.md=o.md;c.nw=o.nw;if(!r.lock&&!c.k&&o.rem&&o.salt===c.salt)c.rem=o.rem}return c});
     S.mkName=r.name;S.mkLock=r.mks.length?r.lock:null;
     if(!S.mks.length){S.mkRead={}}
     if(S.mks.length)S.mailOn=true;
@@ -14164,17 +14201,27 @@ function mkSeal(){
   st.p=(st.p||Promise.resolve()).then(function(){return lkEncrypt(st.key,pl)}).then(function(b){if(MKU===st&&S.mkLock){S.mkLock.b=b;persist()}}).catch(function(){});
   return st.p;
 }
+/* put keys and drafts from an opened pack back; what is already in memory stays */
+function mkPackFill(str){
+  var o;try{o=JSON.parse(str)}catch(e){return}
+  var cs=mkConns(),d=mkDraftClean(o.d),cur=mkDraftsAll();
+  if(o.ks&&typeof o.ks==='object')cs.forEach(function(c){if(!c.k&&typeof o.ks[c.id]==='string')c.k=o.ks[c.id].slice(0,64)});
+  else if(typeof o.k==='string'&&cs[0]&&!cs[0].k)cs[0].k=o.k.slice(0,64);
+  if(o.rs&&typeof o.rs==='object')cs.forEach(function(c){if(!c.rem&&typeof o.rs[c.id]==='string')c.rem=o.rs[c.id].slice(0,100)});
+  else if(typeof o.r==='string'&&cs[0]&&!cs[0].rem)cs[0].rem=o.r.slice(0,100);
+  Object.keys(cur).forEach(function(k){d[k]=cur[k]});S.mkDraft=d;
+}
 function mkLockMake(pw){
   var salt=crypto.getRandomValues(new Uint8Array(16)),pl=mkPlainPack();
   return lkDerive(pw,salt,LKIT).then(function(key){return lkEncrypt(key,pl).then(function(b){
-    S.mkLock={s:b64e(salt),i:LKIT,b:b};MKU={key:key,plain:pl};lkAct=lkMkSeen=Date.now();persist();
+    if(!MKU)mkPackFill(pl);S.mkLock={s:b64e(salt),i:LKIT,b:b};MKU={key:key,plain:pl};lkAct=lkMkSeen=Date.now();persist();
   })});
 }
 function mkLockCheck(pw){
   return mkSeal().then(function(){var L=S.mkLock;return lkDerive(pw,b64d(L.s),L.i).then(function(key){return lkDecrypt(key,L.b)})});
 }
-function mkLockChange(oldpw,newpw){return mkLockCheck(oldpw).then(function(){return mkLockMake(newpw)})}
-function mkLockRemove(pw){return mkLockCheck(pw).then(function(){S.mkLock=null;MKU=null;persist()})}
+function mkLockChange(oldpw,newpw){return mkLockCheck(oldpw).then(function(str){if(!MKU)mkPackFill(str);return mkLockMake(newpw)})}
+function mkLockRemove(pw){return mkLockCheck(pw).then(function(str){if(!MKU)mkPackFill(str);S.mkLock=null;MKU=null;persist()})}
 function mkUnlock(pw){
   var L=S.mkLock;
   return lkDerive(pw,b64d(L.s),L.i).then(function(key){return lkDecrypt(key,L.b).then(function(str){
@@ -14190,10 +14237,11 @@ function mkUnlock(pw){
 }
 function mkLockNow(auto){
   if(!MKU)return Promise.resolve();
-  var wasMk=!sheet.hidden&&!!sheet.querySelector('.mkp');
+  var st=MKU,wasMk=!sheet.hidden&&!!sheet.querySelector('.mkp');
   if(wasMk)closeSheet();
   clearTimeout(mkDrT);
   return mkSeal().then(function(){
+    if(MKU!==st||!S.mkLock)return;/* the lock was removed or changed meanwhile: keep the keys */
     MKU=null;mkConns().forEach(function(c){c.k='';c.rem=''});S.mkDraft={};mkRT={};persist();mkBtnUpdate();
     if(auto&&wasMk)toast(M('lockedToast'));
   });
