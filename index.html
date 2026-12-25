@@ -7160,7 +7160,9 @@ function rowDnUpdate(){
   if(!S.barDn){document.body.classList.remove('backup');return}
   var tb=document.querySelector('.tabs-in'),nv=document.querySelector('#page .nav'),st=document.body.style;
   if(tb){var r=tb.getBoundingClientRect();if(r.height)st.setProperty('--rdb',Math.round(window.innerHeight-r.top+8)+'px')}
-  if(nv){var q=nv.getBoundingClientRect();if(q.width){st.setProperty('--rdl',Math.round(q.left)+'px');st.setProperty('--rdr',Math.round(window.innerWidth-q.right)+'px')}}
+  /* fixed boxes are laid out inside the page width without the scrollbar gutter, so measure from the tab bar's right edge, not from the window */
+  var tbn=document.querySelector('nav.tabs'),tbq=tbn&&tbn.getBoundingClientRect(),fw=tbq&&tbq.width?tbq.right:window.innerWidth;
+  if(nv){var q=nv.getBoundingClientRect();if(q.width){st.setProperty('--rdl',(Math.round(q.left*4)/4)+'px');st.setProperty('--rdr',(Math.round((fw-q.right)*4)/4)+'px')}}
   /* the free space between the two icon groups: the back button and the messages are centred on it */
   var vw=window.innerWidth,rowH=vw>360?50:46,lo=0,hi=vw,bst=document.body.style,bb=document.getElementById('backBtn'),tEl=document.getElementById('toast'),up=false;
   if(nv){var nq=nv.getBoundingClientRect();lo=nq.left;hi=nq.right}
