@@ -173,7 +173,7 @@ html body .spstrip.v .spb{flex:0 0 var(--spu,38px);width:100%;height:var(--spu,3
 .bardg{flex:none;width:26px;height:36px;display:grid;place-items:center;color:var(--ink-faint);cursor:grab;touch-action:none;margin-left:-6px;user-select:none;-webkit-user-select:none}
 .barnone{padding:13px 4px;color:var(--ink-faint);font:italic 13px var(--sans)}
 .barrow.fixed{opacity:.65}.barrow.fixed .bardg{cursor:default}
-[data-bid],.tabnb{touch-action:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+[data-bid],.tabnb,.tabpj{touch-action:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 .bqm{position:fixed;inset:0;z-index:99990;display:flex;align-items:center;justify-content:center;padding:14px;box-sizing:border-box;background:rgba(0,0,0,.5);touch-action:none;-webkit-user-select:none;user-select:none}
 .bqcard{width:100%;max-width:430px;max-height:100%;overflow:auto;box-sizing:border-box;padding:4px 14px 16px;border-radius:18px;background:var(--sheet);color:var(--ink);box-shadow:0 14px 40px rgba(0,0,0,.45)}
 .bqt{font:600 15px/1.3 var(--sans);margin:14px 2px 0}
@@ -467,6 +467,10 @@ mark.hl{background:var(--hl,rgba(255,214,10,.34));color:inherit;border-radius:4p
 .nbtabs.ntab .nbt.pjt.done{opacity:.55}
 .nbrow.ntabr>.nbhb{margin-left:6px}
 .pjinp{margin:0 0 4px}
+.pjpb{display:none}
+.pjinp .pjprog{display:flex;align-items:center;gap:10px}
+.pjinp .pjpb{display:block;flex:none;width:72px;height:2px;border-radius:2px;background:color-mix(in srgb,var(--ink) 9%,transparent);overflow:hidden}
+.pjinp .pjpb i{display:block;height:100%;border-radius:2px;background:var(--blue);opacity:.38;transition:width .25s ease}
 /* projects as folder tabs: the open project is a raised tab joined to a paper card, like the note window */
 .nbrow.ntabr.pjfold{position:relative;border-bottom:0;margin-bottom:0}
 .nbrow.ntabr.pjfold:not(.hasc)::after{content:'';position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--rule-strong);z-index:0}
@@ -1611,6 +1615,17 @@ body.nbdragging .argr .arcp.over{box-shadow:inset 0 0 0 2px var(--blue)}
 .pjlist:not(.pjcards){gap:8px;padding:6px 0 10px}
 .pjlist:not(.pjcards) .pjrow{box-sizing:border-box;padding:9px 12px 8px;border:1px solid var(--rule);border-radius:12px;background:color-mix(in srgb,var(--ink) 5%,var(--paper))}
 .pjlist .pjrow{cursor:pointer}
+.pjswap[aria-pressed="true"]{color:var(--blue);background:var(--blue-wash)}
+.pjov{margin:10px 0 14px;padding:0 0 2px}
+.pjovbox .pjin{border-radius:18px;margin-top:0}
+.pjov .pjlist{padding:2px 0 4px}
+.pjov .pjlist:not(.pjcards) .pjrow{grid-template-columns:minmax(0,1fr) auto auto;grid-template-areas:"t m d";column-gap:6px;padding:7px 8px 7px 16px;background:transparent;border:1px solid var(--rule);border-radius:999px}
+.pjov .pjlist:not(.pjcards) .pjrow:active{background:var(--blue-wash)}
+.pjov .pjrow .pm span:last-child{font-weight:400;opacity:.8}
+.pjov .pjrow .pm{padding:0}
+.pjov .pjrow .bar{display:none}
+.pjov .pjarcbox{margin-top:2px}
+.pjov .pjrow .pt{font-size:calc(18px*var(--hs))}
 .pjtool{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 8px;padding:0 0 10px;border-bottom:1px solid var(--rule)}
 .pjlist.pjcards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:6px 0 10px}
 @media(min-width:760px){.pjlist.pjcards{grid-template-columns:repeat(3,minmax(0,1fr))}}
@@ -1827,9 +1842,9 @@ body.nbdragging .argr .arcp.over{box-shadow:inset 0 0 0 2px var(--blue)}
 .msec{position:relative}
 @keyframes slR{from{opacity:.2;transform:translateX(38px)}to{opacity:1;transform:translateX(0)}}
 @keyframes slL{from{opacity:.2;transform:translateX(-38px)}to{opacity:1;transform:translateX(0)}}
-#pbody.slR,.nbbody.slR,.pjnbbody.slR,.nbhome.slR{animation:slR .26s cubic-bezier(.2,.7,.2,1)}
-#pbody.slL,.nbbody.slL,.pjnbbody.slL,.nbhome.slL{animation:slL .26s cubic-bezier(.2,.7,.2,1)}
-@media (prefers-reduced-motion:reduce){#pbody.slR,#pbody.slL,.nbbody.slR,.nbbody.slL,.pjnbbody.slR,.pjnbbody.slL,.nbhome.slR,.nbhome.slL{animation:none}}
+#pbody.slR,.nbbody.slR,.pjnbbody.slR,.pjovbox>.slR,.nbhome.slR{animation:slR .26s cubic-bezier(.2,.7,.2,1)}
+#pbody.slL,.nbbody.slL,.pjnbbody.slL,.pjovbox>.slL,.nbhome.slL{animation:slL .26s cubic-bezier(.2,.7,.2,1)}
+@media (prefers-reduced-motion:reduce){#pbody.slR,#pbody.slL,.nbbody.slR,.nbbody.slL,.pjnbbody.slR,.pjnbbody.slL,.pjovbox>.slR,.pjovbox>.slL,.nbhome.slR,.nbhome.slL{animation:none}}
 html{overscroll-behavior-x:none;scrollbar-gutter:stable;scrollbar-color:var(--rule-strong) var(--paper);background-color:var(--paper)}
 /* on touch screens the page's own scrollbar is never drawn: a scrollbar that comes and goes (or leaves a blank strip) used to push every line sideways when a section was opened or closed */
 @media (pointer:coarse),(hover:none){html{scrollbar-width:none;scrollbar-gutter:auto}html::-webkit-scrollbar{display:none;width:0;height:0}}
@@ -1888,9 +1903,9 @@ html{overscroll-behavior-x:none;scrollbar-gutter:stable;scrollbar-color:var(--ru
 }
 .tab{flex:1;min-width:0;height:42px;border-radius:16px;text-align:center;font:500 14px/1 var(--sans);color:var(--ink-soft)}
 .tab.on{background:var(--sheet);color:var(--blue);font-weight:600;box-shadow:var(--lift)}
-.tab.tabnb.on{background:var(--desk);box-shadow:none}
-.tab.tabnb{flex:none;width:46px;display:grid;place-items:center;padding:0}
-.tab.tabnb svg{display:block}
+.tab.tabnb.on,.tab.tabpj.on{background:var(--desk);box-shadow:none}
+.tab.tabnb,.tab.tabpj{flex:none;width:46px;display:grid;place-items:center;padding:0}
+.tab.tabnb svg,.tab.tabpj svg{display:block}
 
 /* search */
 #searchBtn{width:36px}
@@ -2713,7 +2728,7 @@ button.plsg::before{content:'';position:absolute;left:0;right:0;top:19px;height:
 .plnp{display:flex;flex-direction:column;gap:2px;align-items:flex-start;text-align:left;width:100%;background:var(--card);border:0;border-radius:12px;padding:8px 10px;cursor:pointer}
 .plnpt{font:400 calc(20px*var(--hs))/1.2 var(--hand);color:var(--ink);white-space:pre-line;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .rpn.pln{cursor:pointer}
-@media (max-width:380px){.hdemo .mgo,.hdemo .mpo,.hdemo .ntblb{display:none}.hdemo .tab{font-size:11.5px;padding:0 1px;letter-spacing:-.2px}.hdemo .tab.tabnb{width:38px}.hdemo .tabs-in{padding:3px;gap:1px}.hdemo .title{font-size:calc(25px*var(--hs))}}
+@media (max-width:380px){.hdemo .mgo,.hdemo .mpo,.hdemo .ntblb{display:none}.hdemo .tab{font-size:11.5px;padding:0 1px;letter-spacing:-.2px}.hdemo .tab.tabnb,.hdemo .tab.tabpj{width:38px}.hdemo .tabs-in{padding:3px;gap:1px}.hdemo .title{font-size:calc(25px*var(--hs))}}
 .hdemo .nbtabs{padding:2px 0}
 
 .hsec{display:flex;align-items:center;gap:10px;margin:0;padding:16px 4px 2px;border-top:1px solid var(--rule);font:600 14px/1.2 var(--sans);letter-spacing:.01em;color:var(--ink)}
@@ -2989,7 +3004,7 @@ syncNote:'Bir kez bağlanın, gerisini Defter halleder: notlarınız Drive’ın
     lines:'satır',
     
     about:'Hakkında',
-    aboutIntro:'Yarın Defteri, zamanı ve günleri daha iyi algılamak ve yönetebilmek için ortaya çıktı. Dağınık dikkat deneyimi olanlar bilir, gözünün önünde olmayan şey yok gibidir.\nBu yüzden Yarın Defteri\u2019nde bir girdiyi hem bir gün içinden, hem hafta, hem ay, hem de yıl ya da yıllar içinden görebilirsiniz. Böylece unutmazsınız. Ve kolayca erteleyebileceğiniz için stres de yaratmaz.\nGün, hafta, ay, yıl ve 10 yıl aynı işe farklı ölçeklerden bakar. Her işin bir güne sığması gerekmez; zamanını bilmediğiniz işi \u201cbu hafta\u201d, \u201cbu ay\u201d ya da \u201cbu yıl\u201da bırakın, vakti gelince bir güne taşıyın. Bugünü sıkıştırmak yerine zamana yayarsınız.\nHer şey sürüklemeyle olur: görevi başka bir zamana taşıyın, defter ikonuna bırakıp arşivleyin. Zamanı olmayan fikirler ve hatırlanacaklar hızlı notlarda ve Zamansız Notlar\u2019da bekler.',
+    aboutIntro:'Yarın Defteri, zamanı ve günleri daha iyi algılamak ve yönetebilmek için ortaya çıktı. Dağınık dikkat deneyimi olanlar bilir, gözünün önünde olmayan şey yok gibidir.\nBu yüzden Yarın Defteri\u2019nde bir girdiyi hem bir gün içinden, hem hafta, hem ay, hem de yıl ya da yıllar içinden görebilirsiniz. Böylece unutmazsınız. Ve kolayca erteleyebileceğiniz için stres de yaratmaz.\nGün, hafta, ay, yıl ve 10 yıl aynı işe farklı ölçeklerden bakar. Her işin bir güne sığması gerekmez; zamanını bilmediğiniz işi \u201cbu hafta\u201d, \u201cbu ay\u201d ya da \u201cbu yıl\u201da bırakın, vakti gelince bir güne taşıyın. Bugünü sıkıştırmak yerine zamana yayarsınız.\nHer şey sürüklemeyle olur: görevi başka bir zamana taşıyın, defter ikonuna bırakıp arşivleyin. Zamanı olmayan fikirler ve hatırlanacaklar hızlı notlarda ve Zamansız Notlar\u2019da bekler.\nYarın Defteri kâr amacı gütmüyor: hiçbir reklam yok, bağış yok, abonelik yok, hiçbir yerinden para kazanılmıyor. Herhangi bir veri talep edilmiyor.',
     howTitle:'Nasıl kullanılır',backExit:'Çıkmak için bir kez daha geri basın',advTitle:'Beta',delAskT:'Silinsin mi?',delAskSoft:'Satır Çöp’e taşınır ve 30 gün orada kalır; Çöp’ten geri alabilirsiniz.\nKalıcı olarak saklamak istiyorsanız silmeyin, arşivleyin: arşivdekiler sayfalardan kalkar ama kaybolmaz.',delAskHard:'Bu satır Çöp’e gitmeden silinir. Hemen ardından çıkan “geri alın” ile dönebilirsiniz.',delGo:'Silin',decSw:'10 yıllık plan',decSub:'{u}/{m} kapatma',decAskT:'10 yıllık planı kapatalım mı?',decAskB:'Bu planı en fazla {m} kez kapatabilirsiniz. Bu, {n}. kapatmanız; sonra {r} hakkınız kalır.\nNotlarınız silinmez, yalnızca görünmez olur. Planı açınca hepsi geri gelir.',decAskLast:'Bu, son kapatma hakkınız. Sonrasında planı açabilirsiniz ama bir daha kapatamazsınız.\nNotlarınız silinmez, yalnızca görünmez olur.',decAskGo:'Kapatın',decLocked:'10 yıllık planı en fazla 3 kez kapatabilirsiniz; hakkınız doldu.',selbarT:'Biçim çubuğu',tbarT:'Üst zaman çubuğu',selbarOn:'Biçim çubuğu: açık',selbarOff:'Biçim çubuğu: kapalı',liteGo:'Rafine moda geçin',liteOff:'Normal moda dönün',
     helpIntro:'Yarın Defteri, kâğıt defterin boş bıraktığı yerleri tamamlar: yazın, işaretleyin, yetişemediğinizi yarına bırakın. Gün, hafta, ay, yıl ve 10 yıl sayfaları birbirine bağlıdır; tarihi belli olmayan işi geniş bir zamana yazar, vakti gelince bir güne taşırsınız.',
     helpTabs:['Defter','Taşıma','Notlar ve projeler','Panel ve hızlı notlar','Diğer'],
@@ -3158,7 +3173,7 @@ syncNote:'Connect once and Defter does the rest: your notes are saved in a hidde
     lines:'lines',
     
     about:'About',
-    aboutIntro:'Yarın Defteri (Tomorrow\u2019s Notebook) came about to perceive and manage time and days better. If you know what scattered attention is like, you know that what is out of sight might as well not exist.\nThat is why, in Yarın Defteri, you can see one entry from within a day, a week, a month, and a year or several years. So you don\u2019t forget it. And because you can postpone it easily, it doesn\u2019t create stress.\nThe day, week, month, year and 10-year pages look at the same work from different scales. Not every task has to fit into a day; leave a task you don\u2019t know when to do in \u201cthis week\u201d, \u201cthis month\u201d or \u201cthis year\u201d, and move it to a day when its time comes. You spread work across time instead of squeezing today.\nEverything works by dragging: move a task to another time, or drop it on the notebook icon to archive it. Ideas and things to remember that have no time attached wait in quick notes and Timeless Notes.',
+    aboutIntro:'Yarın Defteri (Tomorrow\u2019s Notebook) came about to perceive and manage time and days better. If you know what scattered attention is like, you know that what is out of sight might as well not exist.\nThat is why, in Yarın Defteri, you can see one entry from within a day, a week, a month, and a year or several years. So you don\u2019t forget it. And because you can postpone it easily, it doesn\u2019t create stress.\nThe day, week, month, year and 10-year pages look at the same work from different scales. Not every task has to fit into a day; leave a task you don\u2019t know when to do in \u201cthis week\u201d, \u201cthis month\u201d or \u201cthis year\u201d, and move it to a day when its time comes. You spread work across time instead of squeezing today.\nEverything works by dragging: move a task to another time, or drop it on the notebook icon to archive it. Ideas and things to remember that have no time attached wait in quick notes and Timeless Notes.\nYarın Defteri is not for profit: there are no ads, no donations, no subscriptions, and no money is made from it anywhere. No data is asked of you.',
     howTitle:'How to use',backExit:'Press back again to exit',advTitle:'Beta',delAskT:'Delete this?',delAskSoft:'The line moves to the Trash and stays there for 30 days; you can get it back from the Trash.\nIf you want to keep it for good, don\u2019t delete it, archive it: archived lines leave the pages but are not lost.',delAskHard:'This line is deleted without going to the Trash. Right after, \u201cundo\u201d brings it back.',delGo:'Delete',decSw:'10-year plan',decSub:'{u}/{m} turned off',decAskT:'Turn off the 10-year plan?',decAskB:'You can turn this plan off up to {m} times. This is turn-off number {n}; {r} left after this.\nYour notes are not deleted, they just stay out of sight. Turn the plan back on and they all return.',decAskLast:'This is your last turn-off. After it you can turn the plan on again, but not off.\nYour notes are not deleted, they just stay out of sight.',decAskGo:'Turn off',decLocked:'You can turn the 10-year plan off up to 3 times; none left.',selbarT:'Format bar',tbarT:'Top time bar',selbarOn:'Format bar: on',selbarOff:'Format bar: off',liteGo:'Switch to Refined mode',liteOff:'Back to the normal mode',
     helpIntro:'Tomorrow\u2019s Notebook fills the gaps a paper notebook leaves: write, tick things off, and leave what you could not finish for tomorrow. The day, week, month, year and 10-year pages are connected; a task with no date goes into a wider span and moves to a day when its time comes.',
     helpTabs:['Notebook','Moving','Notes and projects','Panel and quick notes','More'],
@@ -3523,7 +3538,7 @@ function load(){
     var raw=localStorage.getItem(STORE);
     if(raw){
       var o=JSON.parse(raw);
-      return {lang:o&&o.lang==='tr'?'tr':'en',font:'plain',pinDark:(o&&typeof o.pinDark==='boolean')?o.pinDark:null,seeded:!!(o&&o.seeded),tours:(o&&o.tours&&typeof o.tours==='object'&&!Array.isArray(o.tours))?o.tours:{},mfold:(o&&o.mfold&&typeof o.mfold==='object'&&!Array.isArray(o.mfold))?o.mfold:{},decadeStart:(o&&typeof o.decadeStart==='number')?o.decadeStart:new Date().getFullYear(),zoom:zoomOk(o&&o.zoom),theme:(o&&(o.theme==='light'||o.theme==='dark'))?o.theme:null,yrev:!!(o&&o.yrev),noDec:!!(o&&o.noDec),decOffN:(o&&typeof o.decOffN==='number')?Math.max(0,Math.min(3,Math.floor(o.decOffN))):0,lite:false/* Rafine mod ayarlardan kaldırıldı; kod duruyor, eski kayıtlar normal modda açılır */,selbar:!(o&&o.selbar===false),tbar:!(o&&o.tbar===false),rmOn:!(o&&o.rmOn===false),rtOn:!(o&&o.rtOn===false),encOn:!!(o&&o.encOn),bkEnc:!!(o&&o.bkEnc),bkSalt:(o&&typeof o.bkSalt==='string')?o.bkSalt.slice(0,64):'',bkKey:(o&&typeof o.bkKey==='string')?o.bkKey.slice(0,80):'',encSalt:(o&&typeof o.encSalt==='string')?o.encSalt.slice(0,64):'',encChk:(o&&typeof o.encChk==='string')?o.encChk.slice(0,200):'',encRem:(o&&typeof o.encRem==='string')?o.encRem.slice(0,80):'',rmPos:rmPosOk(o&&o.rmPos),hideDone:!!(o&&o.hideDone),mailOn:(o&&o.mailV===2)?!!o.mailOn:true,mailV:2,mailMig:!!(o&&o.mailV!==2),mks:mkLoadList(o),mkTab:(o&&typeof o.mkTab==='string')?o.mkTab.slice(0,26):'all',mkRead:mkReadClean(o&&o.mkRead),mkName:(o&&typeof o.mkName==='string')?o.mkName.slice(0,40):'',mkLock:mkLockClean(o&&o.mkLock),mkDraft:mkDraftClean(o&&o.mkDraft),mkHide:mkHideClean(o&&o.mkHide),bar:barClean(o&&o.bar)||(o&&o.v===1?barClean({l:['_','jr'],r:['_','gear'],p:['mk','pin','rm','search','sync'],f:'pn'}):null),panelSide:(o&&o.panelSide==='r')?'r':'l',flOpen:(o&&['up','down','left','right'].indexOf(o.flOpen)>=0)?o.flOpen:'auto',panelOff:!!(o&&o.panelOff),barDn:!!(o&&o.barDn),nbOut:!!(o&&o.nbOut),mkView:(o&&(o.mkView==='two'||o.mkView==='card'))?o.mkView:'one',mkSort:(o&&o.mkSort==='old')?'old':'new',mkTSort:(o&&o.mkTSort==='new')?'new':'old',mkFs:(o&&typeof o.mkFs==='number'&&o.mkFs>=.8&&o.mkFs<=1.6)?o.mkFs:1,mkAt:(o&&typeof o.mkAt==='number')?o.mkAt:0,mkSg:(o&&typeof o.mkSg==='string')?o.mkSg:null,syncOn:!!(o&&o.syncOn),syncEmail:(o&&typeof o.syncEmail==='string')?o.syncEmail:'',syncRev:(o&&typeof o.syncRev==='number')?o.syncRev:null,editAt:(o&&typeof o.editAt==='number')?o.editAt:0,dirty:!!(o&&o.dirty),syncLast:(o&&typeof o.syncLast==='number')?o.syncLast:0,pins:cleanPins(o&&o.pins)||[],nb:cleanNb(o&&o.nb),projects:cleanProjects(o&&o.projects)||[],items:clean(o)||[]};
+      return {lang:o&&o.lang==='tr'?'tr':'en',font:'plain',pinDark:(o&&typeof o.pinDark==='boolean')?o.pinDark:null,seeded:!!(o&&o.seeded),tours:(o&&o.tours&&typeof o.tours==='object'&&!Array.isArray(o.tours))?o.tours:{},mfold:(o&&o.mfold&&typeof o.mfold==='object'&&!Array.isArray(o.mfold))?o.mfold:{},decadeStart:(o&&typeof o.decadeStart==='number')?o.decadeStart:new Date().getFullYear(),zoom:zoomOk(o&&o.zoom),theme:(o&&(o.theme==='light'||o.theme==='dark'))?o.theme:null,yrev:!!(o&&o.yrev),noDec:!!(o&&o.noDec),decOffN:(o&&typeof o.decOffN==='number')?Math.max(0,Math.min(3,Math.floor(o.decOffN))):0,lite:false/* Rafine mod ayarlardan kaldırıldı; kod duruyor, eski kayıtlar normal modda açılır */,selbar:!(o&&o.selbar===false),tbar:!(o&&o.tbar===false),rmOn:!(o&&o.rmOn===false),rtOn:!(o&&o.rtOn===false),encOn:!!(o&&o.encOn),bkEnc:!!(o&&o.bkEnc),bkSalt:(o&&typeof o.bkSalt==='string')?o.bkSalt.slice(0,64):'',bkKey:(o&&typeof o.bkKey==='string')?o.bkKey.slice(0,80):'',encSalt:(o&&typeof o.encSalt==='string')?o.encSalt.slice(0,64):'',encChk:(o&&typeof o.encChk==='string')?o.encChk.slice(0,200):'',encRem:(o&&typeof o.encRem==='string')?o.encRem.slice(0,80):'',rmPos:rmPosOk(o&&o.rmPos),hideDone:!!(o&&o.hideDone),mailOn:(o&&o.mailV===2)?!!o.mailOn:true,mailV:2,mailMig:!!(o&&o.mailV!==2),mks:mkLoadList(o),mkTab:(o&&typeof o.mkTab==='string')?o.mkTab.slice(0,26):'all',mkRead:mkReadClean(o&&o.mkRead),mkName:(o&&typeof o.mkName==='string')?o.mkName.slice(0,40):'',mkLock:mkLockClean(o&&o.mkLock),mkDraft:mkDraftClean(o&&o.mkDraft),mkHide:mkHideClean(o&&o.mkHide),bar:barClean(o&&o.bar)||(o&&o.v===1?barClean({l:['_','jr'],r:['_','gear'],p:['mk','pin','rm','search','sync'],f:'pn'}):null),panelSide:(o&&o.panelSide==='r')?'r':'l',flOpen:(o&&['up','down','left','right'].indexOf(o.flOpen)>=0)?o.flOpen:'auto',panelOff:!!(o&&o.panelOff),barDn:!!(o&&o.barDn),nbOut:!!(o&&o.nbOut),pjBot:!!(o&&o.pjBot),pjLast:!!(o&&o.pjLast),mkView:(o&&(o.mkView==='two'||o.mkView==='card'))?o.mkView:'one',mkSort:(o&&o.mkSort==='old')?'old':'new',mkTSort:(o&&o.mkTSort==='new')?'new':'old',mkFs:(o&&typeof o.mkFs==='number'&&o.mkFs>=.8&&o.mkFs<=1.6)?o.mkFs:1,mkAt:(o&&typeof o.mkAt==='number')?o.mkAt:0,mkSg:(o&&typeof o.mkSg==='string')?o.mkSg:null,syncOn:!!(o&&o.syncOn),syncEmail:(o&&typeof o.syncEmail==='string')?o.syncEmail:'',syncRev:(o&&typeof o.syncRev==='number')?o.syncRev:null,editAt:(o&&typeof o.editAt==='number')?o.editAt:0,dirty:!!(o&&o.dirty),syncLast:(o&&typeof o.syncLast==='number')?o.syncLast:0,pins:cleanPins(o&&o.pins)||[],nb:cleanNb(o&&o.nb),projects:cleanProjects(o&&o.projects)||[],items:clean(o)||[]};
     }
   }catch(e){storageOK=false}
   return {barDn:true,lang:'en',font:'plain',pinDark:null,seeded:false,tours:{},mfold:{},decadeStart:new Date().getFullYear(),zoom:1,theme:null,lite:false,selbar:true,tbar:true,yrev:false,noDec:false,decOffN:0,hideDone:false,mailOn:true,mailV:2,mks:[],mkTab:'all',mkRead:{},mkName:'',mkDraft:{},mkLock:null,mkAt:0,mkSg:null,mkHide:{},encOn:false,bkEnc:false,bkSalt:'',bkKey:'',encSalt:'',encChk:'',encRem:'',syncOn:false,syncEmail:'',syncRev:null,editAt:0,dirty:false,syncLast:0,pins:[],nb:{tabs:[],notes:[]},projects:[],items:[]};
@@ -3534,7 +3549,7 @@ function persist(){
   try{lnSync()}catch(e){}
   mkXfTouch();
   if(idbOK)imFill();
-  try{localStorage.setItem(STORE,JSON.stringify({v:1,lang:S.lang,font:S.font,pinDark:S.pinDark,seeded:S.seeded,tours:S.tours,mfold:S.mfold,zoom:S.zoom,theme:S.theme,yrev:S.yrev,noDec:S.noDec,decOffN:S.decOffN||0,lite:S.lite,selbar:S.selbar,tbar:S.tbar!==false,hideDone:S.hideDone,mailOn:!!S.mailOn,mailV:2,mks:mkSavedLocal(),mkTab:S.mkTab||'all',mkRead:S.mkRead,mkName:S.mkName||'',mkDraft:S.mkLock?{}:(S.mkDraft||{}),mkLock:S.mkLock||null,mkAt:S.mkAt||0,mkSg:S.mkSg==null?null:S.mkSg,mkHide:S.mkHide||{},bar:S.bar||null,panelSide:S.panelSide==='r'?'r':'l',flOpen:S.flOpen||'auto',panelOff:!!S.panelOff,barDn:!!S.barDn,nbOut:!!S.nbOut,mkView:S.mkView==='two'||S.mkView==='card'?S.mkView:'one',mkSort:S.mkSort==='old'?'old':'new',mkTSort:S.mkTSort==='new'?'new':'old',mkFs:(typeof S.mkFs==='number'&&S.mkFs>=.8&&S.mkFs<=1.6)?S.mkFs:1,rmOn:S.rmOn!==false,rtOn:S.rtOn!==false,encOn:!!S.encOn,bkEnc:!!S.bkEnc,bkSalt:S.bkSalt||'',bkKey:S.bkKey||'',encSalt:S.encSalt||'',encChk:S.encChk||'',encRem:S.encRem||'',rmPos:S.rmPos||null,syncOn:S.syncOn,syncEmail:S.syncEmail||'',syncRev:S.syncRev,editAt:S.editAt||0,dirty:S.dirty,syncLast:S.syncLast,decadeStart:S.decadeStart,pins:S.pins,nb:imNb(),projects:imSlim(S.projects),items:imSlim(realItems())}));}
+  try{localStorage.setItem(STORE,JSON.stringify({v:1,lang:S.lang,font:S.font,pinDark:S.pinDark,seeded:S.seeded,tours:S.tours,mfold:S.mfold,zoom:S.zoom,theme:S.theme,yrev:S.yrev,noDec:S.noDec,decOffN:S.decOffN||0,lite:S.lite,selbar:S.selbar,tbar:S.tbar!==false,hideDone:S.hideDone,mailOn:!!S.mailOn,mailV:2,mks:mkSavedLocal(),mkTab:S.mkTab||'all',mkRead:S.mkRead,mkName:S.mkName||'',mkDraft:S.mkLock?{}:(S.mkDraft||{}),mkLock:S.mkLock||null,mkAt:S.mkAt||0,mkSg:S.mkSg==null?null:S.mkSg,mkHide:S.mkHide||{},bar:S.bar||null,panelSide:S.panelSide==='r'?'r':'l',flOpen:S.flOpen||'auto',panelOff:!!S.panelOff,barDn:!!S.barDn,nbOut:!!S.nbOut,pjBot:!!S.pjBot,pjLast:!!S.pjLast,mkView:S.mkView==='two'||S.mkView==='card'?S.mkView:'one',mkSort:S.mkSort==='old'?'old':'new',mkTSort:S.mkTSort==='new'?'new':'old',mkFs:(typeof S.mkFs==='number'&&S.mkFs>=.8&&S.mkFs<=1.6)?S.mkFs:1,rmOn:S.rmOn!==false,rtOn:S.rtOn!==false,encOn:!!S.encOn,bkEnc:!!S.bkEnc,bkSalt:S.bkSalt||'',bkKey:S.bkKey||'',encSalt:S.encSalt||'',encChk:S.encChk||'',encRem:S.encRem||'',rmPos:S.rmPos||null,syncOn:S.syncOn,syncEmail:S.syncEmail||'',syncRev:S.syncRev,editAt:S.editAt||0,dirty:S.dirty,syncLast:S.syncLast,decadeStart:S.decadeStart,pins:S.pins,nb:imNb(),projects:imSlim(S.projects),items:imSlim(realItems())}));}
   catch(e){storageOK=false;if(!warned){warned=true;toast(T.noStore)}}
   if(idbOK)imSync();
 }
@@ -6355,8 +6370,21 @@ function buildTabs(){
   visLayers().forEach(function(l){
     box.appendChild(h('button',{class:'tab'+(l===view?' on':''),type:'button',text:T[l],'data-layer':l,'aria-current':l===view?'page':null,onclick:function(){view=l;render();window.scrollTo(0,0);if(l==='week')weekToday()}}));
   });
-  if(!nbBarShown())box.appendChild(h('button',{class:'tab tabnb'+(view==='nb'?' on':''),type:'button',html:NB_I,'data-layer':'nb','aria-label':T.nb,title:T.nb,'aria-current':view==='nb'?'page':null,onclick:function(){openNotebook()}}));
+  function pjChip(){return h('button',{class:'tab tabpj'+(pjTabOn()?' on':''),type:'button',html:PJB_I,'data-layer':'pj','aria-label':T.projects,title:T.projects,'aria-current':pjTabOn()?'page':null,onclick:function(){nbMode='projects';openNotebook()}})}
+  function nbChip(){return h('button',{class:'tab tabnb'+(view==='nb'&&!pjTabOn()?' on':''),type:'button',html:NB_I,'data-layer':'nb','aria-label':T.nb,title:T.nb,'aria-current':view==='nb'&&!pjTabOn()?'page':null,onclick:function(){if(pjBotShown())nbMode='notes';openNotebook()}})}
+  var pjOn0=pjBotShown(),nbOn0=!nbBarShown();
+  /* Projects and Timeless Notes sit at the end of the bar; S.pjLast puts Projects after Timeless Notes */
+  if(S.pjLast){if(nbOn0)box.appendChild(nbChip());if(pjOn0)box.appendChild(pjChip())}
+  else{if(pjOn0)box.appendChild(pjChip());if(nbOn0)box.appendChild(nbChip())}
 }
+var PJB_I='<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3.8 7.4a2 2 0 0 1 2-2h3.6l2 2.3h6.8a2 2 0 0 1 2 2v7.5a2 2 0 0 1-2 2H5.8a2 2 0 0 1-2-2z"/></svg>';
+/* with the 10-year tab off, Projects can sit in the bottom bar beside Timeless Notes: it is there when it was dropped on that place and is not in the top bar or panel */
+function barHasId(b,id){return !!b&&(['l','r','p','a','b'].some(function(k){return b[k]&&b[k].indexOf(id)>=0})||b.f===id)}
+function pjBotShown(){
+  if(!S.pjBot||!S.noDec)return false;
+  return !barHasId(barGet(),'pj');
+}
+function pjTabOn(){return view==='nb'&&nbMode==='projects'&&pjBotShown()}
 /* the Timeless Notes icon the person moved into the top bar or panel replaces the one in the bottom bar */
 function nbBarShown(){
   if(!S.nbOut)return false;
@@ -6430,7 +6458,7 @@ function render(){
   if(S.barDn)rowDnUpdate();
   var tabs=document.querySelectorAll('.tab');
   for(var i=0;i<tabs.length;i++){
-    var on=tabs[i].getAttribute('data-layer')===view;
+    var dl0=tabs[i].getAttribute('data-layer'),on=dl0==='pj'?pjTabOn():(dl0==='nb'?(view==='nb'&&!pjTabOn()):dl0===view);
     tabs[i].classList.toggle('on',on);
     if(on)tabs[i].setAttribute('aria-current','page');else tabs[i].removeAttribute('aria-current');
   }
@@ -6973,13 +7001,25 @@ function pnSlots(){
   return out;
 }
 /* the Timeless Notes icon's own place at the end of the bottom bar: a drop target while it is somewhere else */
-function nbHomeSlot(){
-  if(!S.nbOut)return null;
-  var bx=document.getElementById('tabs');if(!bx||!bx.offsetWidth)return null;
-  var r=bx.getBoundingClientRect();if(r.width<40)return null;
-  var cs=getComputedStyle(bx),pr=parseFloat(cs.paddingRight)||0;
-  return {side:'home',idx:0,x:r.right-pr-23,y:r.top+r.height/2,w:46};
+/* the end of the bottom bar holds the Projects and Timeless Notes chips. While one is somewhere else, these are its drop places (a ring on the other chip swaps the two; with the other chip alone there are two places, before or after it) */
+function tailSlots(id){
+  if(id!=='nb'&&id!=='pj')return [];
+  var bx=document.getElementById('tabs');if(!bx||!bx.offsetWidth)return [];
+  var r=bx.getBoundingClientRect();if(r.width<40)return [];
+  var cs=getComputedStyle(bx),pr=parseFloat(cs.paddingRight)||0,xE=r.right-pr-23,xL=xE-48,y=r.top+r.height/2;
+  var nbIn=!nbBarShown(),pjIn=pjBotShown(),last=!!S.pjLast;
+  var me=id==='nb'?nbIn:pjIn,other=id==='nb'?pjIn:nbIn;
+  function mk(x,pl){return {side:'home',idx:0,x:x,y:y,w:46,pjLast:pl}}
+  if(me){
+    if(!other)return [];
+    var px=last?xE:xL,nx=last?xL:xE;
+    return [mk(id==='pj'?nx:px,!last)];
+  }
+  if(id==='pj'&&!S.noDec)return [];
+  if(!other)return [mk(xE,null)];
+  return [mk(xL,id==='nb'),mk(xE,id==='pj')];
 }
+function barPjSync(nb){if(S.pjBot&&barHasId(nb,'pj'))S.pjBot=false}
 function pnSlotNear(x,y,R){
   var best=null,bd=R||50;
   pnSlots().forEach(function(s){var d=Math.hypot(s.x-x,s.y-y);if(d<=bd){bd=d;best=s}});
@@ -7001,6 +7041,7 @@ function flRingsShow(id){
     r.style.cssText='width:'+z+'px;height:'+z+'px;left:'+Math.round(sl.x-z/2)+'px;top:'+Math.round(sl.y-z/2)+'px';
     document.body.appendChild(r);flRingEls.push(r);
   });
+  tailSlots(id).forEach(function(hm){var z=46,r=h('div',{class:'bqring bqhome','aria-hidden':'true'});r.style.cssText='width:'+z+'px;height:'+z+'px;left:'+Math.round(hm.x-z/2)+'px;top:'+Math.round(hm.y-z/2)+'px';document.body.appendChild(r);flRingEls.push(r)});
   flPanel=null;
   if(id!=='pn'&&pnBtn&&!pnBtn.hidden&&pnBtn.offsetWidth>0&&barOkTo(B,id,'p')){
     var pr=pnBtn.getBoundingClientRect(),z2=Math.round(Math.max(pr.width,pr.height)+8),r2=h('div',{class:'bqring bqpn','aria-hidden':'true'});
@@ -7011,7 +7052,7 @@ function flRingsShow(id){
 }
 function flRingsHide(){flRingEls.forEach(function(n){if(n.parentNode)n.parentNode.removeChild(n)});flRingEls=[];flPanel=null}
 var nbHomeEl=null;
-function nbHomeRing(s){
+function nbHomeRing(s){if(s&&s.side==='home')s=null;
   if(!s){if(nbHomeEl&&nbHomeEl.parentNode)nbHomeEl.parentNode.removeChild(nbHomeEl);nbHomeEl=null;return}
   if(!nbHomeEl){nbHomeEl=h('div',{class:'bqring bqhome','aria-hidden':'true'});document.body.appendChild(nbHomeEl)}
   nbHomeEl.style.cssText='width:52px;height:52px;left:'+Math.round(s.x-26)+'px;top:'+Math.round(s.y-26)+'px';
@@ -7024,7 +7065,7 @@ function pnMagShow(s){
 }
 function pnApply(nb){
   if(nb.l.indexOf('pn')>=0)S.panelSide='l';else if(nb.r.indexOf('pn')>=0)S.panelSide='r';
-  S.bar=nb;persist();buildTabs();render();spUpdate();
+  barPjSync(nb);S.bar=nb;persist();buildTabs();render();spUpdate();
 }
 /* a docked panel icon dropped on a place that is taken swaps with it: the icon that was there takes the panel icon's old place */
 function pnSwap(B,side,idx){
@@ -7303,7 +7344,7 @@ function barSetNodes(){
   function save(nb){
     /* once the icon is moved to any place of the top bar or panel, the bottom bar gives up its own copy (no icon twice); hiding it brings the bottom one back */
     var og=nbGrp(barClean(S.bar)||BAR_DEF),ng=nbGrp(barClean(nb)||nb);if(og!==ng)S.nbOut=(ng!=='x');
-    S.bar=nb;persist();buildTabs();render();spUpdate();draw()
+    barPjSync(nb);S.bar=nb;persist();buildTabs();render();spUpdate();draw()
   }
   function copy(B){return {l:B.l.slice(),r:B.r.slice(),p:B.p.slice(),f:B.f,a:B.a.slice(),b:B.b.slice()}}
   var GRIP='<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><circle cx="9" cy="6" r="1.6"/><circle cx="15" cy="6" r="1.6"/><circle cx="9" cy="12" r="1.6"/><circle cx="15" cy="12" r="1.6"/><circle cx="9" cy="18" r="1.6"/><circle cx="15" cy="18" r="1.6"/></svg>';
@@ -7459,7 +7500,7 @@ function barSetNodes(){
       h('button',{type:'button',class:!S.barDn?'on':'',text:BSt('rowU'),onclick:function(){S.barDn=false;persist();render();draw()}}),
       h('button',{type:'button',class:S.barDn?'on':'',text:BSt('rowD'),onclick:function(){S.barDn=true;persist();render();draw()}})
     ])]));
-    box.appendChild(h('div',{class:'sbtns'},[h('button',{type:'button',class:'sbtn',text:BSt('reset'),onclick:function(){S.bar=null;S.nbOut=false;S.panelSide='l';S.flOpen='auto';S.barDn=true;persist();buildTabs();render();draw()}})]));
+    box.appendChild(h('div',{class:'sbtns'},[h('button',{type:'button',class:'sbtn',text:BSt('reset'),onclick:function(){S.bar=null;S.nbOut=false;S.pjBot=false;S.pjLast=false;S.panelSide='l';S.flOpen='auto';S.barDn=true;persist();buildTabs();render();draw()}})]));
     box.appendChild(h('p',{class:'snote',text:BSt('note')}));
     if(S.panelOff)box.appendChild(h('p',{class:'snote',text:BSt('pOff')}));
   }
@@ -7476,7 +7517,7 @@ function barNbGrp(b){b=b||BAR_DEF;if(b.f==='nb')return 'f';var g=null;['l','r','
 function barCommit(nb){
   if(nb.l.indexOf('pn')>=0)S.panelSide='l';else if(nb.r.indexOf('pn')>=0)S.panelSide='r';
   var og=barNbGrp(barClean(S.bar)||BAR_DEF),ng=barNbGrp(barClean(nb)||nb);if(og!==ng)S.nbOut=(ng!=='x');
-  S.bar=nb;persist();buildTabs();render();spUpdate();
+  barPjSync(nb);S.bar=nb;persist();buildTabs();render();spUpdate();
 }
 function barOkTo(B,id,to){
   if(to==='x'&&id==='gear')return false;
@@ -7525,8 +7566,7 @@ function barQuickMove(id,pid,px,py,src){
     r.style.cssText='width:'+z+'px;height:'+z+'px;left:'+Math.round(sl.x-z/2)+'px;top:'+Math.round(sl.y-z/2)+'px';
     document.body.appendChild(r);rings.push({el:r,s:sl,own:own,has:has});
   });
-  var hm=id==='nb'?nbHomeSlot():null,hmRing=null;
-  if(hm){hmRing=h('div',{class:'bqring bqhome'});var hz=52;hmRing.style.cssText='width:'+hz+'px;height:'+hz+'px;left:'+Math.round(hm.x-hz/2)+'px;top:'+Math.round(hm.y-hz/2)+'px';document.body.appendChild(hmRing)}
+  var hms=tailSlots(id).map(function(hm){var hz=46,el=h('div',{class:'bqring bqhome'});el.style.cssText='width:'+hz+'px;height:'+hz+'px;left:'+Math.round(hm.x-hz/2)+'px;top:'+Math.round(hm.y-hz/2)+'px';document.body.appendChild(el);return {s:hm,el:el}});
   var pnOk=id!=='pn'&&pnBtn&&!pnBtn.hidden&&pnBtn.offsetWidth>0&&barOkTo(B,id,'p');
   var pnR=null,pnRing=null;
   if(pnOk){pnR=pnBtn.getBoundingClientRect();pnRing=h('div',{class:'bqring bqpn'});var z2=Math.round(Math.max(pnR.width,pnR.height)+8);pnRing.style.cssText='width:'+z2+'px;height:'+z2+'px;left:'+Math.round(pnR.left+pnR.width/2-z2/2)+'px;top:'+Math.round(pnR.top+pnR.height/2-z2/2)+'px';document.body.appendChild(pnRing)}
@@ -7534,12 +7574,13 @@ function barQuickMove(id,pid,px,py,src){
   if(hideOk){hideEl=h('div',{class:'bqhide','aria-hidden':'true',text:BSt('qH')});document.body.appendChild(hideEl)}
   function inside(el,x,y,pad){if(!el)return false;var r=el.getBoundingClientRect();return x>=r.left-pad&&x<=r.right+pad&&y>=r.top-pad&&y<=r.bottom+pad}
   function place(cx,cy){ghost.style.left=Math.round(cx-23)+'px';ghost.style.top=Math.round(cy-23)+'px'}
-  function clear(){if(hmRing)hmRing.classList.remove('near');rings.forEach(function(r){r.el.classList.remove('near')});if(pnRing)pnRing.classList.remove('near');if(hideEl)hideEl.classList.remove('near')}
+  function clear(){hms.forEach(function(q){q.el.classList.remove('near')});rings.forEach(function(r){r.el.classList.remove('near')});if(pnRing)pnRing.classList.remove('near');if(hideEl)hideEl.classList.remove('near')}
   function aim(x,y){
     clear();tgt=null;
     if(hideOk&&inside(hideEl,x,y,10)){tgt={t:'x'};hideEl.classList.add('near');place(x,y);return}
     if(pnOk&&Math.hypot(x-(pnR.left+pnR.width/2),y-(pnR.top+pnR.height/2))<=Math.max(pnR.width,pnR.height)/2+14){tgt={t:'p'};pnRing.classList.add('near');place(pnR.left+pnR.width/2,pnR.top+pnR.height/2);return}
-    if(hm&&Math.hypot(x-hm.x,y-hm.y)<=36){tgt={t:'home'};hmRing.classList.add('near');place(hm.x,hm.y);return}
+    var hb=null,hd=30;hms.forEach(function(q){var d=Math.hypot(x-q.s.x,y-q.s.y);if(d<=hd){hd=d;hb=q}});
+    if(hb){tgt={t:'home',hm:hb.s};hb.el.classList.add('near');place(hb.s.x,hb.s.y);return}
     var best=null,bd=36;
     rings.forEach(function(r){var d=Math.hypot(r.s.x-x,r.s.y-y);if(d<=bd){bd=d;best=r}});
     if(best){best.el.classList.add('near');tgt=best.own?{t:'cancel'}:{t:'s',r:best};place(best.s.x,best.s.y);return}
@@ -7550,11 +7591,11 @@ function barQuickMove(id,pid,px,py,src){
     if(fin)return;fin=true;
     document.removeEventListener('pointermove',move,true);document.removeEventListener('pointerup',up,true);document.removeEventListener('pointercancel',cn,true);document.removeEventListener('keydown',key,true);
     bqSupUntil=Date.now()+450;
-    [ghost,pnRing,hideEl,hmRing].concat(rings.map(function(r){return r.el})).forEach(function(n){if(n&&n.parentNode)n.parentNode.removeChild(n)});
+    [ghost,pnRing,hideEl].concat(hms.map(function(q){return q.el}),rings.map(function(r){return r.el})).forEach(function(n){if(n&&n.parentNode)n.parentNode.removeChild(n)});
     document.body.classList.remove('bardragging');
     if(src&&src.classList)src.classList.remove('pnlift');
     if(!commit||!tgt||tgt.t==='cancel')return;
-    if(tgt.t==='x'||tgt.t==='home')barCommit(barMove(B,id,'x',Infinity));
+    if(tgt.t==='x'||tgt.t==='home'){if(id==='pj')S.pjBot=(tgt.t==='home');if(tgt.t==='home'&&tgt.hm&&tgt.hm.pjLast!==null&&tgt.hm.pjLast!==undefined)S.pjLast=tgt.hm.pjLast;barCommit(barMove(B,id,'x',Infinity))}
     else if(tgt.t==='p')barCommit(barMove(B,id,'p',Infinity));
     else if(tgt.t==='s'){var sl=tgt.r.s;barCommit(tgt.r.has?(barReplaceIn(B,id,sl.side,sl.idx)||barSwap(B,id,sl.side,sl.idx)):barMove(B,id,sl.side,sl.idx))}
     else if(tgt.t==='f'){
@@ -7576,8 +7617,8 @@ var bqSupUntil=0;
   function stop(){if(cur){clearTimeout(cur.t);cur=null}}
   document.addEventListener('pointerdown',function(e){
     if(e.button>0||e.isPrimary===false)return;
-    var el=e.target&&e.target.closest&&e.target.closest('[data-bid],.tabnb');if(!el)return;
-    var id=el.getAttribute('data-bid')||'nb';
+    var el=e.target&&e.target.closest&&e.target.closest('[data-bid],.tabnb,.tabpj');if(!el)return;
+    var id=el.classList.contains('tabpj')?'pj':(el.getAttribute('data-bid')||'nb');
     if(id==='pn'||document.body.classList.contains('bardragging'))return;
     var B=barClean(S.bar)||BAR_DEF;if(B.f===id)return;/* a floating icon has its own drag */
     stop();
@@ -7591,7 +7632,7 @@ var bqSupUntil=0;
   document.addEventListener('pointermove',function(e){if(cur&&e.pointerId===cur.pid&&Math.abs(e.clientX-cur.x)+Math.abs(e.clientY-cur.y)>9)stop()},true);
   document.addEventListener('pointerup',stop,true);document.addEventListener('pointercancel',stop,true);
   window.addEventListener('click',function(e){if(Date.now()<bqSupUntil){e.stopPropagation();e.preventDefault()}},true);
-  document.addEventListener('contextmenu',function(e){if(e.target&&e.target.closest&&e.target.closest('[data-bid],.tabnb'))e.preventDefault()},true);
+  document.addEventListener('contextmenu',function(e){if(e.target&&e.target.closest&&e.target.closest('[data-bid],.tabnb,.tabpj'))e.preventDefault()},true);
 })();
 function barGearize(cell){
   var g=h('button',{class:'mkgear',type:'button','aria-label':BSt('secT'),title:BSt('secT'),html:MK_GEAR,onclick:function(e){e.stopPropagation();openBarSet()}});
@@ -8881,7 +8922,7 @@ function nbDrag(more,row,n,trashMode,closeMenu){
 var PLANS_ON=false; /* Planlar bölümü şimdilik ertelendi: kodu ve verisi duruyor, arayüzde görünmüyor */
 var nbMode='notes',planId=null,planView='path',PL_LAY=['day','week','month','year','decade'];
 var NBUI_KEY=STORE+'.nbui';
-var pjHome='tabs',pjTab='',pjInl=null,pjStripX=0,pjFocusNew='',pjView='',nbLast='',nbFV={},nbView='',nbHome='notes',nbModal=false,nbMAnim=false,nbMSlide=0;
+var pjOvAnim=false,pjOv=false,pjHome='tabs',pjTab='',pjInl=null,pjStripX=0,pjFocusNew='',pjView='',nbLast='',nbFV={},nbView='',nbHome='notes',nbModal=false,nbMAnim=false,nbMSlide=0;
 (function(){try{
   var o=JSON.parse(localStorage.getItem(NAV_KEY)||'null');
   if(!o||typeof o.at!=='number'||Date.now()-o.at>NAV_FRESH||Date.now()<o.at)return;
@@ -10236,7 +10277,7 @@ function pageNb(){
   if(nbMode==='projects'){
     var pjT=pjHome==='tabs'?pjTabsEl():null;
     if(pjT)p.appendChild(pjT.row);else pjLeave();
-    var pjb=h('div',{class:'pjnbbody'},[pjT?pjT.body:pjListEl(function(){render()})]);if(nbSlide){pjb.classList.add(nbSlide>0?'slR':'slL');nbSlide=0}p.appendChild(pjb);return p}
+    var pjb=h('div',{class:'pjnbbody'},[pjT?pjT.body:pjListEl(function(){render()})]);if(nbSlide){/* with the project overview open only the open project slides; the overview stays put */var slT=pjb.querySelector('.pjovbox>:last-child')||pjb;slT.classList.add(nbSlide>0?'slR':'slL');nbSlide=0}p.appendChild(pjb);return p}
   if(nbHome==='tabs'&&!nbModal){nbTab=(nbTab==='trash'?(nbPrev||'all'):nbTab);var hmE=nbHomeEl(tabs);if(nbSlide){hmE.classList.add(nbSlide>0?'slR':'slL');nbSlide=0}p.appendChild(hmE);return p}
   var inModal=nbHome==='tabs'&&nbModal;
   var mAnim=false,mSl=0;
@@ -10851,7 +10892,7 @@ function fitTa(ta){
 /* todos + ideas of one project; used inside the task sheet and on the stand-alone project page */
 function projectBody(pj){
   var prog=h('div',{class:'pjprog'});
-  function upd(){var r=pjProgress(pj);prog.textContent=r.n?r.d+'/'+r.n:''}
+  function upd(){var r=pjProgress(pj);prog.textContent='';if(r.n){prog.appendChild(h('span',{text:r.d+'/'+r.n}));prog.appendChild(h('span',{class:'pjpb','aria-hidden':'true',html:'<i style="width:'+Math.round(100*r.d/r.n)+'%"></i>'}))}}
   var list=h('div',{class:'ptlist'});
   function promoteSubs(i){while(pj.todos[i]&&pj.todos[i].l){delete pj.todos[i].l;i++}}
   function canSub(t){var i=pj.todos.indexOf(t);if(i<1||t.g||t.tb)return false;return !pj.todos[i-1].g&&!pj.todos[i-1].tb}
@@ -11386,8 +11427,8 @@ function rmBtnEl(){
       rmDrag.moved=true;b.classList.add('drag');if(spOpen&&b._fl==='pn')spClose();if(b._fl)flRingsShow(b._fl);
       var c=rmClamp(rmDrag.ox+dx,rmDrag.oy+dy);
       if(b._fl){
-        var sn=pnSlotNear(c.x+RM_SZ/2,c.y+RM_SZ/2),hm2=b._fl==='nb'?nbHomeSlot():null;
-        if(hm2){nbHomeRing(hm2);var dh=Math.hypot(c.x+RM_SZ/2-hm2.x,c.y+RM_SZ/2-hm2.y);if(dh<=40&&(!sn||dh<Math.hypot(c.x+RM_SZ/2-sn.x,c.y+RM_SZ/2-sn.y)))sn=hm2}
+        var sn=pnSlotNear(c.x+RM_SZ/2,c.y+RM_SZ/2),hs2=tailSlots(b._fl);
+        hs2.forEach(function(hm2){var dh=Math.hypot(c.x+RM_SZ/2-hm2.x,c.y+RM_SZ/2-hm2.y);if(dh<=40&&(!sn||dh<Math.hypot(c.x+RM_SZ/2-sn.x,c.y+RM_SZ/2-sn.y)))sn=hm2});
         if(flPanel&&!sn&&Math.hypot(c.x+RM_SZ/2-flPanel.x,c.y+RM_SZ/2-flPanel.y)<=40)sn=flPanel;
         rmDrag.snap=sn;pnMagShow(sn);if(sn)c={x:sn.x-RM_SZ/2,y:sn.y-RM_SZ/2}}
       b.style.left=c.x+'px';b.style.top=c.y+'px';e.preventDefault();
@@ -11395,7 +11436,7 @@ function rmBtnEl(){
     function end(e){
       if(!rmDrag||e.pointerId!==rmDrag.id)return;
       var mv=rmDrag.moved,held=rmDrag.armed,sn=rmDrag.snap;clearTimeout(rmDrag.tm);rmDrag=null;b.classList.remove('drag');pnMagShow(null);nbHomeRing(null);flRingsHide();
-      if(mv&&sn&&b._fl&&e.type==='pointerup'){rmSkip=true;setTimeout(function(){rmSkip=false},80);if(sn.side==='home')barCommit(barMove(barGet(true),'nb','x',Infinity));else if(sn.side==='panel')barCommit(barMove(barGet(true),b._fl,'p',Infinity));else if(b._fl==='pn')pnDockTo(sn.side,sn.idx);else{var bg=barGet(true);barCommit(barReplaceIn(bg,b._fl,sn.side,sn.idx)||barMove(bg,b._fl,sn.side,sn.idx))}return}
+      if(mv&&sn&&b._fl&&e.type==='pointerup'){rmSkip=true;setTimeout(function(){rmSkip=false},80);if(sn.side==='home'){var hid0=b._fl==='pj'?'pj':'nb';if(hid0==='pj')S.pjBot=true;if(sn.pjLast!==null&&sn.pjLast!==undefined)S.pjLast=sn.pjLast;barCommit(barMove(barGet(true),hid0,'x',Infinity))}else if(sn.side==='panel')barCommit(barMove(barGet(true),b._fl,'p',Infinity));else if(b._fl==='pn')pnDockTo(sn.side,sn.idx);else{var bg=barGet(true);barCommit(barReplaceIn(bg,b._fl,sn.side,sn.idx)||barMove(bg,b._fl,sn.side,sn.idx))}return}
       if(mv){rmSavePos();rmSkip=true;setTimeout(function(){rmSkip=false},80)}
       else if(held){rmSkip=true;setTimeout(function(){rmSkip=false},80)}
     }
@@ -11924,19 +11965,24 @@ function pjListEl(redraw,opts){
     });
     wrap.appendChild(abox);return wrap;
   }
-  var pjLay=pjLayout(),pjCd=pjLay==='card';
+  var emb=!!(opts&&opts.embed),pjLay=emb?'list2':pjLayout(),pjCd=pjLay==='card';
   var list=h('div',{class:'pjlist'+(pjCd?' pjcards':'')+(pjLay==='list2'?' pjl2':'')});
   var pjAny=S.projects.some(function(x){return !x.n&&!x.ar});
   function pjSegB(v,ico,lab){return h('button',{type:'button',class:'ntrash ntblb','aria-pressed':String(pjLay===v),'aria-label':lab,title:lab,html:ico,onclick:function(){if(pjLay!==v){pjView=v;nbuiSave();redraw()}}})}
+  if(!emb){
   var pjToolEl;wrap.appendChild(pjToolEl=h('div',{class:'pjtool'},[h('button',{class:'pjnew',type:'button',text:T.pjNew,onclick:function(){leaveSheet();newProject()}})].concat(pjAny?[h('div',{class:'pjseg',role:'group'},[pjSegB('list',VLIST_I,T.pjV1)].concat(window.innerWidth>=520?[pjSegB('list2',VLIST2_I,T.pjV2)]:[]).concat([pjSegB('card',VGRID_I,T.nbViewCard)]))]:[])));
   pjToolEl.appendChild(h('button',{type:'button',class:'ntrash ntblb nbhb pjswap','aria-label':T.pjTabsB,title:T.pjTabsB,html:PJT_I,onclick:function(){pjHome='tabs';nbuiSave();render()}}));
-  if(!S.projects.some(function(x){return !x.n&&!x.ar}))list.appendChild(h('p',{class:'pjempty',text:S.projects.some(function(x){return !x.n&&x.ar})?T.pjAllArc:T.pjEmpty}));
+  }
+  if(!emb&&!S.projects.some(function(x){return !x.n&&!x.ar}))list.appendChild(h('p',{class:'pjempty',text:S.projects.some(function(x){return !x.n&&x.ar})?T.pjAllArc:T.pjEmpty}));
   var pl=S.projects.filter(function(x){return !x.n&&!x.ar});
   var dn=pl.filter(function(x){return !pjIsDone(x)}).concat(pl.filter(pjIsDone));
   dn.forEach(function(pj){
     var done=pjIsDone(pj),pr=pjProgress(pj),o=originOf(pj.id);
     var row=h('div',{class:'pjrow'+(done?' done':'')});
-    function openIt(){leaveSheet();openProject(pj.id)}
+    function openIt(){
+      if(emb){pjOvHide(function(){pjOv=false;if(pj.id===pjTab){nbuiSave();render()}else pjGo(pj.id)});return}
+      leaveSheet();openProject(pj.id)
+    }
     var title=h('button',{class:'pt',type:'button',text:pj.title.trim()||T.pjUntitled,onclick:openIt});
     var meta=h('button',{class:'pm',type:'button','aria-label':T.pjOpen,onclick:openIt},[h('span',{class:'bar',html:'<i style="width:'+(pr.n?Math.round(100*pr.d/pr.n):0)+'%"></i>'}),h('span',{text:pr.n?pr.d+'/'+pr.n:'–'})]);
     var dated=o&&o.layer==='day';
@@ -11980,7 +12026,6 @@ function pjTabList(){
 }
 function pjTabOrder(){
   var o=pjTabList().map(function(x){return x.id});
-  if(S.projects.some(function(x){return !x.n&&x.ar}))o.push('__arc');
   return o;
 }
 /* leaving a project: empty lines are dropped, and a project that never got a title or content disappears */
@@ -12108,22 +12153,43 @@ function pjTabDrag(chip,pj,strip){
   });
   chip.addEventListener('click',function(ev){if(chip._drag){ev.stopImmediatePropagation();ev.preventDefault();chip._drag=false}},true);
 }
+/* the cards slide open and shut instead of jumping */
+function pjOvMotion(){return !(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)&&typeof Element!=='undefined'&&Element.prototype.animate}
+function pjOvHide(done){
+  var ov=document.querySelector('#page .pjov');
+  if(!ov||!pjOvMotion()){done();return}
+  var cs=getComputedStyle(ov),hh=ov.offsetHeight;ov.style.overflow='hidden';
+  var an=ov.animate([{height:hh+'px',opacity:1,marginTop:cs.marginTop,marginBottom:cs.marginBottom},{height:'0px',opacity:0,marginTop:'0px',marginBottom:'0px'}],{duration:180,easing:'ease-in',fill:'forwards'});
+  var fin=false;function go(){if(fin)return;fin=true;done()}
+  an.onfinish=go;an.oncancel=go;setTimeout(go,400);
+}
+function pjOvShow(ov){
+  if(!ov||!pjOvMotion())return;
+  ov.style.cssText='height:0;opacity:0;overflow:hidden;margin-top:0;margin-bottom:0';
+  requestAnimationFrame(function(){
+    if(!ov.isConnected){ov.style.cssText='';return}
+    ov.style.cssText='';
+    var cs=getComputedStyle(ov),hh=ov.offsetHeight,mt=cs.marginTop,mb=cs.marginBottom;
+    ov.style.overflow='hidden';
+    var an=ov.animate([{height:'0px',opacity:0,marginTop:'0px',marginBottom:'0px'},{height:hh+'px',opacity:1,marginTop:mt,marginBottom:mb}],{duration:240,easing:'cubic-bezier(.2,.8,.2,1)'});
+    an.onfinish=function(){ov.style.overflow=''};an.oncancel=function(){ov.style.overflow=''};
+  });
+}
 function pjTabsEl(){
   var list=pjTabList(),arc=S.projects.filter(function(x){return !x.n&&x.ar});
-  if(pjTab==='__arc'&&!arc.length)pjTab='';
+  if(pjTab==='__arc')pjTab='';
   var cur=null;
-  if(pjTab!=='__arc'){cur=list.filter(function(x){return x.id===pjTab})[0]||null;if(!cur){cur=list[0]||null;pjTab=cur?cur.id:''}}
+  cur=list.filter(function(x){return x.id===pjTab})[0]||null;if(!cur){cur=list[0]||null;pjTab=cur?cur.id:''}
   pjLeave(cur?cur.id:'__none');
-  var strip=arHScroll(h('div',{class:'nbtabs ntab'})),row=h('div',{class:'nbrow ntabr pjfold'+(cur&&pjTab!=='__arc'?' hasc':'')});
+  var strip=arHScroll(h('div',{class:'nbtabs ntab'})),row=h('div',{class:'nbrow ntabr pjfold'+(cur&&pjTab!=='__arc'&&!pjOv?' hasc':'')});
   function chip(id,label,cls){return h('button',{type:'button',class:'nbt pjt'+(cls||''),'aria-pressed':String(pjTab===id),title:label,text:label,onclick:function(){pjGo(id)}})}
   list.forEach(function(pj){var c=chip(pj.id,pj.title.trim()||T.pjUntitled,pjIsDone(pj)?' done':'');c.setAttribute('data-pj',pj.id);pjTabDrag(c,pj,strip);strip.appendChild(c)});
-  if(arc.length)strip.appendChild(chip('__arc',T.pjArcHead,''));
   var plus=h('button',{type:'button',class:'nbt plus','aria-label':T.pjNew,title:T.pjNew,text:'+',onclick:function(){
     pjLeave();
     var pj={id:uid(),title:'',todos:[]};S.projects.unshift(pj);queueSave();
-    pjTab=pj.id;pjFocusNew=pj.id;nbuiSave();render();
+    pjOv=false;pjTab=pj.id;pjFocusNew=pj.id;nbuiSave();render();
   }});
-  var listB=h('button',{type:'button',class:'ntrash ntblb nbhb pjswap','aria-label':T.pjListB,title:T.pjListB,html:VLIST_I,onclick:function(){pjLeave();pjHome='list';nbuiSave();render()}});
+  var listB=h('button',{type:'button',class:'ntrash ntblb nbhb pjswap','aria-label':T.pjListB,title:T.pjListB,'aria-pressed':String(pjOv),html:VLIST_I,onclick:function(){if(pjOv)pjOvHide(function(){pjOv=false;render()});else{pjOv=true;pjOvAnim=true;render()}}});
   strip.addEventListener('scroll',function(){pjStripX=strip.scrollLeft},{passive:true});
   tabRowFill(row,strip,plus,listB);
   requestAnimationFrame(function(){
@@ -12138,6 +12204,9 @@ function pjTabsEl(){
   if(pjTab==='__arc')body=pjListEl(function(){render()},{arcOnly:true});
   else if(cur)body=pjInlineEl(cur);
   else body=h('p',{class:'pjempty',text:arc.length?T.pjAllArc:T.pjEmpty});
+  /* the swap button opens all projects as two columns of cards right under the tabs and pushes the open project down; no new page */
+  if(pjOv&&(list.length||arc.length)){var ovEl=h('div',{class:'pjov'},[pjListEl(function(){render()},{embed:true})]);body=h('div',{class:'pjovbox'},[ovEl,body]);if(pjOvAnim){pjOvAnim=false;pjOvShow(ovEl)}}
+  pjOvAnim=false;
   return {row:row,body:body};
 }
 function openProjectList(ctx){
@@ -15035,7 +15104,10 @@ var HELP_DEMO={
 };
 var UPD={
 tr:[
-['Son güncellemeler',[['Adım dışı satırlar','Projelerde bir adımın son satırında boş Enter ile ya da satırı adımlar arasına sürükleyerek adım dışına satır koyabilirsiniz. Adımlar taşınırken bu satırlar yerinde kalır.'],['Projeler klasör sekmesi gibi','Her proje bir sekme; içi sayfada açık. Kaydırın, ← → tuşları ya da oklarla geçin. Listeye dönüş düğmesi sağ başta.'],
+['Son güncellemeler',[
+    ['Hakkında metni','Hakkında kısmına Yarın Defteri’nin kâr amacı gütmediğini anlatan bir paragraf eklendi.'],
+    ['Proje arşivi','Arşiv artık sekme değil; proje kartlarının altında kapalı bir kutuda duruyor. Kartlar tek satır.'],
+    ['Alt çubukta yer değişimi','Projeler ve Zamansız Notlar alt çubukta sırasını değiştirebilir; Projeler kartları da kayarak açılır.'],['Projeler yan yana','Sekmelerin sağındaki düğme, tüm projeleri sekmelerin altında iki sütun kart olarak açar; yeni sayfa açılmaz. Karta dokununca o proje açılır.'],['Projeler alt çubukta','10 Yıl sekmesi kapalıyken Projeler simgesini basılı tutup alt çubuğa, ∞’nin yanına bırakabilirsiniz.'],['Adım dışı satırlar','Projelerde bir adımın son satırında boş Enter ile ya da satırı adımlar arasına sürükleyerek adım dışına satır koyabilirsiniz. Adımlar taşınırken bu satırlar yerinde kalır.'],['Projeler klasör sekmesi gibi','Her proje bir sekme; içi sayfada açık. Kaydırın, ← → tuşları ya da oklarla geçin. Listeye dönüş düğmesi sağ başta.'],
 ['Zamansız Notlar’da sekmeler','Kategoriler tek satırda sekme olarak durur; sağa sola kaydırarak, dokunarak ya da ← → tuşlarıyla geçersiniz; sıra uzunsa uçlardaki oklar ya da fare tekerleği kaydırır.'],
 ['Simgeleri ana ekranda taşıyın','Üst bardaki ya da paneldeki bir simgeye basılı tutup ekranda sürükleyin: boş yerler halka olarak görünür, dolu yere bırakırsanız yer değiştirirler.'],
 ['Günlükte gün değiştirme','Günlük açıkken ← / → tuşları (yazarken Alt + ok) ya da parmakla sağa-sola kaydırmak önceki ve sonraki güne geçirir.'],
@@ -15106,7 +15178,10 @@ tr:[
 ]]
 ],
 en:[
-['Latest updates',[['Lines outside steps','In projects, press Enter on an empty last line of a step, or drag a line between steps, to keep it outside the steps. Those lines stay put when steps move.'],['Projects as folder tabs','Each project is a tab, open right on the page. Swipe, use ← → or the arrows. A button at the right brings back the list.'],
+['Latest updates',[
+    ['About text','A paragraph in About says Yarın Defteri is not for profit.'],
+    ['Project archive','The archive is no longer a tab; it sits closed under the project cards. Cards are one line.'],
+    ['Swap places in the bar','Projects and Timeless Notes can swap order in the bottom bar; the project cards now slide open.'],['Projects side by side','The button beside the tabs opens all projects as two columns of cards under the tabs, with no new page. Tap a card to open that project.'],['Projects in the bottom bar','With the 10-year tab off, hold the Projects icon and drop it in the bottom bar, beside ∞.'],['Lines outside steps','In projects, press Enter on an empty last line of a step, or drag a line between steps, to keep it outside the steps. Those lines stay put when steps move.'],['Projects as folder tabs','Each project is a tab, open right on the page. Swipe, use ← → or the arrows. A button at the right brings back the list.'],
 ['Tabs in Timeless Notes','Categories sit in one row of tabs; swipe sideways, tap, or use the ← → keys to move between them; when the row is long, the arrows at its ends or the mouse wheel scroll it.'],
 ['Move icons on the screen','Press and hold an icon in the top bar or panel and drag it on the screen: free places show as rings, and dropping on a taken place swaps them.'],
 ['Change days in the journal','With the journal open, the ← / → keys (Alt + arrow while typing) or a swipe left or right move to the previous or next day.'],
@@ -15206,7 +15281,7 @@ function openInstall(back){
   p.appendChild(ol);
   showSheet(p,true);
 }
-var UPD_IC=[['pj','nbd','nbd','set','jr','jr','set','arch','set','add','sy','pin','nbd','upd','nbd','tbr','cal','pin','ent','arch','pjd','play','rep','tbr','rtn','rtn','jr','srch','lock','cal','play','upd','set','pjd','pjd','set','cal','cal','lock','nbd','add','nbd','cld','cal','arch','sy','sy','ent','arch','set','add','rep','pin','rep','rm','rm','bub','rpn','tbl','upd'],['rep','arch','img','nbd','set','trash',null]];
+var UPD_IC=[['set','arch','tbr','tbr','tbr','pj','nbd','nbd','set','jr','jr','set','arch','set','add','sy','pin','nbd','upd','nbd','tbr','cal','pin','ent','arch','pjd','play','rep','tbr','rtn','rtn','jr','srch','lock','cal','play','upd','set','pjd','pjd','set','cal','cal','lock','nbd','add','nbd','cld','cal','arch','sy','sy','ent','arch','set','add','rep','pin','rep','rm','rm','bub','rpn','tbl','upd'],['rep','arch','img','nbd','set','trash',null]];
 function upIc(k){
   var G=function(d){return '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+d+'</svg>'};
   return {tbr:'<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="9.5" width="18" height="5" rx="2.5"/><path d="M6.5 12h5"/></svg>',rtn:RT_I,add:'<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M12 8v6M9 11h6"/></svg>',pin:NOTE,sy:SYNC_I,dec:DEC_I,ent:ENT_I,rm:ALARM_I,bub:ALARM_I,rpn:REP_I,rep:REP_I,arch:ARCH_I,img:IMG_I,nbd:NB_I,trash:TRASH_I,cal:CAL_I,cld:wxIcon('part',20),
@@ -15697,7 +15772,7 @@ function openSettings(){
       bcell(T.wxTitle,'<path d="M18 10h-1.3A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/>',W.on,function(v){W.on=v;wxSave();render();openSettings();if(v)wxFetch(false)}),
       bcell(T.selbarT,'<path d="M6 18L12 5l6 13M8.6 13h6.8M5 21.5h14"/>',S.selbar!==false,function(v,sw){S.selbar=v;persist();sbHide();sw.setAttribute('aria-checked',String(v))}),
       bcell(T.tbarT,'<path d="M3 5h18"/><path d="M3 5h9" stroke-width="3"/><path d="M6 12h12M6 17h8"/>',S.tbar!==false,function(v,sw){S.tbar=v;persist();render();sw.setAttribute('aria-checked',String(v))}),
-      bcell(T.decOffT,'<path d="M4 8h16M4 12h10M4 16h6"/><path d="M16 14l4 4M20 14l-4 4"/>',!S.noDec,function(v){S.noDec=!v;if(!v&&view==='decade')view='year';persist();buildTabs();render();openSettings()}),
+      bcell(T.decOffT,'<path d="M4 8h16M4 12h10M4 16h6"/><path d="M16 14l4 4M20 14l-4 4"/>',!S.noDec,function(v){S.noDec=!v;if(!v&&view==='decade')view='year';if(v&&S.pjBot){S.pjBot=false;S.bar=barMove(barGet(true),'pj','p',Infinity)}persist();buildTabs();render();openSettings()}),
       bcell(T.rtShow,'<path d="M3.5 6.5l1.6 1.6 2.9-3.2M3.5 12.5l1.6 1.6 2.9-3.2M3.5 18.5l1.6 1.6 2.9-3.2M11.5 7h9M11.5 13h9M11.5 19h9"/>',S.rtOn!==false,function(v){S.rtOn=v;persist();render();openSettings()}),
       bcell(T.hideDone,'<path d="M3 12s3.4-6 9-6 9 6 9 6-3.4 6-9 6-9-6-9-6z"/><circle cx="12" cy="12" r="2.6"/><path d="M4.5 4.5l15 15"/>',S.hideDone,function(v){S.hideDone=v;revealDone=false;justDone={};persist();queueSave();render();openSettings()}),
       bcell(T.rmBubble,'<circle cx="12" cy="13" r="7.5"/><path d="M12 9.5V13l2.4 1.6M4.5 5.5L8 3M19.5 5.5L16 3"/>',S.rmOn!==false,function(v){S.rmOn=v;persist();rmUpdate()}),
@@ -17052,7 +17127,7 @@ document.addEventListener('click',function(e){
     var t=e.touches[0],dx=t.clientX-x0,dy=t.clientY-y0;
     if(!ax){if(Math.max(Math.abs(dx),Math.abs(dy))<9)return;ax=Math.abs(dx)>Math.abs(dy)*1.15?'x':'y'}
     if(ax!=='x')return;
-    el=el||document.querySelector('.nbbody,.pjnbbody,.nbhome');if(!el)return;
+    if(!el){el=document.querySelector('.nbbody,.pjnbbody,.nbhome');if(el&&el.classList.contains('pjnbbody'))el=el.querySelector('.pjovbox>:last-child')||el}if(!el)return;
     if(e.cancelable)e.preventDefault();
     var now=Date.now();if(now>lt){vx=vx*.4+((t.clientX-lx)/(now-lt))*.6;lx=t.clientX;lt=now}
     var off=Math.max(-56,Math.min(56,Math.round(dx*.6)));
