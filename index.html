@@ -463,7 +463,7 @@ mark.hl{background:var(--hl,rgba(255,214,10,.34));color:inherit;border-radius:4p
 #page .nbrow>.nbtabs.ntab{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;gap:0;padding:0;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;touch-action:pan-x}
 .nbtabs.ntab::-webkit-scrollbar{display:none}
 .nbrow.ntabr{gap:0}
-.nbtabs.ntab .nbt.pjt{max-width:160px;overflow:hidden;text-overflow:ellipsis}
+.nbtabs.ntab .nbt.pjt{max-width:112px;overflow:hidden;text-overflow:ellipsis}
 .nbtabs.ntab .nbt.pjt.done{opacity:.55}
 .nbrow.ntabr>.nbhb{margin-left:6px}
 .pjinp{margin:0 0 4px}
@@ -1849,6 +1849,8 @@ body.nbdragging .argr .arcp.over{box-shadow:inset 0 0 0 2px var(--blue)}
 .msec{position:relative}
 @keyframes slR{from{opacity:.2;transform:translateX(38px)}to{opacity:1;transform:translateX(0)}}
 @keyframes slL{from{opacity:.2;transform:translateX(-38px)}to{opacity:1;transform:translateX(0)}}
+/* sideways finger moves belong to the page swipe: the browser only scrolls vertically here, so nothing waits on the script and the page follows the finger smoothly */
+.nbbody,.pjnbbody,.nbhome,.nbmcard{touch-action:pan-y pinch-zoom}
 #pbody.slR,.nbbody.slR,.pjnbbody.slR,.pjovbox>.slR,.nbhome.slR{animation:slR .26s cubic-bezier(.2,.7,.2,1)}
 #pbody.slL,.nbbody.slL,.pjnbbody.slL,.pjovbox>.slL,.nbhome.slL{animation:slL .26s cubic-bezier(.2,.7,.2,1)}
 @media (prefers-reduced-motion:reduce){#pbody.slR,#pbody.slL,.nbbody.slR,.nbbody.slL,.pjnbbody.slR,.pjnbbody.slL,.pjovbox>.slR,.pjovbox>.slL,.nbhome.slR,.nbhome.slL{animation:none}}
@@ -7058,11 +7060,11 @@ function flRingsShow(id){
   }
 }
 function flRingsHide(){flRingEls.forEach(function(n){if(n.parentNode)n.parentNode.removeChild(n)});flRingEls=[];flPanel=null}
-var nbHomeEl=null;
+var nbHomeRingEl=null;
 function nbHomeRing(s){if(s&&s.side==='home')s=null;
-  if(!s){if(nbHomeEl&&nbHomeEl.parentNode)nbHomeEl.parentNode.removeChild(nbHomeEl);nbHomeEl=null;return}
-  if(!nbHomeEl){nbHomeEl=h('div',{class:'bqring bqhome','aria-hidden':'true'});document.body.appendChild(nbHomeEl)}
-  nbHomeEl.style.cssText='width:52px;height:52px;left:'+Math.round(s.x-26)+'px;top:'+Math.round(s.y-26)+'px';
+  if(!s){if(nbHomeRingEl&&nbHomeRingEl.parentNode)nbHomeRingEl.parentNode.removeChild(nbHomeRingEl);nbHomeRingEl=null;return}
+  if(!nbHomeRingEl){nbHomeRingEl=h('div',{class:'bqring bqhome','aria-hidden':'true'});document.body.appendChild(nbHomeRingEl)}
+  nbHomeRingEl.style.cssText='width:52px;height:52px;left:'+Math.round(s.x-26)+'px;top:'+Math.round(s.y-26)+'px';
 }
 function pnMagShow(s){
   if(!s){if(pnMagEl)pnMagEl.hidden=true;return}
@@ -17116,7 +17118,10 @@ document.addEventListener('click',function(e){
     if(nbMode==='notes'&&nbTab==='trash')return false;
     if(nbMode==='notes'&&nbHome==='tabs'&&nbModal)return false;/* an open category has its own swipe between categories */
     var tg=e.target;
-    if(!tg.closest||tg.closest('.nbrow,.nbtabs,#tabs,#toast,input,textarea,select,[contenteditable],.imgs,.tbwrap,.ntbl,.nmenu,.pop,.lkp'))return false;
+    if(!tg.closest||tg.closest('.nbrow,.nbtabs,#tabs,#toast,select,.imgs,.tbwrap,.ntbl,.nmenu,.pop'))return false;
+    /* a line that is not being edited does not block the swipe (most of the page is lines); the line being edited keeps its own touches */
+    var ed=tg.closest('input,textarea,[contenteditable]'),ae=document.activeElement;
+    if(ed&&ae&&(ed===ae||ed.contains(ae)))return false;
     fromNav=!!tg.closest('.nav');
     return true;
   }
@@ -17137,7 +17142,7 @@ document.addEventListener('click',function(e){
     if(!ax){if(Math.max(Math.abs(dx),Math.abs(dy))<9)return;ax=Math.abs(dx)>Math.abs(dy)*1.15?'x':'y'}
     if(ax!=='x')return;
     if(!el){el=document.querySelector('.nbbody,.pjnbbody,.nbhome');if(el&&el.classList.contains('pjnbbody'))el=el.querySelector('.pjovbox>:last-child')||el}if(!el)return;
-    if(e.cancelable)e.preventDefault();
+    if(fromNav&&e.cancelable)e.preventDefault();/* the header row is not limited to vertical scrolling by CSS, so keep the browser from starting its own gesture there */
     var now=Date.now();if(now>lt){vx=vx*.4+((t.clientX-lx)/(now-lt))*.6;lx=t.clientX;lt=now}
     var off=Math.max(-56,Math.min(56,Math.round(dx*.6)));
     el.style.transition='none';el.style.transform='translateX('+off+'px)';el.style.opacity=String(1-Math.min(.35,Math.abs(off)/150));
@@ -17203,10 +17208,13 @@ document.addEventListener('keydown',function(e){
     if(nbTab==='trash')return false;
     var tg=e.target;
     if(!tg.closest||!tg.closest('.nbmcard'))return false;
-    if(tg.closest('input,textarea,select,[contenteditable],.tbwrap,.ntbl,.nmenu,.pop,.lkp,.nmore,.imth,.nbmh,.argr,.arpgs,.arsts'))return false;
+    if(tg.closest('select,.tbwrap,.ntbl,.nmenu,.pop,.nmore,.imth,.nbmh,.argr,.arpgs,.arsts'))return false;
+    /* only the line being edited blocks the swipe; the password box of a locked category does not, so you can swipe away from it */
+    var ed=tg.closest('input,textarea,[contenteditable]'),ae0=document.activeElement;
+    if(ed&&ae0&&(ed===ae0||ed.contains(ae0)))return false;
     /* a row that scrolls sideways by itself (group chips, filter tabs, picture strips) keeps its own swipe */
     for(var q=tg,card=tg.closest('.nbmcard');q&&q!==card&&q.nodeType===1;q=q.parentElement){if(q.scrollWidth>q.clientWidth+2){var ox=getComputedStyle(q).overflowX;if(ox==='auto'||ox==='scroll')return false}}
-    var ae=document.activeElement;if(ae&&ae!==document.body&&/^(INPUT|TEXTAREA)$/.test(ae.tagName||''))return false;
+    var ae=document.activeElement;if(ae&&ae!==document.body&&/^(INPUT|TEXTAREA)$/.test(ae.tagName||'')&&!(ae.closest&&ae.closest('.lkp')))return false;
     return true;
   }
   function reset(anim){
@@ -17227,13 +17235,12 @@ document.addEventListener('keydown',function(e){
     if(!ax){if(Math.max(Math.abs(dx),Math.abs(dy))<9)return;ax=Math.abs(dx)>Math.abs(dy)*1.3?'x':'y'}
     if(ax!=='x')return;
     el=el||document.querySelector('.nbmcard');if(!el)return;
-    if(e.cancelable)e.preventDefault();
     var now=Date.now();if(now>lt){vx=vx*.4+((t.clientX-lx)/(now-lt))*.6;lx=t.clientX;lt=now}
     var o=nbModalOrder(),i=o.indexOf(nbTab),off=Math.round(dx*.6);
     if((dx>0&&i<=0)||(dx<0&&i>=o.length-1))off=Math.round(dx*.18);
     off=Math.max(-56,Math.min(56,off));
     el.style.transition='none';el.style.transform='translateX('+off+'px)';el.style.opacity=String(1-Math.min(.35,Math.abs(off)/150));
-  },{passive:false});
+  },{passive:true});
   document.addEventListener('touchcancel',function(){on=false;ax=null;reset(true)},{passive:true});
   document.addEventListener('touchend',function(e){
     var a=ax;ax=null;
