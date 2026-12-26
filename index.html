@@ -213,6 +213,7 @@ body.bardragging,body.bardragging *{cursor:grabbing!important;user-select:none;-
 .mkdft{flex:none;display:grid;place-items:center;color:#a8532f}.mkdft.dot{width:9px;height:9px;border-radius:50%;background:#a8532f}.mkdft.pen svg{width:16px;height:16px}
 .mkrow3{position:sticky;bottom:0;z-index:3;display:flex;align-items:center;gap:8px;padding:10px 0 2px;margin-top:6px;background:var(--sheet)}.mkrow3 .sbtn{height:46px;margin:0}.mkrow3 .fbgo{margin-left:auto;flex:none;width:auto;padding:0 30px}.mkrow3 .mkfold{flex:none}
 .mkact{flex-wrap:nowrap;margin-top:14px}.mkact .fbgo{flex:1}.mkic{flex:none;width:46px;padding:0;display:grid;place-items:center}.mkic svg{width:20px;height:20px}.mkic.spin svg{animation:spin 1s linear infinite}
+.mkb .ilk{color:inherit;text-decoration:underline;text-underline-offset:2px;word-break:break-all;pointer-events:auto}
 .mkq{margin:4px 0;padding:2px 0 2px 10px;border-left:2px solid var(--rule-strong);color:var(--ink-soft);white-space:pre-wrap}.mkpl{white-space:pre-wrap}
 .mkacts{display:flex;gap:4px;margin-top:6px;margin-left:-6px}.mkact1{display:inline-flex;align-items:center;gap:5px;background:none;border:0;border-radius:8px;padding:5px 7px;color:var(--ink-faint);font:500 12px var(--sans);cursor:pointer}.mkact1:hover{background:var(--chip);color:var(--ink-soft)}.mkai svg{width:14px;height:14px;display:block}
 .mkims{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
@@ -1411,7 +1412,7 @@ a.artt{display:block;text-decoration:none;-webkit-tap-highlight-color:transparen
 .arplb::before{content:'';border-left:5px solid currentColor;border-top:3.5px solid transparent;border-bottom:3.5px solid transparent;margin-left:1.5px}
 .arlist.card .artile.pl .arplb{right:6px;bottom:6px}
 .arpv{z-index:7100}
-.arpc{box-sizing:border-box;max-width:calc(100vw - 24px);padding:10px 12px 12px;border-radius:20px;background:var(--sheet);color:var(--ink);box-shadow:var(--lift);display:grid;gap:8px}
+.arpc{position:relative;box-sizing:border-box;max-width:calc(100vw - 24px);padding:10px 12px 12px;border-radius:20px;background:var(--sheet);color:var(--ink);box-shadow:var(--lift);display:grid;gap:8px}
 .arph{display:flex;align-items:center;gap:4px;min-width:0}
 .arpt{flex:1;min-width:0;font:600 14px/1.3 var(--sans);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-right:4px}
 .arpx{flex:none;width:32px;height:32px;display:grid;place-items:center;border-radius:50%;font:300 24px/1 var(--sans);color:var(--ink-soft);touch-action:manipulation}
@@ -1422,20 +1423,35 @@ a.artt{display:block;text-decoration:none;-webkit-tap-highlight-color:transparen
 .arpfoot{display:flex;gap:8px;align-items:stretch}
 .arpo{flex:1;min-width:0;display:block;text-align:center;text-decoration:none}
 .arps{flex:none;width:46px;display:grid;place-items:center;padding:0}
-.arpv:not(.mini) .arpm{display:none}
-.arpv.mini{position:fixed;inset:auto;display:block;padding:0;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;pointer-events:none}
-.arpv.mini.c-br{right:10px;bottom:calc(env(safe-area-inset-bottom,0px) + 150px)}
-.arpv.mini.c-bl{left:10px;bottom:calc(env(safe-area-inset-bottom,0px) + 150px)}
-.arpv.mini.c-tr{right:10px;top:calc(env(safe-area-inset-top,0px) + 72px)}
-.arpv.mini.c-tl{left:10px;top:calc(env(safe-area-inset-top,0px) + 72px)}
-.arpv.mini .arpc{pointer-events:auto;min-width:176px;width:max-content;max-width:calc(100vw - 20px);padding:5px 6px 7px;border-radius:14px;gap:5px;box-shadow:0 8px 28px rgba(0,0,0,.45)}
+.arpv:not(.mini) .arpm,.arpv:not(.mini) .arprs,.arpv:not(.mini) .arpdk{display:none}
+.arpv.mini{position:fixed;inset:auto;display:block;padding:0;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;pointer-events:none;transition:transform .2s ease}
+.arpv.mini.drag{transition:none}
+.arpv.mini.c-br{right:8px;bottom:calc(env(safe-area-inset-bottom,0px) + 150px)}
+.arpv.mini.c-bl{left:8px;bottom:calc(env(safe-area-inset-bottom,0px) + 150px)}
+.arpv.mini.c-tr{right:8px;top:calc(env(safe-area-inset-top,0px) + 72px)}
+.arpv.mini.c-tl{left:8px;top:calc(env(safe-area-inset-top,0px) + 72px)}
+.arpv.mini.dock-l{left:0;transform:translateX(calc(-100% + 30px))}
+.arpv.mini.dock-r{right:0;transform:translateX(calc(100% - 30px))}
+.arpv.mini .arpc{pointer-events:auto;width:max-content;max-width:none;padding:3px;border-radius:12px;gap:2px;box-shadow:0 4px 18px rgba(0,0,0,.5)}
 .arpv.mini .arpn,.arpv.mini .arpfoot,.arpv.mini .arpfull{display:none}
-.arpv.mini .arph{touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
-.arpv.mini .arpt{font-size:12px;padding-left:4px}
-.arpv.mini .arpx{width:28px;height:28px}
+.arpv.mini .arph{height:24px;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;padding-left:4px;gap:0}
+.arpv.mini .arpt{font:600 11px/1 var(--sans);margin-right:2px}
+.arpv.mini .arpx{width:24px;height:24px}
+.arpv.mini .arpx svg{width:14px;height:14px}
 .arpv.mini .arpx[hidden]{display:none}
-.arpv.mini .arpf{margin:0 auto;width:auto}
-.arpv.mini .arpf{border-radius:10px}
+.arpv.mini .arpc.nt .arpt{display:none}
+.arpv.mini .arpc.nt .arph{justify-content:flex-end;padding-left:0}
+.arpv.mini .arpf{border-radius:9px;width:auto}
+.arprs{display:none;position:absolute;bottom:2px;width:22px;height:22px;touch-action:none;z-index:2;opacity:.9}
+.arpv.mini .arprs{display:block}
+.arpv.mini.c-tl .arprs,.arpv.mini.c-bl .arprs{right:2px;cursor:nwse-resize;background:linear-gradient(135deg,transparent 52%,rgba(255,255,255,.85) 52% 60%,transparent 60% 72%,rgba(255,255,255,.85) 72% 80%,transparent 80%);filter:drop-shadow(0 0 1px rgba(0,0,0,.8))}
+.arpv.mini.c-tr .arprs,.arpv.mini.c-br .arprs{left:2px;cursor:nesw-resize;background:linear-gradient(225deg,transparent 52%,rgba(255,255,255,.85) 52% 60%,transparent 60% 72%,rgba(255,255,255,.85) 72% 80%,transparent 80%);filter:drop-shadow(0 0 1px rgba(0,0,0,.8))}
+.arpv.mini.dock-l .arprs,.arpv.mini.dock-r .arprs,.arpv.mini.drag .arprs{display:none}
+.arpdk{display:none;position:absolute;inset:0;z-index:3;border-radius:12px;background:transparent;cursor:pointer}
+.arpv.mini.dock-l .arpdk,.arpv.mini.dock-r .arpdk{display:block}
+.arpdk::after{content:'';position:absolute;top:50%;width:9px;height:9px;border:solid #fff;border-width:0 2.5px 2.5px 0;filter:drop-shadow(0 0 2px rgba(0,0,0,.9))}
+.arpv.mini.dock-l .arpdk::after{right:11px;transform:translateY(-50%) rotate(-45deg)}
+.arpv.mini.dock-r .arpdk::after{left:11px;transform:translateY(-50%) rotate(135deg)}
 .arpfoot.one .arps{display:none}
 .arpx[hidden],.arps[hidden]{display:none}
 .artile{touch-action:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;cursor:grab}
@@ -9937,8 +9953,8 @@ function arInfo(u){
   return {p:p,sh:sh,host:host};
 }
 /* play a video / track inside the app: the platform's own embed player in a window, loaded only when the icon is tapped */
-Object.assign(TX.tr,{arPlayAll:'Görünenleri sırayla oynatın',arPlayMin:'Küçültün',arPlayExp:'Büyütün',arPlayPrev:'Önceki',arPlayNext:'Sonraki',arPlay:'Burada oynatın',arPlayOn:'{p} üzerinde açın',arPlayNote:'Oynatıcıyı {p} sağlar; açıkken kendi çerezlerini kullanabilir. Oynamazsa aşağıdan {p} üzerinde açın.'});
-Object.assign(TX.en,{arPlayAll:'Play the shown links in order',arPlayMin:'Minimise',arPlayExp:'Enlarge',arPlayPrev:'Previous',arPlayNext:'Next',arPlay:'Play here',arPlayOn:'Open on {p}',arPlayNote:'The player is provided by {p} and may use its own cookies while open. If it does not play, open it on {p} below.'});
+Object.assign(TX.tr,{arPlayShow:'Oynatıcıyı gösterin',arPlayGrow:'Boyutlandırmak için sürükleyin',arPlayAll:'Görünenleri sırayla oynatın',arPlayMin:'Küçültün',arPlayExp:'Büyütün',arPlayPrev:'Önceki',arPlayNext:'Sonraki',arPlay:'Burada oynatın',arPlayOn:'{p} üzerinde açın',arPlayNote:'Oynatıcıyı {p} sağlar; açıkken kendi çerezlerini kullanabilir. Oynamazsa aşağıdan {p} üzerinde açın.'});
+Object.assign(TX.en,{arPlayShow:'Show the player',arPlayGrow:'Drag to resize',arPlayAll:'Play the shown links in order',arPlayMin:'Minimise',arPlayExp:'Enlarge',arPlayPrev:'Previous',arPlayNext:'Next',arPlay:'Play here',arPlayOn:'Open on {p}',arPlayNote:'The player is provided by {p} and may use its own cookies while open. If it does not play, open it on {p} below.'});
 function arEmbed(u){
   var a;try{a=new URL(u)}catch(e){return null}
   if(!/^https?:$/.test(a.protocol))return null;
@@ -9967,7 +9983,9 @@ function arEmbed(u){
   return null;
 }
 /* the player: one window that can be shrunk to a corner (the notebook stays usable) and can run through a list of links */
-var PLY=null,plCorner='br';
+var PLY=null,plCorner='br',plPref='mini',plMW={h:240,v:140,t:200,s:280};
+try{var plj=JSON.parse(localStorage.getItem('defter.pp')||'null');if(plj){if(plj.m==='full'||plj.m==='mini')plPref=plj.m;if(plj.w)['h','v','t','s'].forEach(function(k){if(typeof plj.w[k]==='number')plMW[k]=Math.max(110,Math.min(700,plj.w[k]))});if(/^[tb][lr]$/.test(plj.c||''))plCorner=plj.c}}catch(e){}
+function plSave(){try{localStorage.setItem('defter.pp',JSON.stringify({m:plPref,w:plMW,c:plCorner}))}catch(e){}}
 var PL_I={
   prev:'<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M6 5h2v14H6zM19 5.5v13L9.5 12z"/></svg>',
   next:'<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M16 5h2v14h-2zM5 5.5v13L14.5 12z"/></svg>',
@@ -9976,9 +9994,11 @@ var PL_I={
   all:'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9M4 12h6M4 17h6"/><path d="M15 10.5v7l5.5-3.5z" fill="currentColor"/></svg>'
 };
 function arPlayer(emb,title,url){arPlayerOpen([{emb:emb,title:title,url:url}],0)}
+function plTitle(it){return (it.n&&it.n.ti)||it.title}
+function plKind(emb){return emb.r==='16/9'?'h':emb.r==='9/16'?'v':emb.name==='Spotify'?'s':'t'}
 function arPlayerOpen(q,i){
   if(!q||!q.length)return;
-  if(PLY){PLY.q=q;PLY.i=i||0;plLoad();plFull();return}
+  if(PLY){PLY.q=q;PLY.i=i||0;plLoad();return}/* a player is already running: it keeps its mode and just changes the item */
   var P=PLY={q:q,i:i||0,mini:false,prevFocus:document.activeElement,ended:false,ytOk:false,ytT:0};
   var ov=P.ov=h('div',{class:'bkask arpv',role:'dialog','aria-modal':'true'});
   P.box=h('div',{class:'arpf'});
@@ -9986,8 +10006,8 @@ function arPlayerOpen(q,i){
   P.title=h('div',{class:'arpt'});
   P.bPrevM=ib('arpx arpm',T.arPlayPrev,PL_I.prev,function(){plStep(-1)});
   P.bNextM=ib('arpx arpm',T.arPlayNext,PL_I.next,function(){plStep(1)});
-  P.bMin=ib('arpx arpfull',T.arPlayMin,PL_I.min,plMini);
-  P.bExp=ib('arpx arpm',T.arPlayExp,PL_I.exp,plFull);
+  P.bMin=ib('arpx arpfull',T.arPlayMin,PL_I.min,function(){plPref='mini';plSave();plMini()});
+  P.bExp=ib('arpx arpm',T.arPlayExp,PL_I.exp,function(){plPref='full';plSave();plFull()});
   P.bX=h('button',{class:'arpx',type:'button','aria-label':T.close,title:T.close,text:'\u00d7',onclick:plClose});
   P.head=h('div',{class:'arph'},[P.title,P.bPrevM,P.bNextM,P.bMin,P.bExp,P.bX]);
   P.note=h('p',{class:'arpn'});
@@ -9995,24 +10015,26 @@ function arPlayerOpen(q,i){
   P.bNext=ib('sbtn arps',T.arPlayNext,PL_I.next,function(){plStep(1)});
   P.open=h('a',{class:'sbtn arpo',target:'_blank',rel:'noopener noreferrer'});
   P.foot=h('div',{class:'arpfoot'},[P.bPrev,P.open,P.bNext]);
-  P.card=h('div',{class:'arpc'},[P.head,P.box,P.note,P.foot]);
+  P.grip=h('div',{class:'arprs',title:T.arPlayGrow,'aria-hidden':'true'});
+  P.dk=h('button',{class:'arpdk',type:'button','aria-label':T.arPlayShow,title:T.arPlayShow,onclick:plUndock});
+  P.card=h('div',{class:'arpc'},[P.head,P.box,P.note,P.foot,P.grip,P.dk]);
   ov.appendChild(P.card);
   ov._close=plMini;/* back button / dismiss = shrink, the video keeps going */
-  ov.addEventListener('click',function(e){if(e.target===ov)plMini()});
-  P.key=function(e){if(e.key==='Escape'){e.stopPropagation();e.preventDefault();plMini()}};
-  document.addEventListener('keydown',P.key,true);
+  ov.addEventListener('click',function(e){if(e.target===ov&&!P.mini){plPref='mini';plSave();plMini()}});
+  P.key=function(e){if(e.key==='Escape'){e.stopPropagation();e.preventDefault();plPref='mini';plSave();plMini()}};
   window.addEventListener('message',plMsg);
-  plDrag(P.head);
+  plDrag(P.head);plResize(P.grip);
   plLoad();
-  document.body.appendChild(ov);P.bX.focus({preventScroll:true});
+  document.body.appendChild(ov);
+  if(plPref==='mini')plMini();else{document.addEventListener('keydown',P.key,true);P.bX.focus({preventScroll:true})}
 }
 function plLoad(){
-  var P=PLY,it=P.q[P.i],emb=it.emb,n=P.q.length;
+  var P=PLY,it=P.q[P.i],emb=it.emb,n=P.q.length,ttl=plTitle(it);
   P.cur=it;P.ended=false;P.ytOk=false;clearInterval(P.ytT);
   var src=emb.src;
   if(emb.name==='YouTube'&&n>1)src+=(src.indexOf('?')<0?'?':'&')+'enablejsapi=1&origin='+encodeURIComponent(location.origin);
   /* a new frame each time: changing the address of a frame would add an entry to the back button's history */
-  var fr=h('iframe',{class:'arpif',title:it.title});
+  var fr=h('iframe',{class:'arpif',title:ttl});
   fr.setAttribute('allow','autoplay; encrypted-media; fullscreen; picture-in-picture; clipboard-write');
   fr.setAttribute('allowfullscreen','');
   fr.setAttribute('referrerpolicy','strict-origin-when-cross-origin');
@@ -10024,8 +10046,8 @@ function plLoad(){
     hello();P.ytT=setInterval(hello,500);
   });
   P.box.textContent='';P.box.appendChild(fr);P.fr=fr;
-  P.ov.setAttribute('aria-label',it.title);
-  P.title.textContent=(n>1?(P.i+1)+'/'+n+' \u00b7 ':'')+it.title;
+  P.ov.setAttribute('aria-label',ttl);
+  P.title.textContent=(n>1?(P.i+1)+'/'+n+' \u00b7 ':'')+ttl;P.title.title=ttl;
   P.note.textContent=T.arPlayNote.replace(/\{p\}/g,emb.name);
   P.open.href=it.url;P.open.textContent=T.arPlayOn.replace(/\{p\}/g,emb.name);
   var multi=n>1;
@@ -10034,18 +10056,22 @@ function plLoad(){
   P.foot.classList.toggle('one',!multi);
   plSize();
 }
+function plDims(emb){
+  var k=plKind(emb),w=Math.max(110,Math.min(plMW[k],innerWidth-12)),hh=k==='h'?w*9/16:k==='v'?w*16/9:k==='s'?152:w*1.78,room=innerHeight-90;
+  if(hh>room&&k!=='s'){w=Math.max(110,w*room/hh);hh=room}
+  return {w:Math.round(w),h:Math.round(hh),k:k};
+}
 function plSize(){
   var P=PLY,emb=P.cur.emb,card=P.card,box=P.box;
   box.style.aspectRatio='';box.style.height='';box.style.width='';
   if(P.mini){
-    card.style.width='';
-    if(emb.r==='16/9'){box.style.width='224px';box.style.aspectRatio='16/9'}
-    else if(emb.r==='9/16'){box.style.width='126px';box.style.aspectRatio='9/16'}
-    else if(emb.name==='Spotify'){box.style.width='260px';box.style.height='152px'}
-    else{box.style.width='168px';box.style.height='300px'}
+    var d=plDims(emb);
+    card.style.width=(d.w+6)+'px';box.style.width=d.w+'px';box.style.height=d.h+'px';
+    card.classList.toggle('nt',d.w<170);
   }else{
     card.style.width='calc('+emb.w+' + 24px)';
     if(emb.r)box.style.aspectRatio=emb.r;else box.style.height=emb.h;
+    card.classList.remove('nt');
   }
 }
 function plStep(d){
@@ -10059,16 +10085,14 @@ function plMini(){
   P.ov.classList.remove('bkask');P.ov.classList.add('mini','c-'+plCorner);
   P.ov.removeAttribute('aria-modal');
   plSize();
-  if(P.prevFocus&&P.prevFocus.blur)try{if(document.activeElement===P.bX||P.ov.contains(document.activeElement))document.activeElement.blur()}catch(e){}
+  try{if(P.ov.contains(document.activeElement))document.activeElement.blur()}catch(e){}
 }
 function plFull(){
-  var P=PLY;if(!P)return;
-  if(P.mini){
-    P.mini=false;P.ov.classList.remove('mini','c-tl','c-tr','c-bl','c-br');P.ov.classList.add('bkask');
-    P.ov.setAttribute('aria-modal','true');
-    ['left','top','right','bottom'].forEach(function(k){P.ov.style[k]=''});
-    document.addEventListener('keydown',P.key,true);
-  }
+  var P=PLY;if(!P||!P.mini)return;
+  P.mini=false;P.ov.classList.remove('mini','dock-l','dock-r','c-tl','c-tr','c-bl','c-br');P.ov.classList.add('bkask');
+  P.ov.setAttribute('aria-modal','true');
+  ['left','top','right','bottom'].forEach(function(k){P.ov.style[k]=''});
+  document.addEventListener('keydown',P.key,true);
   plSize();
 }
 function plClose(){
@@ -10093,7 +10117,16 @@ function plMsg(e){
   }
   if(end&&!P.ended){P.ended=true;if(P.i<P.q.length-1)plStep(1)}
 }
-/* the small window can be dragged by its title bar and settles in the nearest corner */
+/* the small window: drag it by its bar; let go near a corner and it settles there; push it past the left or right edge and it tucks away with a small tab showing (the video keeps playing); tap the tab to bring it back */
+var PL_TAB=30;
+function plUndock(){
+  var P=PLY;if(!P||!P.mini)return;
+  var b=P.ov.getBoundingClientRect();
+  P.ov.classList.remove('dock-l','dock-r');
+  plCorner=(b.top+b.height/2<innerHeight/2?'t':'b')+(P.dockSide==='l'?'l':'r');
+  P.ov.classList.add('c-'+plCorner);['left','top','right','bottom'].forEach(function(k){P.ov.style[k]=''});
+  P.dockSide='';plSave();
+}
 function plDrag(bar){
   bar.addEventListener('pointerdown',function(e){
     var P=PLY;if(!P||!P.mini||e.button>0||(e.target.closest&&e.target.closest('button,a')))return;
@@ -10101,21 +10134,47 @@ function plDrag(bar){
     try{bar.setPointerCapture(e.pointerId)}catch(x){}
     function mv(ev){
       moved=true;
-      ov.style.left=Math.max(4,Math.min(innerWidth-r.width-4,ev.clientX-dx))+'px';
+      ov.classList.remove('dock-l','dock-r','c-tl','c-tr','c-bl','c-br');ov.classList.add('drag');
+      ov.style.left=Math.max(PL_TAB-r.width,Math.min(innerWidth-PL_TAB,ev.clientX-dx))+'px';
       ov.style.top=Math.max(4,Math.min(innerHeight-r.height-4,ev.clientY-dy))+'px';
       ov.style.right='auto';ov.style.bottom='auto';
     }
-    function up(ev){
+    function up(){
       bar.removeEventListener('pointermove',mv);bar.removeEventListener('pointerup',up);bar.removeEventListener('pointercancel',up);
       try{bar.releasePointerCapture(e.pointerId)}catch(x){}
       if(!moved)return;
+      ov.classList.remove('drag');
       var b=ov.getBoundingClientRect(),cx=b.left+b.width/2,cy=b.top+b.height/2;
-      ov.classList.remove('c-tl','c-tr','c-bl','c-br');
+      if(b.left<-b.width*0.3||b.right>innerWidth+b.width*0.3){
+        P.dockSide=b.left<0?'l':'r';
+        ov.classList.add(P.dockSide==='l'?'dock-l':'dock-r');
+        ov.style.left='';ov.style.right='';ov.style.bottom='auto';ov.style.top=Math.round(b.top)+'px';
+        return;
+      }
       plCorner=(cy<innerHeight/2?'t':'b')+(cx<innerWidth/2?'l':'r');
       ov.classList.add('c-'+plCorner);
-      ['left','top','right','bottom'].forEach(function(k){ov.style[k]=''});
+      ['left','top','right','bottom'].forEach(function(k){ov.style[k]=''});plSave();
     }
     bar.addEventListener('pointermove',mv);bar.addEventListener('pointerup',up);bar.addEventListener('pointercancel',up);
+  });
+}
+/* resize: the grip sits on the corner away from the screen edge; dragging it changes the width and the height follows; the size is remembered per kind of video */
+function plResize(grip){
+  grip.addEventListener('pointerdown',function(e){
+    var P=PLY;if(!P||!P.mini||e.button>0)return;
+    e.preventDefault();e.stopPropagation();
+    var emb=P.cur.emb,k=plKind(emb),x0=e.clientX,w0=plDims(emb).w,dir=/l$/.test(plCorner)?1:-1;
+    try{grip.setPointerCapture(e.pointerId)}catch(x){}
+    function mv(ev){
+      plMW[k]=Math.max(110,Math.min(innerWidth-12,700,Math.round(w0+dir*(ev.clientX-x0))));
+      plSize();
+    }
+    function up(){
+      grip.removeEventListener('pointermove',mv);grip.removeEventListener('pointerup',up);grip.removeEventListener('pointercancel',up);
+      try{grip.releasePointerCapture(e.pointerId)}catch(x){}
+      plSave();
+    }
+    grip.addEventListener('pointermove',mv);grip.addEventListener('pointerup',up);grip.addEventListener('pointercancel',up);
   });
 }
 function arPN(p){return p==='mu'?T.arPlMu:p==='web'?T.arPlWeb:AR_P[p].n}
@@ -10390,15 +10449,15 @@ function arView(cur,list,topRow){
     if(st.hw&&n.w)return false;
     return true;
   });
+  /* what is shown and can be played, in order: a tap on any icon plays from there and the player can step through the rest */
+  var pq=[];shown.forEach(function(n){var u=arUrl(n),em=u?arEmbed(u):null;if(em)pq.push({id:n.id,n:n,url:u,emb:em,title:n.ti||inf[n.id].host||(n.text||'').split('\n')[0]||u})});
   if(topRow){
-    /* play everything that is shown, in order, in the player */
-    var pq=[];shown.forEach(function(n){var u=arUrl(n),em=u?arEmbed(u):null;if(em)pq.push({url:u,emb:em,title:n.ti||inf[n.id].host||(n.text||'').split('\n')[0]||u})});
     if(pq.length>1)topRow.insertBefore(h('button',{type:'button',class:'ntrash arplall','aria-label':T.arPlayAll+' ('+pq.length+')',title:T.arPlayAll+' ('+pq.length+')',html:PL_I.all,onclick:function(){arPlayerOpen(pq,0)}}),topRow.lastChild);
     root.appendChild(topRow);/* paste field (and the bin) sit right above the first row */
   }
   if(!shown.length)root.appendChild(h('p',{class:'pjempty',text:all.length?T.arEmptyF:T.arEmpty}));
   var rows=h('div',{class:'arlist'+(lay==='list'?'':' '+lay)});
-  shown.forEach(function(n){rows.appendChild(arRow(cur,n,inf[n.id]))});
+  shown.forEach(function(n){rows.appendChild(arRow(cur,n,inf[n.id],pq))});
   root.appendChild(rows);
   arAutoTitles(cur,all);
   return root;
@@ -10469,7 +10528,7 @@ function arCollapse(row,done){
   w.classList.remove('done');void w.offsetHeight;w.classList.remove('in');
   setTimeout(done,230);
 }
-function arRow(cur,n,f){
+function arRow(cur,n,f,pq){
   var st=arS(cur.id),url=arUrl(n),gs=cur.gs||[];
   var g=n.g?gs.filter(function(q){return q.id===n.g})[0]:null;
   var first=(n.text||'').split('\n')[0];
@@ -10492,7 +10551,11 @@ function arRow(cur,n,f){
   if(emb){/* the icon plays it in a window; the name still opens the site */
     tile.classList.add('pl');tile.appendChild(h('span',{class:'arplb','aria-hidden':'true'}));
     tile.setAttribute('aria-label',T.arPlay+' · '+title);tile.title=T.arPlay;
-    tile.addEventListener('click',function(e){if(e.defaultPrevented)return;e.preventDefault();arPlayer(emb,title,url)});
+    tile.addEventListener('click',function(e){
+      if(e.defaultPrevented)return;e.preventDefault();
+      var qi=-1;(pq||[]).forEach(function(x,k){if(x.id===n.id)qi=k});
+      if(qi>=0)arPlayerOpen(pq,qi);else arPlayer(emb,title,url);
+    });
   }
   var chk=h('button',{type:'button',class:'archk','aria-pressed':String(!!n.w),'aria-label':T.arSeenL,title:n.w?T.arSeenUnset:T.arSeenSet,html:arCkSvg(!!n.w),onclick:function(){
     if(n.w)delete n.w;else n.w=1;queueSave();nbRedrawKeep();
@@ -14162,8 +14225,8 @@ function mkBodyNode(t){
   var box=h('div',{class:'mkb'}),lines=String(t||'').split('\n'),i=0,q=/^> ?/;
   while(i<lines.length){
     var r=[];
-    if(q.test(lines[i])){while(i<lines.length&&q.test(lines[i])){r.push(lines[i].replace(q,''));i++}box.appendChild(h('blockquote',{class:'mkq',text:r.join('\n')}))}
-    else{while(i<lines.length&&!q.test(lines[i])){r.push(lines[i]);i++}box.appendChild(h('div',{class:'mkpl',text:r.join('\n')}))}
+    if(q.test(lines[i])){while(i<lines.length&&q.test(lines[i])){r.push(lines[i].replace(q,''));i++}var bq=h('blockquote',{class:'mkq'});linkifyInto(bq,r.join('\n'));box.appendChild(bq)}
+    else{while(i<lines.length&&!q.test(lines[i])){r.push(lines[i]);i++}var pl0=h('div',{class:'mkpl'});linkifyInto(pl0,r.join('\n'));box.appendChild(pl0)}
   }
   return box;
 }
@@ -15540,7 +15603,7 @@ var HELP_DEMO={
 var UPD={
 tr:[
 ['Son güncellemeler',[
-    ['Küçük pencere ve sıralı oynatma','Oynatıcıyı köşeye küçültüp defteri kullanmaya devam edebilirsiniz; sürükleyerek köşesini değiştirirsiniz. Link arşivindeki “sırayla oynat” düğmesi görünen linkleri art arda çalar (YouTube’da otomatik, diğerlerinde “sonraki” ile).'],
+    ['Yüzen oynatıcı','Video artık küçük, ince çerçeveli bir pencerede açılır: köşesinden boyutlandırır, sürükleyip köşeye ya da ekran kenarına saklarsınız (çalmaya devam eder). Önceki/sonraki ile listede gezebilir, “sırayla oynat” ile hepsini art arda çalabilirsiniz.'],
     ['Videoyu uygulamada oynatın','Link arşivinde YouTube, Instagram, TikTok ve Spotify linklerinin simgesine dokununca video ya da parça bir pencerede oynar. Oynatıcı yalnızca dokununca yüklenir; ada dokunmak yine siteyi açar.'],
     ['Link satırında dokunuş','Link arşivinde adın üzerine dokunmak linki açar; satırın boş yerine dokunmak ayrıntıları açar.'],
     ['İzlendi işareti','Link arşivinde “izledim” kutusu yerine göz simgesi var: açık göz izlendi, kapalı göz izlenmedi.'],
@@ -15621,7 +15684,7 @@ tr:[
 ],
 en:[
 ['Latest updates',[
-    ['Mini player and play in order','Shrink the player to a corner and keep using the notebook; drag it to another corner. The play-in-order button in the link archive plays the shown links one after another (automatic on YouTube, with “next” on the others).'],
+    ['Floating player','The video opens in a small window with a thin frame: resize it from the corner, drag it to a corner or tuck it behind the screen edge (it keeps playing). Step with previous/next, or use “play in order” to play the whole list.'],
     ['Play videos in the app','In the link archive, tapping the icon of a YouTube, Instagram, TikTok or Spotify link plays it in a window. The player loads only when you tap; tapping the name still opens the site.'],
     ['Tapping a link row','In the link archive, tapping the name opens the link; tapping the empty space of the row opens its details.'],
     ['Watched mark','In the link archive the “watched” box is now an eye: open eye means watched, closed eye means not watched.'],
