@@ -1412,13 +1412,32 @@ a.artt{display:block;text-decoration:none;-webkit-tap-highlight-color:transparen
 .arlist.card .artile.pl .arplb{right:6px;bottom:6px}
 .arpv{z-index:7100}
 .arpc{box-sizing:border-box;max-width:calc(100vw - 24px);padding:10px 12px 12px;border-radius:20px;background:var(--sheet);color:var(--ink);box-shadow:var(--lift);display:grid;gap:8px}
-.arph{display:flex;align-items:center;gap:8px;min-width:0}
-.arpt{flex:1;min-width:0;font:600 14px/1.3 var(--sans);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.arph{display:flex;align-items:center;gap:4px;min-width:0}
+.arpt{flex:1;min-width:0;font:600 14px/1.3 var(--sans);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-right:4px}
 .arpx{flex:none;width:32px;height:32px;display:grid;place-items:center;border-radius:50%;font:300 24px/1 var(--sans);color:var(--ink-soft);touch-action:manipulation}
+.arpx:disabled,.arps:disabled{opacity:.35}
 .arpf{border-radius:12px;overflow:hidden;background:#000;width:100%}
 .arpif{display:block;width:100%;height:100%;border:0}
 .arpn{margin:0;font:12px/1.4 var(--sans);color:var(--ink-faint)}
-.arpo{display:block;text-align:center;text-decoration:none}
+.arpfoot{display:flex;gap:8px;align-items:stretch}
+.arpo{flex:1;min-width:0;display:block;text-align:center;text-decoration:none}
+.arps{flex:none;width:46px;display:grid;place-items:center;padding:0}
+.arpv:not(.mini) .arpm{display:none}
+.arpv.mini{position:fixed;inset:auto;display:block;padding:0;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;pointer-events:none}
+.arpv.mini.c-br{right:10px;bottom:calc(env(safe-area-inset-bottom,0px) + 150px)}
+.arpv.mini.c-bl{left:10px;bottom:calc(env(safe-area-inset-bottom,0px) + 150px)}
+.arpv.mini.c-tr{right:10px;top:calc(env(safe-area-inset-top,0px) + 72px)}
+.arpv.mini.c-tl{left:10px;top:calc(env(safe-area-inset-top,0px) + 72px)}
+.arpv.mini .arpc{pointer-events:auto;min-width:176px;width:max-content;max-width:calc(100vw - 20px);padding:5px 6px 7px;border-radius:14px;gap:5px;box-shadow:0 8px 28px rgba(0,0,0,.45)}
+.arpv.mini .arpn,.arpv.mini .arpfoot,.arpv.mini .arpfull{display:none}
+.arpv.mini .arph{touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.arpv.mini .arpt{font-size:12px;padding-left:4px}
+.arpv.mini .arpx{width:28px;height:28px}
+.arpv.mini .arpx[hidden]{display:none}
+.arpv.mini .arpf{margin:0 auto;width:auto}
+.arpv.mini .arpf{border-radius:10px}
+.arpfoot.one .arps{display:none}
+.arpx[hidden],.arps[hidden]{display:none}
 .artile{touch-action:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;cursor:grab}
 .arlr.ndrag{opacity:.35}
 .arlist .arlr.nins-b{box-shadow:0 -2px 0 0 var(--blue)}.arlist .arlr.nins-a{box-shadow:0 2px 0 0 var(--blue)}
@@ -9918,8 +9937,8 @@ function arInfo(u){
   return {p:p,sh:sh,host:host};
 }
 /* play a video / track inside the app: the platform's own embed player in a window, loaded only when the icon is tapped */
-Object.assign(TX.tr,{arPlay:'Burada oynatın',arPlayOn:'{p} üzerinde açın',arPlayNote:'Oynatıcıyı {p} sağlar; açıkken kendi çerezlerini kullanabilir. Oynamazsa aşağıdan {p} üzerinde açın.'});
-Object.assign(TX.en,{arPlay:'Play here',arPlayOn:'Open on {p}',arPlayNote:'The player is provided by {p} and may use its own cookies while open. If it does not play, open it on {p} below.'});
+Object.assign(TX.tr,{arPlayAll:'Görünenleri sırayla oynatın',arPlayMin:'Küçültün',arPlayExp:'Büyütün',arPlayPrev:'Önceki',arPlayNext:'Sonraki',arPlay:'Burada oynatın',arPlayOn:'{p} üzerinde açın',arPlayNote:'Oynatıcıyı {p} sağlar; açıkken kendi çerezlerini kullanabilir. Oynamazsa aşağıdan {p} üzerinde açın.'});
+Object.assign(TX.en,{arPlayAll:'Play the shown links in order',arPlayMin:'Minimise',arPlayExp:'Enlarge',arPlayPrev:'Previous',arPlayNext:'Next',arPlay:'Play here',arPlayOn:'Open on {p}',arPlayNote:'The player is provided by {p} and may use its own cookies while open. If it does not play, open it on {p} below.'});
 function arEmbed(u){
   var a;try{a=new URL(u)}catch(e){return null}
   if(!/^https?:$/.test(a.protocol))return null;
@@ -9947,33 +9966,157 @@ function arEmbed(u){
     return {name:'Spotify',src:'https://open.spotify.com/embed/'+m[1]+'/'+m[2]+'?utm_source=generator',w:'min(92vw,440px)',h:(m[1]==='track'||m[1]==='episode')?'152px':'352px'};
   return null;
 }
-function arPlayer(emb,title,url){
-  if(document.querySelector('.arpv'))return;
-  var prev=document.activeElement;
-  var ov=h('div',{class:'bkask arpv',role:'dialog','aria-modal':'true','aria-label':title});
-  var fr=h('iframe',{class:'arpif',title:title,src:emb.src});
+/* the player: one window that can be shrunk to a corner (the notebook stays usable) and can run through a list of links */
+var PLY=null,plCorner='br';
+var PL_I={
+  prev:'<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M6 5h2v14H6zM19 5.5v13L9.5 12z"/></svg>',
+  next:'<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M16 5h2v14h-2zM5 5.5v13L14.5 12z"/></svg>',
+  min:'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>',
+  exp:'<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9V5h4M19 9V5h-4M5 15v4h4M19 15v4h-4"/></svg>',
+  all:'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9M4 12h6M4 17h6"/><path d="M15 10.5v7l5.5-3.5z" fill="currentColor"/></svg>'
+};
+function arPlayer(emb,title,url){arPlayerOpen([{emb:emb,title:title,url:url}],0)}
+function arPlayerOpen(q,i){
+  if(!q||!q.length)return;
+  if(PLY){PLY.q=q;PLY.i=i||0;plLoad();plFull();return}
+  var P=PLY={q:q,i:i||0,mini:false,prevFocus:document.activeElement,ended:false,ytOk:false,ytT:0};
+  var ov=P.ov=h('div',{class:'bkask arpv',role:'dialog','aria-modal':'true'});
+  P.box=h('div',{class:'arpf'});
+  function ib(cls,lab,html,fn){return h('button',{class:cls,type:'button','aria-label':lab,title:lab,html:html,onclick:fn})}
+  P.title=h('div',{class:'arpt'});
+  P.bPrevM=ib('arpx arpm',T.arPlayPrev,PL_I.prev,function(){plStep(-1)});
+  P.bNextM=ib('arpx arpm',T.arPlayNext,PL_I.next,function(){plStep(1)});
+  P.bMin=ib('arpx arpfull',T.arPlayMin,PL_I.min,plMini);
+  P.bExp=ib('arpx arpm',T.arPlayExp,PL_I.exp,plFull);
+  P.bX=h('button',{class:'arpx',type:'button','aria-label':T.close,title:T.close,text:'\u00d7',onclick:plClose});
+  P.head=h('div',{class:'arph'},[P.title,P.bPrevM,P.bNextM,P.bMin,P.bExp,P.bX]);
+  P.note=h('p',{class:'arpn'});
+  P.bPrev=ib('sbtn arps',T.arPlayPrev,PL_I.prev,function(){plStep(-1)});
+  P.bNext=ib('sbtn arps',T.arPlayNext,PL_I.next,function(){plStep(1)});
+  P.open=h('a',{class:'sbtn arpo',target:'_blank',rel:'noopener noreferrer'});
+  P.foot=h('div',{class:'arpfoot'},[P.bPrev,P.open,P.bNext]);
+  P.card=h('div',{class:'arpc'},[P.head,P.box,P.note,P.foot]);
+  ov.appendChild(P.card);
+  ov._close=plMini;/* back button / dismiss = shrink, the video keeps going */
+  ov.addEventListener('click',function(e){if(e.target===ov)plMini()});
+  P.key=function(e){if(e.key==='Escape'){e.stopPropagation();e.preventDefault();plMini()}};
+  document.addEventListener('keydown',P.key,true);
+  window.addEventListener('message',plMsg);
+  plDrag(P.head);
+  plLoad();
+  document.body.appendChild(ov);P.bX.focus({preventScroll:true});
+}
+function plLoad(){
+  var P=PLY,it=P.q[P.i],emb=it.emb,n=P.q.length;
+  P.cur=it;P.ended=false;P.ytOk=false;clearInterval(P.ytT);
+  var src=emb.src;
+  if(emb.name==='YouTube'&&n>1)src+=(src.indexOf('?')<0?'?':'&')+'enablejsapi=1&origin='+encodeURIComponent(location.origin);
+  /* a new frame each time: changing the address of a frame would add an entry to the back button's history */
+  var fr=h('iframe',{class:'arpif',title:it.title});
   fr.setAttribute('allow','autoplay; encrypted-media; fullscreen; picture-in-picture; clipboard-write');
   fr.setAttribute('allowfullscreen','');
   fr.setAttribute('referrerpolicy','strict-origin-when-cross-origin');
   fr.setAttribute('sandbox','allow-scripts allow-same-origin allow-presentation allow-popups allow-popups-to-escape-sandbox allow-forms');
-  var box=h('div',{class:'arpf',style:emb.r?'aspect-ratio:'+emb.r:'height:'+emb.h},[fr]);
-  function shut(){
-    document.removeEventListener('keydown',key,true);
-    try{fr.src='about:blank'}catch(e){}
-    ov.remove();
-    if(prev&&prev.focus&&document.body.contains(prev))try{prev.focus({preventScroll:true})}catch(e){}
+  fr.setAttribute('src',src);
+  if(emb.name==='YouTube'&&n>1)fr.addEventListener('load',function(){
+    var tries=0;clearInterval(P.ytT);
+    function hello(){try{fr.contentWindow.postMessage(JSON.stringify({event:'listening',id:1,channel:'widget'}),'https://www.youtube-nocookie.com')}catch(e){}if(P.ytOk||++tries>12)clearInterval(P.ytT)}
+    hello();P.ytT=setInterval(hello,500);
+  });
+  P.box.textContent='';P.box.appendChild(fr);P.fr=fr;
+  P.ov.setAttribute('aria-label',it.title);
+  P.title.textContent=(n>1?(P.i+1)+'/'+n+' \u00b7 ':'')+it.title;
+  P.note.textContent=T.arPlayNote.replace(/\{p\}/g,emb.name);
+  P.open.href=it.url;P.open.textContent=T.arPlayOn.replace(/\{p\}/g,emb.name);
+  var multi=n>1;
+  [P.bPrev,P.bNext,P.bPrevM,P.bNextM].forEach(function(b){b.hidden=!multi});
+  P.bPrev.disabled=P.bPrevM.disabled=P.i<=0;P.bNext.disabled=P.bNextM.disabled=P.i>=n-1;
+  P.foot.classList.toggle('one',!multi);
+  plSize();
+}
+function plSize(){
+  var P=PLY,emb=P.cur.emb,card=P.card,box=P.box;
+  box.style.aspectRatio='';box.style.height='';box.style.width='';
+  if(P.mini){
+    card.style.width='';
+    if(emb.r==='16/9'){box.style.width='224px';box.style.aspectRatio='16/9'}
+    else if(emb.r==='9/16'){box.style.width='126px';box.style.aspectRatio='9/16'}
+    else if(emb.name==='Spotify'){box.style.width='260px';box.style.height='152px'}
+    else{box.style.width='168px';box.style.height='300px'}
+  }else{
+    card.style.width='calc('+emb.w+' + 24px)';
+    if(emb.r)box.style.aspectRatio=emb.r;else box.style.height=emb.h;
   }
-  function key(e){if(e.key==='Escape'){e.stopPropagation();e.preventDefault();shut()}}
-  ov._close=shut;
-  document.addEventListener('keydown',key,true);
-  var xb=h('button',{class:'arpx',type:'button','aria-label':T.close,title:T.close,text:'\u00d7',onclick:shut});
-  var op=h('a',{class:'sbtn arpo',href:url,target:'_blank',rel:'noopener noreferrer',text:T.arPlayOn.replace(/\{p\}/g,emb.name)});
-  var card=h('div',{class:'arpc',style:'width:calc('+emb.w+' + 24px)'},[
-    h('div',{class:'arph'},[h('div',{class:'arpt',text:title}),xb]),box,
-    h('p',{class:'arpn',text:T.arPlayNote.replace(/\{p\}/g,emb.name)}),op]);
-  ov.appendChild(card);
-  ov.addEventListener('click',function(e){if(e.target===ov)shut()});
-  document.body.appendChild(ov);xb.focus({preventScroll:true});
+}
+function plStep(d){
+  var P=PLY;if(!P)return;
+  var k=P.i+d;if(k<0||k>=P.q.length)return;
+  P.i=k;plLoad();
+}
+function plMini(){
+  var P=PLY;if(!P||P.mini)return;
+  P.mini=true;document.removeEventListener('keydown',P.key,true);
+  P.ov.classList.remove('bkask');P.ov.classList.add('mini','c-'+plCorner);
+  P.ov.removeAttribute('aria-modal');
+  plSize();
+  if(P.prevFocus&&P.prevFocus.blur)try{if(document.activeElement===P.bX||P.ov.contains(document.activeElement))document.activeElement.blur()}catch(e){}
+}
+function plFull(){
+  var P=PLY;if(!P)return;
+  if(P.mini){
+    P.mini=false;P.ov.classList.remove('mini','c-tl','c-tr','c-bl','c-br');P.ov.classList.add('bkask');
+    P.ov.setAttribute('aria-modal','true');
+    ['left','top','right','bottom'].forEach(function(k){P.ov.style[k]=''});
+    document.addEventListener('keydown',P.key,true);
+  }
+  plSize();
+}
+function plClose(){
+  var P=PLY;if(!P)return;
+  PLY=null;clearInterval(P.ytT);
+  document.removeEventListener('keydown',P.key,true);window.removeEventListener('message',plMsg);
+  P.ov.remove();/* removing the frame ends the sound */
+  if(!P.mini&&P.prevFocus&&P.prevFocus.focus&&document.body.contains(P.prevFocus))try{P.prevFocus.focus({preventScroll:true})}catch(e){}
+}
+/* end of a video: YouTube tells the page through messages (no script of theirs is loaded); Spotify's embed reports playback the same way, best effort. Instagram and TikTok say nothing: use "next" there. */
+function plMsg(e){
+  var P=PLY;if(!P||!P.fr||e.source!==P.fr.contentWindow)return;
+  var d=e.data;if(typeof d==='string'){try{d=JSON.parse(d)}catch(x){return}}
+  if(!d||typeof d!=='object')return;
+  var end=false;
+  if(/(^|\.)youtube(-nocookie)?\.com$/.test(String(e.origin).replace(/^https?:\/\//,''))){
+    P.ytOk=true;
+    var st=d.event==='onStateChange'?d.info:(d.event==='infoDelivery'&&d.info&&typeof d.info.playerState==='number'?d.info.playerState:null);
+    end=st===0;
+  }else if(e.origin==='https://open.spotify.com'&&d.type==='playback_update'&&d.payload){
+    var pl=d.payload;end=pl.duration>0&&pl.isPaused&&!pl.isBuffering&&pl.position>=pl.duration-1200;
+  }
+  if(end&&!P.ended){P.ended=true;if(P.i<P.q.length-1)plStep(1)}
+}
+/* the small window can be dragged by its title bar and settles in the nearest corner */
+function plDrag(bar){
+  bar.addEventListener('pointerdown',function(e){
+    var P=PLY;if(!P||!P.mini||e.button>0||(e.target.closest&&e.target.closest('button,a')))return;
+    var ov=P.ov,r=ov.getBoundingClientRect(),dx=e.clientX-r.left,dy=e.clientY-r.top,moved=false;
+    try{bar.setPointerCapture(e.pointerId)}catch(x){}
+    function mv(ev){
+      moved=true;
+      ov.style.left=Math.max(4,Math.min(innerWidth-r.width-4,ev.clientX-dx))+'px';
+      ov.style.top=Math.max(4,Math.min(innerHeight-r.height-4,ev.clientY-dy))+'px';
+      ov.style.right='auto';ov.style.bottom='auto';
+    }
+    function up(ev){
+      bar.removeEventListener('pointermove',mv);bar.removeEventListener('pointerup',up);bar.removeEventListener('pointercancel',up);
+      try{bar.releasePointerCapture(e.pointerId)}catch(x){}
+      if(!moved)return;
+      var b=ov.getBoundingClientRect(),cx=b.left+b.width/2,cy=b.top+b.height/2;
+      ov.classList.remove('c-tl','c-tr','c-bl','c-br');
+      plCorner=(cy<innerHeight/2?'t':'b')+(cx<innerWidth/2?'l':'r');
+      ov.classList.add('c-'+plCorner);
+      ['left','top','right','bottom'].forEach(function(k){ov.style[k]=''});
+    }
+    bar.addEventListener('pointermove',mv);bar.addEventListener('pointerup',up);bar.addEventListener('pointercancel',up);
+  });
 }
 function arPN(p){return p==='mu'?T.arPlMu:p==='web'?T.arPlWeb:AR_P[p].n}
 function arUrl(n){var u=urlsIn(n.text||'')[0];return u?u.href:''}
@@ -10247,7 +10390,12 @@ function arView(cur,list,topRow){
     if(st.hw&&n.w)return false;
     return true;
   });
-  if(topRow)root.appendChild(topRow);/* paste field (and the bin) sit right above the first row */
+  if(topRow){
+    /* play everything that is shown, in order, in the player */
+    var pq=[];shown.forEach(function(n){var u=arUrl(n),em=u?arEmbed(u):null;if(em)pq.push({url:u,emb:em,title:n.ti||inf[n.id].host||(n.text||'').split('\n')[0]||u})});
+    if(pq.length>1)topRow.insertBefore(h('button',{type:'button',class:'ntrash arplall','aria-label':T.arPlayAll+' ('+pq.length+')',title:T.arPlayAll+' ('+pq.length+')',html:PL_I.all,onclick:function(){arPlayerOpen(pq,0)}}),topRow.lastChild);
+    root.appendChild(topRow);/* paste field (and the bin) sit right above the first row */
+  }
   if(!shown.length)root.appendChild(h('p',{class:'pjempty',text:all.length?T.arEmptyF:T.arEmpty}));
   var rows=h('div',{class:'arlist'+(lay==='list'?'':' '+lay)});
   shown.forEach(function(n){rows.appendChild(arRow(cur,n,inf[n.id]))});
@@ -15392,6 +15540,7 @@ var HELP_DEMO={
 var UPD={
 tr:[
 ['Son güncellemeler',[
+    ['Küçük pencere ve sıralı oynatma','Oynatıcıyı köşeye küçültüp defteri kullanmaya devam edebilirsiniz; sürükleyerek köşesini değiştirirsiniz. Link arşivindeki “sırayla oynat” düğmesi görünen linkleri art arda çalar (YouTube’da otomatik, diğerlerinde “sonraki” ile).'],
     ['Videoyu uygulamada oynatın','Link arşivinde YouTube, Instagram, TikTok ve Spotify linklerinin simgesine dokununca video ya da parça bir pencerede oynar. Oynatıcı yalnızca dokununca yüklenir; ada dokunmak yine siteyi açar.'],
     ['Link satırında dokunuş','Link arşivinde adın üzerine dokunmak linki açar; satırın boş yerine dokunmak ayrıntıları açar.'],
     ['İzlendi işareti','Link arşivinde “izledim” kutusu yerine göz simgesi var: açık göz izlendi, kapalı göz izlenmedi.'],
@@ -15472,6 +15621,7 @@ tr:[
 ],
 en:[
 ['Latest updates',[
+    ['Mini player and play in order','Shrink the player to a corner and keep using the notebook; drag it to another corner. The play-in-order button in the link archive plays the shown links one after another (automatic on YouTube, with “next” on the others).'],
     ['Play videos in the app','In the link archive, tapping the icon of a YouTube, Instagram, TikTok or Spotify link plays it in a window. The player loads only when you tap; tapping the name still opens the site.'],
     ['Tapping a link row','In the link archive, tapping the name opens the link; tapping the empty space of the row opens its details.'],
     ['Watched mark','In the link archive the “watched” box is now an eye: open eye means watched, closed eye means not watched.'],
@@ -15580,7 +15730,7 @@ function openInstall(back){
   p.appendChild(ol);
   showSheet(p,true);
 }
-var UPD_IC=[['play','arch','srch','arch','mk','sy','set','arch','tbr','tbr','tbr','pj','nbd','nbd','set','jr','jr','set','arch','set','add','sy','pin','nbd','upd','nbd','tbr','cal','pin','ent','arch','pjd','play','rep','tbr','rtn','rtn','jr','srch','lock','cal','play','upd','set','pjd','pjd','set','cal','cal','lock','nbd','add','nbd','cld','cal','arch','sy','sy','ent','arch','set','add','rep','pin','rep','rm','rm','bub','rpn','tbl','upd'],['rep','arch','img','nbd','set','trash',null]];
+var UPD_IC=[['play','play','arch','srch','arch','mk','sy','set','arch','tbr','tbr','tbr','pj','nbd','nbd','set','jr','jr','set','arch','set','add','sy','pin','nbd','upd','nbd','tbr','cal','pin','ent','arch','pjd','play','rep','tbr','rtn','rtn','jr','srch','lock','cal','play','upd','set','pjd','pjd','set','cal','cal','lock','nbd','add','nbd','cld','cal','arch','sy','sy','ent','arch','set','add','rep','pin','rep','rm','rm','bub','rpn','tbl','upd'],['rep','arch','img','nbd','set','trash',null]];
 function upIc(k){
   var G=function(d){return '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+d+'</svg>'};
   return {tbr:'<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="9.5" width="18" height="5" rx="2.5"/><path d="M6.5 12h5"/></svg>',rtn:RT_I,add:'<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M12 8v6M9 11h6"/></svg>',pin:NOTE,sy:SYNC_I,dec:DEC_I,ent:ENT_I,rm:ALARM_I,bub:ALARM_I,rpn:REP_I,rep:REP_I,arch:ARCH_I,img:IMG_I,nbd:NB_I,trash:TRASH_I,cal:CAL_I,cld:wxIcon('part',20),
@@ -17412,7 +17562,7 @@ document.addEventListener('click',function(e){
     if(nbMode==='notes'&&nbTab==='trash')return false;
     if(nbMode==='notes'&&nbHome==='tabs'&&nbModal)return false;/* an open category has its own swipe between categories */
     var tg=e.target;
-    if(!tg.closest||tg.closest('.nbrow,.nbtabs,#tabs,#toast,select,.imgs,.tbwrap,.ntbl,.nmenu,.pop,.argr,.arpgs,.arsts'))return false;
+    if(!tg.closest||tg.closest('.nbrow,.nbtabs,#tabs,#toast,select,.imgs,.tbwrap,.ntbl,.nmenu,.pop,.argr,.arpgs,.arsts,.arpv'))return false;
     /* a row that scrolls sideways by itself (group chips, filter tabs, picture strips) keeps its own swipe */
     for(var q=tg;q&&q.nodeType===1&&q.id!=='page';q=q.parentElement){if(q.scrollWidth>q.clientWidth+2){var ox=getComputedStyle(q).overflowX;if(ox==='auto'||ox==='scroll')return false}}
     /* a line that is not being edited does not block the swipe (most of the page is lines); the line being edited keeps its own touches */
@@ -17557,7 +17707,7 @@ function pjNavList(){var pl=S.projects.filter(function(x){return !x.n&&!x.ar});r
   function ready(e){
     if(sheet.hidden||!sheetPj||typeof drag!=='undefined'&&drag||document.body.classList.contains('prhold')||document.body.classList.contains('dragging-now')||document.body.classList.contains('nbdragging'))return false;
     var tg=e.target;
-    if(!tg.closest||tg.closest('select,.tbwrap,.pop,.dpick,.stabs,.mvrow,.selbar,.lkp,pre,code'))return false;
+    if(!tg.closest||tg.closest('select,.tbwrap,.pop,.dpick,.stabs,.mvrow,.selbar,.lkp,pre,code,.arpv'))return false;
     var ae=document.activeElement;if(ae&&ae!==document.body&&sheet.contains(ae)&&/^(INPUT|TEXTAREA)$/.test(ae.tagName||'')||ae&&ae.isContentEditable&&sheet.contains(ae))return false;/* while a field is being edited (keyboard open) the page does not swipe; a resting field lets it */
     var im=tg.closest('.imgs');if(im&&im.scrollWidth>im.clientWidth+2)return false;/* a scrolling picture strip keeps its own swipe */
     return !!pos();
