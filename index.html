@@ -1860,7 +1860,7 @@ body.nbdragging .argr .arcp.over{box-shadow:inset 0 0 0 2px var(--blue)}
 #pbody.slR,.nbbody.slR,.pjnbbody.slR,.pjovbox>.slR,.nbhome.slR{animation:slR .26s cubic-bezier(.2,.7,.2,1)}
 #pbody.slL,.nbbody.slL,.pjnbbody.slL,.pjovbox>.slL,.nbhome.slL{animation:slL .26s cubic-bezier(.2,.7,.2,1)}
 @media (prefers-reduced-motion:reduce){#pbody.slR,#pbody.slL,.nbbody.slR,.nbbody.slL,.pjnbbody.slR,.pjnbbody.slL,.pjovbox>.slR,.pjovbox>.slL,.nbhome.slR,.nbhome.slL{animation:none}}
-html{overscroll-behavior-x:none;scrollbar-gutter:stable;scrollbar-color:var(--rule-strong) var(--paper);background-color:var(--paper)}
+html{overscroll-behavior-x:none;scrollbar-gutter:stable;background-color:var(--paper)}
 /* on touch screens the page's own scrollbar is never drawn: a scrollbar that comes and goes (or leaves a blank strip) used to push every line sideways when a section was opened or closed */
 @media (pointer:coarse),(hover:none){html{scrollbar-width:none;scrollbar-gutter:auto}html::-webkit-scrollbar{display:none;width:0;height:0}}
 .pclip{margin:0 -16px;padding:0 16px;overflow-x:clip}
@@ -17309,7 +17309,9 @@ document.addEventListener('click',function(e){
     if(nbMode==='notes'&&nbTab==='trash')return false;
     if(nbMode==='notes'&&nbHome==='tabs'&&nbModal)return false;/* an open category has its own swipe between categories */
     var tg=e.target;
-    if(!tg.closest||tg.closest('.nbrow,.nbtabs,#tabs,#toast,select,.imgs,.tbwrap,.ntbl,.nmenu,.pop'))return false;
+    if(!tg.closest||tg.closest('.nbrow,.nbtabs,#tabs,#toast,select,.imgs,.tbwrap,.ntbl,.nmenu,.pop,.argr,.arpgs,.arsts'))return false;
+    /* a row that scrolls sideways by itself (group chips, filter tabs, picture strips) keeps its own swipe */
+    for(var q=tg;q&&q.nodeType===1&&q.id!=='page';q=q.parentElement){if(q.scrollWidth>q.clientWidth+2){var ox=getComputedStyle(q).overflowX;if(ox==='auto'||ox==='scroll')return false}}
     /* a line that is not being edited does not block the swipe (most of the page is lines); the line being edited keeps its own touches */
     var ed=tg.closest('input,textarea,[contenteditable]'),ae=document.activeElement;
     if(ed&&ae&&(ed===ae||ed.contains(ae)))return false;
