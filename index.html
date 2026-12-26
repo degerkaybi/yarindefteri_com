@@ -1336,24 +1336,17 @@ body.tfopen{overflow:hidden}
 .ap-yt{--c:#d4382c}.ap-ig{--c:#c2377f}.ap-mu{--c:var(--blue)}.ap-tt{--c:var(--ink)}.ap-web{--c:var(--ink-soft)}
 .arbody{flex:1;min-width:0;text-decoration:none;color:inherit}
 .artt{font:600 15px/1.3 var(--sans);color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+a.artt{display:block;text-decoration:none;-webkit-tap-highlight-color:transparent}
+.arlist.g2 a.artt{display:inline-block;max-width:100%;vertical-align:top}
 .arm{font:12.5px/1.3 var(--sans);color:var(--ink-faint);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:2px}
 .arnt{font:13px/1.35 var(--sans);color:var(--ink-soft);margin-top:3px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
-.archk,.armore{flex:none;width:32px;height:32px;display:grid;place-items:center;border-radius:8px;color:var(--ink-faint);touch-action:manipulation}
-.archk svg{width:22px;height:22px}
-.archk[aria-pressed="true"]{color:var(--blue)}
-.archk:not([aria-pressed="true"]) path,.arck:not([aria-pressed="true"]) path{display:none}
-.archk[aria-pressed="true"] rect{fill:currentColor}
-.archk[aria-pressed="true"] path{stroke:#fff;stroke-width:2.2}
+.archk,.armore,.ardel{flex:none;width:32px;height:32px;display:grid;place-items:center;border-radius:8px;color:var(--ink-faint);touch-action:manipulation}
+.archk svg{width:17px;height:17px}
 .arst{flex:none;font:600 12px/1 var(--sans);letter-spacing:1px;color:#d8a31a;white-space:nowrap}
 .arlist.g2 .arst{display:none}
 .arlist.card .arst{display:block;margin-top:3px;font-size:11px}
 .arlist.g2 .arlr.seen .artile{position:relative}
-.arlist.g2 .arlr.seen .artile::after{content:"";position:absolute;right:-3px;bottom:-3px;width:12px;height:12px;border-radius:4px;background:var(--blue) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M3 6.3l2 2 4-4.3' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% no-repeat}
-.arck{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:0 4px 0 0;font:500 14.5px/1 var(--sans);color:var(--ink);touch-action:manipulation}
-.arck svg{width:22px;height:22px;color:var(--ink-faint)}
-.arck[aria-pressed="true"] svg{color:var(--blue)}
-.arck[aria-pressed="true"] rect{fill:currentColor}
-.arck[aria-pressed="true"] path{stroke:#fff;stroke-width:2.2}
+.arlist.g2 .arlr.seen .artile::after{content:"";position:absolute;right:-3px;bottom:-3px;width:12px;height:12px;border-radius:4px;background:var(--blue) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M1.8 6S3.2 3.2 6 3.2 10.2 6 10.2 6 8.8 8.8 6 8.8 1.8 6 1.8 6z' fill='none' stroke='%23fff' stroke-width='1' stroke-linejoin='round'/%3E%3Ccircle cx='6' cy='6' r='1.1' fill='%23fff'/%3E%3C/svg%3E") center/100% no-repeat}
 .arrate{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .arstars{display:inline-flex;align-items:center;gap:2px}
 .arstars button{width:34px;height:34px;display:grid;place-items:center;border-radius:8px;color:var(--ink-faint);touch-action:manipulation}
@@ -1363,10 +1356,16 @@ body.tfopen{overflow:hidden}
 .arlist:not(.g2):not(.card) .artile{width:32px;height:32px;border-radius:9px}
 .arlist:not(.g2):not(.card) .artile svg{width:17px;height:17px}
 .arlist:not(.g2):not(.card) .arbody{display:flex;align-items:center;gap:8px}
-.arlist:not(.g2):not(.card) .arm,.arlist:not(.g2):not(.card) .arnt{display:none}
+.arlist:not(.g2):not(.card) .arm{display:none}
+.arl1{display:contents}
+/* list view: the note is a small single line under the title; the 32px icon sets the row height, so the row stays as tall as before */
+.arlist:not(.g2):not(.card) .arbody.hasnt{display:block}
+.arlist:not(.g2):not(.card) .arbody.hasnt .arl1{display:flex;align-items:center;gap:8px;min-width:0}
+.arlist:not(.g2):not(.card) .arbody.hasnt .artt{line-height:1.2;min-width:0}
+.arlist:not(.g2):not(.card) .arnt{display:block;font:10.5px/1.2 var(--sans);color:var(--ink-faint);margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;-webkit-line-clamp:unset}
 .argt{flex:none;max-width:36%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:500 12px/1 var(--sans);color:var(--ink-faint)}
 .arlist.g2 .argt,.arlist.card .argt{display:none}
-.armore svg{width:17px;height:17px}.armore[aria-pressed="true"]{background:var(--blue-wash);color:var(--blue)}
+.armore svg,.ardel svg{width:17px;height:17px}.ardel{color:var(--danger)}.armore[aria-pressed="true"]{background:var(--blue-wash);color:var(--blue)}
 .arpanel{padding:0 0 10px 42px;display:flex;flex-direction:column;gap:6px}
 .arin{width:100%;box-sizing:border-box;height:38px;padding:0 12px;border-radius:10px;border:1px solid var(--rule);background:var(--paper);outline:0;font:15px/1.2 var(--sans);color:var(--ink)}
 .arin:focus{border-color:var(--blue)}
@@ -1374,7 +1373,6 @@ body.tfopen{overflow:hidden}
 .arpact{display:flex;justify-content:flex-end}
 .arpanel .arin{height:32px;padding:0 10px;border-radius:8px;font-size:14px}
 .arpanel .arrate{flex-wrap:nowrap;gap:6px}
-.arpanel .arck{min-height:32px;font-size:14px;gap:7px}.arpanel .arck svg{width:20px;height:20px}
 .arpanel .arstars{margin-left:auto}.arpanel .arstars button{width:28px;height:30px}.arpanel .arstars button svg{width:20px;height:20px}
 .arpanel .arbtn{height:30px;padding:0 12px;font-size:12.5px;border-radius:8px}
 .arpw{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:0fr;transition:grid-template-rows .22s ease,opacity .18s ease;opacity:0}
@@ -1399,15 +1397,28 @@ body.tfopen{overflow:hidden}
 .arlist.g2 .artile{width:28px;height:28px;border-radius:8px}.arlist.g2 .artile svg{width:16px;height:16px}
 .arlist.g2 .artt{font-size:13.5px}
 .arlist.g2 .arm,.arlist.g2 .arnt,.arlist.g2 .archk,.arlist.card .arnt{display:none}
-.arlist.g2 .armore{width:28px;height:28px}.arlist.g2 .armore svg{width:15px;height:15px}
+.arlist.g2 .armore,.arlist.g2 .ardel{width:28px;height:28px}.arlist.g2 .armore svg,.arlist.g2 .ardel svg{width:15px;height:15px}
 .arlist.card .armain{display:block;padding:0;position:relative}
 .arlist.card .artile{width:100%;height:56px;border-radius:0}.arlist.card .artile svg{width:26px;height:26px}
 .arlist.card .arbody{display:block;padding:7px 6px 9px}
 .arlist.card .artt{font-size:12px;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:break-word;min-height:2.6em}
 .arlist.card .arm{font-size:11px}
-.arlist.card .archk,.arlist.card .armore{position:absolute;top:2px;width:28px;height:28px}.arlist.card .archk{left:2px}.arlist.card .armore{right:2px}
-.arlist.card .armore svg{width:15px;height:15px}
+.arlist.card .archk,.arlist.card .armore,.arlist.card .ardel{position:absolute;top:2px;width:28px;height:28px}.arlist.card .archk{left:2px}.arlist.card .armore{right:2px}.arlist.card .ardel{right:32px}
+.arlist.card .armore svg,.arlist.card .ardel svg{width:15px;height:15px}
 .arlist.g2 .arpanel,.arlist.card .arpanel{padding:0 10px 10px}
+.artile.pl{position:relative}
+.arplb{position:absolute;right:-4px;bottom:-4px;width:15px;height:15px;border-radius:50%;background:var(--paper);box-shadow:0 0 0 1px var(--rule-strong);color:var(--c,var(--ink-soft));display:grid;place-items:center;pointer-events:none}
+.arplb::before{content:'';border-left:5px solid currentColor;border-top:3.5px solid transparent;border-bottom:3.5px solid transparent;margin-left:1.5px}
+.arlist.card .artile.pl .arplb{right:6px;bottom:6px}
+.arpv{z-index:7100}
+.arpc{box-sizing:border-box;max-width:calc(100vw - 24px);padding:10px 12px 12px;border-radius:20px;background:var(--sheet);color:var(--ink);box-shadow:var(--lift);display:grid;gap:8px}
+.arph{display:flex;align-items:center;gap:8px;min-width:0}
+.arpt{flex:1;min-width:0;font:600 14px/1.3 var(--sans);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.arpx{flex:none;width:32px;height:32px;display:grid;place-items:center;border-radius:50%;font:300 24px/1 var(--sans);color:var(--ink-soft);touch-action:manipulation}
+.arpf{border-radius:12px;overflow:hidden;background:#000;width:100%}
+.arpif{display:block;width:100%;height:100%;border:0}
+.arpn{margin:0;font:12px/1.4 var(--sans);color:var(--ink-faint)}
+.arpo{display:block;text-align:center;text-decoration:none}
 .artile{touch-action:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;cursor:grab}
 .arlr.ndrag{opacity:.35}
 .arlist .arlr.nins-b{box-shadow:0 -2px 0 0 var(--blue)}.arlist .arlr.nins-a{box-shadow:0 2px 0 0 var(--blue)}
@@ -1882,7 +1893,7 @@ html{overscroll-behavior-x:none;scrollbar-gutter:stable;background-color:var(--p
 .msec.folded .mhead,.msec.folded.empty .mhead{padding:6px 0;height:auto;line-height:1.2;font-size:calc(23px*var(--hs))}
 .msec.folded .mfold,.msec.folded.empty .mfold{top:4px;width:34px;height:34px}
 .tprog{margin:0 4px 14px}
-.tbar2{position:fixed;left:0;right:0;top:env(safe-area-inset-top,0px);height:4px;margin:0;z-index:30;pointer-events:none;overflow:hidden;background:var(--chip)}.tbar2 i{display:block;height:100%;background:var(--blue);opacity:.6}
+.tbar2{position:fixed;left:0;right:0;top:env(safe-area-inset-top,0px);height:5px;margin:0;z-index:30;pointer-events:none;overflow:hidden;background:var(--chip)}.tbar2 i{display:block;height:100%;background:var(--blue);opacity:.6}
 .tbar2::after{content:'';position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(to right,transparent 0,transparent calc(100%/var(--n) - 1px),var(--paper) calc(100%/var(--n) - 1px),var(--paper) calc(100%/var(--n)))}
 .tprog .bar{display:block;max-width:none;margin:0;position:relative;height:5px;border-radius:3px;background:var(--chip);overflow:hidden}
 .tprog .bar.segd::after{content:'';position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(to right,transparent 0,transparent calc(100%/var(--n) - 1px),var(--paper) calc(100%/var(--n) - 1px),var(--paper) calc(100%/var(--n)))}
@@ -6507,6 +6518,19 @@ var sheetPj='',sheetBack=null;
 function showSheet(p,center){sheetPj='';sheetBack=p&&p._back||null;onSheetClose=null;sheet.innerHTML='';sheet.classList.toggle('center',!!center);sheet.appendChild(p);sheet.hidden=false}
 function closeSheet(){var f=onSheetClose;onSheetClose=null;sheetPj='';sheetBack=null;sheet.hidden=true;sheet.innerHTML='';if(f)f()}
 sheet.addEventListener('click',function(e){if(e.target===sheet)closeSheet()});
+/* selecting text with the mouse: press inside a card, drag, let go over the dim backdrop. The browser then sends the click to the backdrop itself and the card used to close. A click on a backdrop counts only when it was pressed and released on that backdrop. */
+(function(){
+  var dn=null,up=null;
+  document.addEventListener('pointerdown',function(e){dn=e.target;up=null},true);
+  document.addEventListener('pointerup',function(e){up=e.target},true);
+  document.addEventListener('click',function(e){
+    var t=e.target;
+    if(!dn||!t||!t.matches||!t.matches('.backdrop,.bkask,.popbd,.welv,.imv,.mklb,.mkv'))return;
+    if(dn===t&&(!up||up===t))return;
+    if(!t.contains(dn)&&dn!==t)return;
+    e.stopPropagation();e.preventDefault();
+  },true);
+})();
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!sheet.hidden)closeSheet()});
 document.getElementById('backBtn').addEventListener('click',function(){go(view,today())});
 function hideToast(){clearTimeout(toastTimer);toastEl.hidden=true;if(S.barDn)rowDnUpdate()}
@@ -9874,7 +9898,9 @@ function tileDrag(tile,tab,root,isCd){
 /* ---------- Link arşivi: a category kind for videos, music, pages to come back to ---------- */
 var arSt={},arLast='',arStripX=0;
 function arS(id){return arSt[id]||(arSt[id]={g:'',p:'',hw:false,ge:false,ex:''})}
-function arCkSvg(){return arSvg('<rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><path d="M8 12.3l2.8 2.8L16.2 9.4"/>')}
+function arCkSvg(on){/* watched = open eye, not watched = closed eye (lid with lashes); same colour for both */
+  return on?arSvg('<path d="M2.4 12S6 5.9 12 5.9 21.6 12 21.6 12 18 18.1 12 18.1 2.4 12 2.4 12z"/><circle cx="12" cy="12" r="2.9"/>')
+    :arSvg('<path d="M3 10.2c2.6 4.6 15.4 4.6 18 0"/><path d="M6.6 13.7l-1.8 2.6M12 15.3v3.1M17.4 13.7l1.8 2.6"/>')}
 function arSvg(d){return '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+d+'</svg>'}
 var AR_P={
   yt:{n:'YouTube',i:'<rect x="3" y="6" width="18" height="12" rx="3.5"/><path d="M10.5 9.5v5l4-2.5z"/>'},
@@ -9890,6 +9916,64 @@ function arInfo(u){
   else if(/(^|\.)tiktok\.com$/.test(host)){p='tt';sh=true}
   else if(/(^|\.)(spotify\.com|soundcloud\.com|deezer\.com|bandcamp\.com)$|^music\.apple\.com$/.test(host))p='mu';
   return {p:p,sh:sh,host:host};
+}
+/* play a video / track inside the app: the platform's own embed player in a window, loaded only when the icon is tapped */
+Object.assign(TX.tr,{arPlay:'Burada oynatın',arPlayOn:'{p} üzerinde açın',arPlayNote:'Oynatıcıyı {p} sağlar; açıkken kendi çerezlerini kullanabilir. Oynamazsa aşağıdan {p} üzerinde açın.'});
+Object.assign(TX.en,{arPlay:'Play here',arPlayOn:'Open on {p}',arPlayNote:'The player is provided by {p} and may use its own cookies while open. If it does not play, open it on {p} below.'});
+function arEmbed(u){
+  var a;try{a=new URL(u)}catch(e){return null}
+  if(!/^https?:$/.test(a.protocol))return null;
+  var host=a.hostname.toLowerCase().replace(/^www\.|^m\./,''),path=a.pathname,q=a.searchParams,m,id='',vert=false;
+  if(host==='youtu.be'){m=/^\/([\w-]{11})(?:[\/?#]|$)/.exec(path);if(m)id=m[1]}
+  else if(/(^|\.)youtube\.com$/.test(host)){
+    if(path==='/watch'){var v=q.get('v')||'';if(/^[\w-]{11}$/.test(v))id=v}
+    else if((m=/^\/(shorts|live|embed|v)\/([\w-]{11})(?:[\/?#]|$)/.exec(path))){id=m[2];vert=m[1]==='shorts'}
+    if(!id&&path==='/playlist'&&/^[\w-]{10,64}$/.test(q.get('list')||'')){
+      return {name:'YouTube',src:'https://www.youtube-nocookie.com/embed/videoseries?list='+q.get('list')+'&autoplay=1&playsinline=1',w:'min(92vw,calc(66vh*16/9),760px)',r:'16/9'};
+    }
+    if(!id)return null;
+  }
+  if(id){
+    var st=0,t=q.get('t')||q.get('start')||'',tm=/^(?:(\d+)h)?(?:(\d+)m)?(?:(\d+)s?)?$/.exec(t);
+    if(tm&&t)st=(+tm[1]||0)*3600+(+tm[2]||0)*60+(+tm[3]||0);
+    return {name:'YouTube',src:'https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&playsinline=1&rel=0'+(st?'&start='+st:''),
+      w:vert?'min(88vw,calc(64vh*9/16))':'min(92vw,calc(66vh*16/9),760px)',r:vert?'9/16':'16/9'};
+  }
+  if(host==='instagram.com'&&(m=/^\/(?:[\w.]+\/)?(p|reels?|tv)\/([\w-]+)/.exec(path)))
+    return {name:'Instagram',src:'https://www.instagram.com/'+(m[1]==='p'?'p':m[1]==='tv'?'tv':'reel')+'/'+m[2]+'/embed/',w:'min(92vw,400px)',h:'min(66vh,620px)'};
+  if(host==='tiktok.com'&&(m=/\/video\/(\d{6,25})/.exec(path)))
+    return {name:'TikTok',src:'https://www.tiktok.com/embed/v2/'+m[1],w:'min(92vw,340px)',h:'min(72vh,620px)'};
+  if(host==='open.spotify.com'&&(m=/^\/(?:intl-[a-z-]+\/)?(track|album|playlist|episode|show|artist)\/([A-Za-z0-9]{10,30})/.exec(path)))
+    return {name:'Spotify',src:'https://open.spotify.com/embed/'+m[1]+'/'+m[2]+'?utm_source=generator',w:'min(92vw,440px)',h:(m[1]==='track'||m[1]==='episode')?'152px':'352px'};
+  return null;
+}
+function arPlayer(emb,title,url){
+  if(document.querySelector('.arpv'))return;
+  var prev=document.activeElement;
+  var ov=h('div',{class:'bkask arpv',role:'dialog','aria-modal':'true','aria-label':title});
+  var fr=h('iframe',{class:'arpif',title:title,src:emb.src});
+  fr.setAttribute('allow','autoplay; encrypted-media; fullscreen; picture-in-picture; clipboard-write');
+  fr.setAttribute('allowfullscreen','');
+  fr.setAttribute('referrerpolicy','strict-origin-when-cross-origin');
+  fr.setAttribute('sandbox','allow-scripts allow-same-origin allow-presentation allow-popups allow-popups-to-escape-sandbox allow-forms');
+  var box=h('div',{class:'arpf',style:emb.r?'aspect-ratio:'+emb.r:'height:'+emb.h},[fr]);
+  function shut(){
+    document.removeEventListener('keydown',key,true);
+    try{fr.src='about:blank'}catch(e){}
+    ov.remove();
+    if(prev&&prev.focus&&document.body.contains(prev))try{prev.focus({preventScroll:true})}catch(e){}
+  }
+  function key(e){if(e.key==='Escape'){e.stopPropagation();e.preventDefault();shut()}}
+  ov._close=shut;
+  document.addEventListener('keydown',key,true);
+  var xb=h('button',{class:'arpx',type:'button','aria-label':T.close,title:T.close,text:'\u00d7',onclick:shut});
+  var op=h('a',{class:'sbtn arpo',href:url,target:'_blank',rel:'noopener noreferrer',text:T.arPlayOn.replace(/\{p\}/g,emb.name)});
+  var card=h('div',{class:'arpc',style:'width:calc('+emb.w+' + 24px)'},[
+    h('div',{class:'arph'},[h('div',{class:'arpt',text:title}),xb]),box,
+    h('p',{class:'arpn',text:T.arPlayNote.replace(/\{p\}/g,emb.name)}),op]);
+  ov.appendChild(card);
+  ov.addEventListener('click',function(e){if(e.target===ov)shut()});
+  document.body.appendChild(ov);xb.focus({preventScroll:true});
 }
 function arPN(p){return p==='mu'?T.arPlMu:p==='web'?T.arPlWeb:AR_P[p].n}
 function arUrl(n){var u=urlsIn(n.text||'')[0];return u?u.href:''}
@@ -10246,18 +10330,34 @@ function arRow(cur,n,f){
   var open=st.ex===n.id;
   var row=h('div',{class:'arlr'+(n.w?' seen':'')+(open?' open':''),'data-nid':n.id});
   var tile=h(url?'a':'div',{class:'artile ap-'+f.p,html:arSvg(AR_P[f.p].i)});
-  var bodyKids=[h('div',{class:'artt',text:title})];
+  var ttEl=h(url?'a':'div',{class:'artt',text:title});/* only the name is the link; the empty space of the row opens the details */
+  var bodyKids=[ttEl];
   if(g)bodyKids.push(h('span',{class:'argt',text:g.name}));
   if(n.r>=1&&n.r<=3)bodyKids.push(h('span',{class:'arst','aria-label':T.arRateN.replace('{n}',n.r),text:'★★★'.slice(0,n.r)}));
+  /* with a note the title line is wrapped, so the list view can show the note as a small second line without making the row taller */
+  if(n.nt)bodyKids=[h('div',{class:'arl1'},bodyKids)];
   bodyKids.push(h('div',{class:'arm',text:meta.join(' · ')}));
   if(n.nt)bodyKids.push(h('div',{class:'arnt',text:n.nt}));
-  var body=h(url?'a':'div',{class:'arbody'},bodyKids);
-  if(url){[tile,body].forEach(function(a){a.href=url;a.target='_blank';a.rel='noopener noreferrer';a.setAttribute('aria-label',T.openLink+' · '+title)})}
-  var chk=h('button',{type:'button',class:'archk','aria-pressed':String(!!n.w),'aria-label':T.arSeenL,title:n.w?T.arSeenUnset:T.arSeenSet,html:arCkSvg(),onclick:function(){
+  var body=h('div',{class:'arbody'+(n.nt?' hasnt':'')},bodyKids);
+  if(url){[tile,ttEl].forEach(function(a){a.href=url;a.target='_blank';a.rel='noopener noreferrer';a.setAttribute('aria-label',T.openLink+' · '+title)})}
+  var emb=url?arEmbed(url):null;
+  if(emb){/* the icon plays it in a window; the name still opens the site */
+    tile.classList.add('pl');tile.appendChild(h('span',{class:'arplb','aria-hidden':'true'}));
+    tile.setAttribute('aria-label',T.arPlay+' · '+title);tile.title=T.arPlay;
+    tile.addEventListener('click',function(e){if(e.defaultPrevented)return;e.preventDefault();arPlayer(emb,title,url)});
+  }
+  var chk=h('button',{type:'button',class:'archk','aria-pressed':String(!!n.w),'aria-label':T.arSeenL,title:n.w?T.arSeenUnset:T.arSeenSet,html:arCkSvg(!!n.w),onclick:function(){
     if(n.w)delete n.w;else n.w=1;queueSave();nbRedrawKeep();
   }});
-  var more=h('button',{type:'button',class:'armore','aria-pressed':String(open),'aria-label':T.arEdit,title:T.arEdit,html:PEN_I,onclick:function(){if(open){arCollapse(row,function(){st.ex='';nbRedrawKeep()})}else{st.ex=n.id;arAnimId=n.id;nbRedrawKeep()}}});
-  var mainEl=h('div',{class:'armain'},[tile,body,chk,more]);arDrag(mainEl,n,cur);row.appendChild(mainEl);
+  function toggleOpen(){if(open){arCollapse(row,function(){st.ex='';nbRedrawKeep()})}else{st.ex=n.id;arAnimId=n.id;nbRedrawKeep()}}
+  var more=h('button',{type:'button',class:'armore','aria-pressed':String(open),'aria-label':T.arEdit,title:T.arEdit,html:PEN_I,onclick:toggleOpen});
+  /* while the row is open, the delete button sits right beside the pen */
+  var delB=open?h('button',{type:'button',class:'ardel','aria-label':T.arDel,title:T.arDel,html:TRASH_I,onclick:function(){
+    n.d=Date.now();st.ex='';queueSave();nbRedrawKeep();
+    toast(T.moved+' · '+T.nbTrash,{label:T.undo,fn:function(){delete n.d;queueSave();nbRedrawKeep()}});
+  }}):null;
+  var mainEl=h('div',{class:'armain'},delB?[tile,body,chk,delB,more]:[tile,body,chk,more]);arDrag(mainEl,n,cur);row.appendChild(mainEl);
+  mainEl.addEventListener('click',function(e){if(e.defaultPrevented)return;if(e.target.closest&&e.target.closest('a,button,input'))return;toggleOpen()});/* tap on the empty space of the row = details */
   if(open){
     var ti=h('input',{class:'arin',type:'text',maxlength:'120',value:n.ti||'',placeholder:T.arTi,'aria-label':T.arTi});
     ti.addEventListener('input',function(){var v=ti.value.trim();if(v)n.ti=v.slice(0,120);else delete n.ti;queueSave()});
@@ -10269,17 +10369,12 @@ function arRow(cur,n,f){
     var gc=arHScroll(h('div',{class:'arpgs txt'}));
     function gch(id,label){gc.appendChild(h('button',{type:'button',class:'arcp'+((n.g||'')===id?' on':''),'aria-pressed':String((n.g||'')===id),text:label,onclick:function(){if(id)n.g=id;else delete n.g;queueSave();nbRedrawKeep()}}))}
     if(gs.length){gch('',T.arNoG);gs.forEach(function(q){gch(q.id,q.name)})}
-    var del=h('button',{type:'button',class:'arbtn dng',text:T.arDel,onclick:function(){
-      n.d=Date.now();st.ex='';queueSave();nbRedrawKeep();
-      toast(T.moved+' · '+T.nbTrash,{label:T.undo,fn:function(){delete n.d;queueSave();nbRedrawKeep()}});
-    }});
     var ed=h('div',{class:'arpanel'},[ti,nt]);
-    ed.appendChild(h('div',{class:'arpgw'},[gs.length?gc:h('span',{class:'arpgsp'}),del]));
-    var seenB=h('button',{type:'button',class:'arck','aria-pressed':String(!!n.w),title:n.w?T.arSeenUnset:T.arSeenSet,html:arCkSvg()+'<span>'+T.arSeenL+'</span>',onclick:function(){if(n.w)delete n.w;else n.w=1;queueSave();nbRedrawKeep()}});
+    if(gs.length)ed.appendChild(h('div',{class:'arpgw'},[gc]));
     var stars=h('div',{class:'arstars',role:'group','aria-label':T.arRate});
     for(var si=1;si<=3;si++)(function(v){stars.appendChild(h('button',{type:'button',class:n.r>=v?'on':'','aria-pressed':String(n.r===v),'aria-label':T.arRateN.replace('{n}',v),title:T.arRateN.replace('{n}',v),html:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6l2.5 5.3 5.8.7-4.3 4 1.1 5.7L12 16.4 6.9 19.3 8 13.6 3.7 9.6l5.8-.7z"/></svg>',onclick:function(){if(n.r===v)delete n.r;else n.r=v;queueSave();nbRedrawKeep()}}))})(si);
     var sv=h('button',{type:'button',class:'arbtn sv',text:T.arSave,onclick:function(){arCollapse(row,function(){st.ex='';nbRedrawKeep()})}});
-    ed.appendChild(h('div',{class:'arrate'},[seenB,stars,sv]));
+    ed.appendChild(h('div',{class:'arrate'},[stars,sv]));
     var anim=arAnimId===n.id;arAnimId='';
     var pw=h('div',{class:'arpw'+(anim?'':' in done')},[h('div',{class:'arpi'},[ed])]);
     row.appendChild(pw);
@@ -15297,6 +15392,10 @@ var HELP_DEMO={
 var UPD={
 tr:[
 ['Son güncellemeler',[
+    ['Videoyu uygulamada oynatın','Link arşivinde YouTube, Instagram, TikTok ve Spotify linklerinin simgesine dokununca video ya da parça bir pencerede oynar. Oynatıcı yalnızca dokununca yüklenir; ada dokunmak yine siteyi açar.'],
+    ['Link satırında dokunuş','Link arşivinde adın üzerine dokunmak linki açar; satırın boş yerine dokunmak ayrıntıları açar.'],
+    ['İzlendi işareti','Link arşivinde “izledim” kutusu yerine göz simgesi var: açık göz izlendi, kapalı göz izlenmedi.'],
+    ['Link açıklaması','Link arşivinde bir linke yazdığınız kısa not, liste görünümünde başlığın altında küçük bir satır olarak görünür; satır yüksekliği değişmez.'],
     ['Mektuplarda fotoğraflar','Fotoğraflar küçük önizleme olarak durur; dokununca kaydırılan bir karusel açılır. Yazarken yorum eklenir, büyütülür, istenirse yalnızca sizden kaldırılır. Geri tuşu açık fotoğrafı önce kapatır.'],
     ['Düzen paylaşımı','Ayarlar > Senkron bölümünden açılırsa alt çubuk, tema ve yakınlaştırma gibi düzen ayarları bağlı cihazlara taşınır.'],
     ['Hakkında metni','Hakkında kısmına Yarın Defteri’nin kâr amacı gütmediğini anlatan bir paragraf eklendi.'],
@@ -15373,6 +15472,10 @@ tr:[
 ],
 en:[
 ['Latest updates',[
+    ['Play videos in the app','In the link archive, tapping the icon of a YouTube, Instagram, TikTok or Spotify link plays it in a window. The player loads only when you tap; tapping the name still opens the site.'],
+    ['Tapping a link row','In the link archive, tapping the name opens the link; tapping the empty space of the row opens its details.'],
+    ['Watched mark','In the link archive the “watched” box is now an eye: open eye means watched, closed eye means not watched.'],
+    ['Link notes','A short note you add to a link now shows as a small line under its title in the list view; the row keeps its height.'],
     ['Photos in letters','Photos stay as small previews; tap one to open a swipeable carousel. Add captions while writing, zoom in, remove for you only. The back button closes an open photo first.'],
     ['Layout sharing','When turned on in Settings > Sync, bottom bar, theme and zoom settings follow you to your other devices.'],
     ['About text','A paragraph in About says Yarın Defteri is not for profit.'],
@@ -15477,7 +15580,7 @@ function openInstall(back){
   p.appendChild(ol);
   showSheet(p,true);
 }
-var UPD_IC=[['mk','sy','set','arch','tbr','tbr','tbr','pj','nbd','nbd','set','jr','jr','set','arch','set','add','sy','pin','nbd','upd','nbd','tbr','cal','pin','ent','arch','pjd','play','rep','tbr','rtn','rtn','jr','srch','lock','cal','play','upd','set','pjd','pjd','set','cal','cal','lock','nbd','add','nbd','cld','cal','arch','sy','sy','ent','arch','set','add','rep','pin','rep','rm','rm','bub','rpn','tbl','upd'],['rep','arch','img','nbd','set','trash',null]];
+var UPD_IC=[['play','arch','srch','arch','mk','sy','set','arch','tbr','tbr','tbr','pj','nbd','nbd','set','jr','jr','set','arch','set','add','sy','pin','nbd','upd','nbd','tbr','cal','pin','ent','arch','pjd','play','rep','tbr','rtn','rtn','jr','srch','lock','cal','play','upd','set','pjd','pjd','set','cal','cal','lock','nbd','add','nbd','cld','cal','arch','sy','sy','ent','arch','set','add','rep','pin','rep','rm','rm','bub','rpn','tbl','upd'],['rep','arch','img','nbd','set','trash',null]];
 function upIc(k){
   var G=function(d){return '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+d+'</svg>'};
   return {tbr:'<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="9.5" width="18" height="5" rx="2.5"/><path d="M6.5 12h5"/></svg>',rtn:RT_I,add:'<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M12 8v6M9 11h6"/></svg>',pin:NOTE,sy:SYNC_I,dec:DEC_I,ent:ENT_I,rm:ALARM_I,bub:ALARM_I,rpn:REP_I,rep:REP_I,arch:ARCH_I,img:IMG_I,nbd:NB_I,trash:TRASH_I,cal:CAL_I,cld:wxIcon('part',20),
