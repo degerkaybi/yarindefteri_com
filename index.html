@@ -1330,7 +1330,7 @@ body.tfopen{overflow:hidden}
 .arpb.on{color:var(--ink);box-shadow:0 1.5px 0 var(--blue)}
 .arhw{margin-left:auto}.arhw.on{color:var(--blue);box-shadow:none;font-weight:600}
 .arlist{display:block}
-.arlr{border-bottom:1px solid var(--rule)}
+.arlr{border-bottom:1px solid var(--rule);min-width:0}
 .armain{display:flex;align-items:center;gap:10px;padding:10px 0}
 .artile{flex:none;width:46px;height:46px;border-radius:12px;display:grid;place-items:center;color:var(--c,var(--ink-soft));background:color-mix(in srgb,var(--c,var(--ink-soft)) 13%,transparent);text-decoration:none}
 .ap-yt{--c:#d4382c}.ap-ig{--c:#c2377f}.ap-mu{--c:var(--blue)}.ap-tt{--c:var(--ink)}.ap-web{--c:var(--ink-soft)}
@@ -1377,9 +1377,9 @@ body.tfopen{overflow:hidden}
 .arpanel .arck{min-height:32px;font-size:14px;gap:7px}.arpanel .arck svg{width:20px;height:20px}
 .arpanel .arstars{margin-left:auto}.arpanel .arstars button{width:28px;height:30px}.arpanel .arstars button svg{width:20px;height:20px}
 .arpanel .arbtn{height:30px;padding:0 12px;font-size:12.5px;border-radius:8px}
-.arpw{display:grid;grid-template-rows:0fr;transition:grid-template-rows .22s ease,opacity .18s ease;opacity:0}
+.arpw{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:0fr;transition:grid-template-rows .22s ease,opacity .18s ease;opacity:0}
 .arpw.in{grid-template-rows:1fr;opacity:1}
-.arpi{min-height:0;overflow:hidden}
+.arpi{min-height:0;min-width:0;overflow:hidden}
 .arpw.in.done .arpi{overflow:visible}
 .arpgw{display:flex;align-items:center;gap:10px;padding:2px 0 0}
 .arpgw .arpgs{flex:1 1 auto;min-width:0}.arpgsp{flex:1}
