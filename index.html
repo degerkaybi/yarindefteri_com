@@ -1974,6 +1974,13 @@ html{overscroll-behavior-x:none;scrollbar-gutter:stable;background-color:var(--p
 .tab.tabnb.on,.tab.tabpj.on{background:var(--desk);box-shadow:none}
 .tab.tabnb,.tab.tabpj{flex:none;width:46px;display:grid;place-items:center;padding:0}
 .tab.tabnb svg,.tab.tabpj svg{display:block}
+.tabs-in>.gear.intail{flex:none;width:46px;height:42px;margin:0;border-radius:16px;display:grid;place-items:center}
+.tabs-in>.gear.intail[hidden]{display:none}
+.tabs-in>.gear.intail svg{width:20px;height:20px}
+.tabs-in>.gear.pnbtn.intail{width:36px;height:36px;margin:3px 5px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--rule-strong)}
+.tabs-in>.gear.pnbtn.intail.pend{box-shadow:inset 0 0 0 1.5px #e08a4f}
+.tabs-in>.gear.pnbtn.intail svg{width:22px;height:22px}
+.tabs-in>.gear.intail.pend::after{top:9px;right:12px}
 
 /* search */
 #searchBtn{width:36px}
@@ -4097,7 +4104,7 @@ if(!S.bar&&(S.items.length||S.projects.length||S.nb.notes.length||S.pins.length|
 if(S.mailMig){
   S.mailMig=false;
   var mgb=barClean(S.bar);
-  if(mgb&&mgb.l.indexOf('mk')<0&&mgb.r.indexOf('mk')<0&&(!mgb.a||mgb.a.indexOf('mk')<0)&&(!mgb.b||mgb.b.indexOf('mk')<0)&&mgb.f!=='mk'){
+  if(mgb&&mgb.l.indexOf('mk')<0&&mgb.r.indexOf('mk')<0&&(!mgb.a||mgb.a.indexOf('mk')<0)&&(!mgb.b||mgb.b.indexOf('mk')<0)&&(!mgb.t||mgb.t.indexOf('mk')<0)&&mgb.f!=='mk'){
     mgb.p=mgb.p.filter(function(x){return x!=='mk'});
     var mgj=mgb.l.indexOf('jr');
     if(mgj>=0)mgb.l.splice(mgj+1,0,'mk');else mgb.l.push('mk');
@@ -6439,29 +6446,42 @@ function pageYear(){
 /* ---------- tabs + render ---------- */
 var NB_I='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path transform="translate(12 12) scale(1.1) translate(-12 -12)" d="M18.178 8c5.096 0 5.096 8 0 8-5.095 0-7.133-8-12.739-8-4.585 0-4.585 8 0 8 5.606 0 7.644-8 12.74-8z"/></svg>';
 function buildTabs(){
-  var box=document.getElementById('tabs');box.innerHTML='';
+  var box=document.getElementById('tabs');tailRelease();box.innerHTML='';
   visLayers().forEach(function(l){
     box.appendChild(h('button',{class:'tab'+(l===view?' on':''),type:'button',text:T[l],'data-layer':l,'aria-current':l===view?'page':null,onclick:function(){view=l;render();window.scrollTo(0,0);if(l==='week')weekToday()}}));
   });
-  function pjChip(){return h('button',{class:'tab tabpj'+(pjTabOn()?' on':''),type:'button',html:PJB_I,'data-layer':'pj','aria-label':T.projects,title:T.projects,'aria-current':pjTabOn()?'page':null,onclick:function(){nbMode='projects';openNotebook()}})}
-  function nbChip(){return h('button',{class:'tab tabnb'+(view==='nb'&&!pjTabOn()?' on':''),type:'button',html:NB_I,'data-layer':'nb','aria-label':T.nb,title:T.nb,'aria-current':view==='nb'&&!pjTabOn()?'page':null,onclick:function(){if(pjBotShown())nbMode='notes';openNotebook()}})}
-  var pjOn0=pjBotShown(),nbOn0=!nbBarShown();
-  /* Projects and Timeless Notes sit at the end of the bar; S.pjLast puts Projects after Timeless Notes */
-  if(S.pjLast){if(nbOn0)box.appendChild(nbChip());if(pjOn0)box.appendChild(pjChip())}
-  else{if(pjOn0)box.appendChild(pjChip());if(nbOn0)box.appendChild(nbChip())}
+  tailPlace();
+}
+function pjChip(){return h('button',{class:'tab tabpj'+(pjTabOn()?' on':''),type:'button',html:PJB_I,'data-layer':'pj','aria-label':T.projects,title:T.projects,'aria-current':pjTabOn()?'page':null,onclick:function(){nbMode='projects';openNotebook()}})}
+function nbChip(){return h('button',{class:'tab tabnb'+(view==='nb'&&!pjTabOn()?' on':''),type:'button',html:NB_I,'data-layer':'nb','aria-label':T.nb,title:T.nb,'aria-current':view==='nb'&&!pjTabOn()?'page':null,onclick:function(){if(pjBotShown())nbMode='notes';openNotebook()}})}
+/* the end of the bottom bar: with the 10-year tab off it has two places that take any icon; with it on, only the Timeless Notes tab sits there (unless that icon was moved) */
+var tailNodes=[];
+/* the real icons (search, settings, …) go back to the holding area, never detached: they are found by id */
+function tailRelease(){
+  var hold=document.getElementById('topHold'),box=document.getElementById('tabs');
+  tailNodes.forEach(function(n){if(n.parentNode!==box)return;if(n.classList.contains('intail')){n.classList.remove('intail');if(hold)hold.appendChild(n);else box.removeChild(n)}else box.removeChild(n)});
+  tailNodes=[];
+}
+function tailPlace(){
+  var box=document.getElementById('tabs');if(!box)return;
+  tailRelease();
+  var items=S.noDec?barGet().t.filter(Boolean):(nbBarShown()?[]:['nb']),els=barEls();
+  items.forEach(function(id){
+    var n=id==='nb'?nbChip():(id==='pj'?pjChip():(id==='pn'?pnBtnGet():els[id]));
+    if(!n)return;
+    if(id!=='nb'&&id!=='pj'){n.classList.add('intail');if(id!=='pn')n.setAttribute('data-bid',id)}
+    box.appendChild(n);tailNodes.push(n);
+  });
 }
 var PJB_I='<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3.8 7.4a2 2 0 0 1 2-2h3.6l2 2.3h6.8a2 2 0 0 1 2 2v7.5a2 2 0 0 1-2 2H5.8a2 2 0 0 1-2-2z"/></svg>';
 /* with the 10-year tab off, Projects can sit in the bottom bar beside Timeless Notes: it is there when it was dropped on that place and is not in the top bar or panel */
-function barHasId(b,id){return !!b&&(['l','r','p','a','b'].some(function(k){return b[k]&&b[k].indexOf(id)>=0})||b.f===id)}
-function pjBotShown(){
-  if(!S.pjBot||!S.noDec)return false;
-  return !barHasId(barGet(),'pj');
-}
+function barHasId(b,id){return !!b&&(['l','r','p','a','b','t'].some(function(k){return b[k]&&b[k].indexOf(id)>=0})||b.f===id)}
+function pjBotShown(){return !!S.noDec&&barGet().t.indexOf('pj')>=0}
 function pjTabOn(){return view==='nb'&&nbMode==='projects'&&pjBotShown()}
 /* the Timeless Notes icon the person moved into the top bar or panel replaces the one in the bottom bar */
 function nbBarShown(){
   if(!S.nbOut)return false;
-  var g=barGet();return g.l.concat(g.r,g.p,g.a,g.b,[g.f]).indexOf('nb')>=0;
+  var g=barGet();return g.l.concat(g.r,g.p,g.a,g.b,g.t,[g.f]).indexOf('nb')>=0;
 }
 var lastNav='';
 /* ---------- back button: step back through views, close sheets, then ask before leaving ---------- */
@@ -6851,16 +6871,16 @@ function jrNavBtn(){
 var BAR_NEW={l:['pn','jr','mk'],r:['nb','pj'],p:['search'],a:['pin',null],b:['sync','gear'],f:'rm'};
 var BAR_IDS=['pin','jr','search','mk','sync','rm','nb','pj','gear'],BAR_DEF={l:['pn','jr','mk'],r:['_','sync','gear'],p:['pin','search','pj','nb'],f:'rm'};/* people who saved settings before the bottom row became the default keep the old layout (see load) */
 var BARS={
-  tr:{qH:'Gizlemek için buraya bırakın',qT:'Simgeyi bırakacağınız yeri seçin',qL:'Alt satır · sol',qR:'Alt satır · sağ',dz:'Buraya sürükleyin',drag:'Sürükleyerek taşıyın',cellT:'Panel',pOff:'Panel kapalı: “Panel” grubundaki simgeler şimdilik görünmez. Düğmeyi açınca geri gelirler.',panel:'Panel',sync:'Eşitle',secT:'Üst bar ve panel',rowT:'Simge satırı',fo:'Panel şöyle açılır',foA:'Otomatik',foU:'Yukarı',foD:'Aşağı',foL:'Sola',foR:'Sağa',rowU:'Yukarıda',rowD:'Aşağıda',gl:'Üst bar · sol',gr:'Üst bar · sağ',ga:'Tarihin solu',gb:'Tarihin sağı',oa:'Tarihin solu',ob:'Tarihin sağı',gp:'Panel',gf:'Yüzen simge',gx:'Gizli',ol:'Sol üst',or:'Sağ üst',op:'Panel',of:'Yüzen',ox:'Gizli',side:'Panel simgesinin yeri',sl:'Sol',sr:'Sağ',reset:'Varsayılana dön',up:'Yukarı',down:'Aşağı',
+  tr:{qH:'Gizlemek için buraya bırakın',qT:'Simgeyi bırakacağınız yeri seçin',qL:'Alt satır · sol',qR:'Alt satır · sağ',dz:'Buraya sürükleyin',drag:'Sürükleyerek taşıyın',cellT:'Panel',pOff:'Panel kapalı: “Panel” grubundaki simgeler şimdilik görünmez. Düğmeyi açınca geri gelirler.',panel:'Panel',sync:'Eşitle',secT:'Üst bar ve panel',rowT:'Simge satırı',fo:'Panel şöyle açılır',foA:'Otomatik',foU:'Yukarı',foD:'Aşağı',foL:'Sola',foR:'Sağa',rowU:'Yukarıda',rowD:'Aşağıda',gl:'Üst bar · sol',gr:'Üst bar · sağ',ga:'Tarihin solu',gb:'Tarihin sağı',oa:'Tarihin solu',ob:'Tarihin sağı',gp:'Panel',gf:'Yüzen simge',gx:'Gizli',gt:'Alt çubuk · uç',ot:'Alt çubuğun ucu',ol:'Sol üst',or:'Sağ üst',op:'Panel',of:'Yüzen',ox:'Gizli',side:'Panel simgesinin yeri',sl:'Sol',sr:'Sağ',reset:'Varsayılana dön',up:'Yukarı',down:'Aşağı',
     note:'Her simge üst barda, panelde, yüzen simge olarak ya da hiçbir yerde olabilir. Yüzen simge olarak yalnızca biri seçilebilir (sürükleyip istediğiniz yere bırakırsınız). Üst barın her yanında en fazla 3 simge durur. Ayarlar her zaman erişilebilir kalır. Tarihin solunda ve sağında da ikişer yer vardır; parmağın sık uzanmadığı bilgi simgelerini oraya alabilirsiniz, böylece alt satır rahatlar. Mektuplar ve Eşitle, ilgili özellik açıkken görünür. Panel simgesine dokununca “Panel” grubundaki simgeler tarihin üstüne doğru bir şerit olarak açılır. Panel simgesi üst barın bir tarafında bir yer tutar; yeri soldan sağa alınabilir. Simgeleri tutup sürükleyerek sıralayabilir ya da başka bir yere bırakabilirsiniz; üst barın her yanında üç yer vardır, tek simgeyi istediğiniz yere alabilir; boş bıraktığınız yer boş kalır, ikinci yere koyduğunuz simge ikinci yerde durur, panel simgesini de aynı şekilde yerleştirebilirsiniz. “Yüzen” seçilirse panel simgesi sürükleyebileceğiniz tek yüzen simge olur ve şerit onun yanında açılır; üst bardaki simgelerin hepsini panele alıp tek bir yüzen panelde toplayabilirsiniz. “Simge satırı” aşağıda seçilirse simgeler, başparmağınızın erişeceği yere, sekme çubuğunun hemen üstüne taşınır; bilgisayarda da aynıdır. Simge satırı aşağıdayken panel, kendi hapının üstüne kapak gibi açılır; yandaki simgeler yerinde kalır.'},
-  en:{qH:'Drop here to hide',qT:'Drop the icon where you want it',qL:'Bottom row · left',qR:'Bottom row · right',dz:'Drag here',drag:'Drag to move',cellT:'Panel',pOff:'The panel is off: icons in the “Panel” group are hidden for now. Switch it on to bring them back.',panel:'Panel',sync:'Sync',secT:'Top bar and panel',rowT:'Icon row',fo:'Panel opens',foA:'Auto',foU:'Up',foD:'Down',foL:'Left',foR:'Right',rowU:'Top',rowD:'Bottom',gl:'Top bar · left',gr:'Top bar · right',ga:'Left of the date',gb:'Right of the date',oa:'Left of date',ob:'Right of date',gp:'Panel',gf:'Floating icon',gx:'Hidden',ol:'Top left',or:'Top right',op:'Panel',of:'Floating',ox:'Hidden',side:'Panel icon position',sl:'Left',sr:'Right',reset:'Reset to default',up:'Up',down:'Down',
+  en:{qH:'Drop here to hide',qT:'Drop the icon where you want it',qL:'Bottom row · left',qR:'Bottom row · right',dz:'Drag here',drag:'Drag to move',cellT:'Panel',pOff:'The panel is off: icons in the “Panel” group are hidden for now. Switch it on to bring them back.',panel:'Panel',sync:'Sync',secT:'Top bar and panel',rowT:'Icon row',fo:'Panel opens',foA:'Auto',foU:'Up',foD:'Down',foL:'Left',foR:'Right',rowU:'Top',rowD:'Bottom',gl:'Top bar · left',gr:'Top bar · right',ga:'Left of the date',gb:'Right of the date',oa:'Left of date',ob:'Right of date',gp:'Panel',gf:'Floating icon',gx:'Hidden',gt:'Bottom bar · end',ot:'End of bottom bar',ol:'Top left',or:'Top right',op:'Panel',of:'Floating',ox:'Hidden',side:'Panel icon position',sl:'Left',sr:'Right',reset:'Reset to default',up:'Up',down:'Down',
     note:'Each icon can sit in the top bar, in the panel, as the floating icon or nowhere. Only one can float (drag it wherever you like). Each side of the top bar holds at most 3 icons. Settings always stays reachable. There are also two places on each side of the date, for icons your thumb rarely needs, so the bottom row stays lighter. Letters and Sync show once that feature is on. Tapping the panel icon opens the icons of the “Panel” group as a strip over the date. The panel icon takes one place on its side of the top bar and can sit left or right. Press and drag an icon to reorder it or drop it somewhere else; each side of the top bar has three places, so a single icon can sit in any of them; a place you leave empty stays empty, so an icon in the second place stays in the second place, and the panel icon can be placed the same way. Choose “Floating” to make the panel icon the one floating icon (drag it anywhere); the strip then opens beside it, so you can move everything into a single floating panel. Choose “Bottom” for the icon row and the icons move to thumb height, right above the tab bar; it works the same on a computer. With the icon row at the bottom, the panel opens over its own pill like a lid and the icons beside it stay where they are.'}
 };
 function BSt(k){return BARS[S.lang==='en'?'en':'tr'][k]}
 function barMove(B,id,to,idx){
-      var nb={l:B.l.slice(),r:B.r.slice(),p:B.p.slice(),f:B.f,a:B.a.slice(),b:B.b.slice()};
+      var nb={l:B.l.slice(),r:B.r.slice(),p:B.p.slice(),f:B.f,a:B.a.slice(),b:B.b.slice(),t:B.t?B.t.slice():[null,null]};
       ['l','r'].forEach(function(k){var i=nb[k].indexOf(id);if(i>=0)nb[k][i]='_'});
-      ['a','b'].forEach(function(k){var i=nb[k].indexOf(id);if(i>=0)nb[k][i]=null});
+      ['a','b','t'].forEach(function(k){var i=nb[k].indexOf(id);if(i>=0)nb[k][i]=null});
       var ip=nb.p.indexOf(id);if(ip>=0)nb.p.splice(ip,1);
       if(nb.f===id){nb.f=null;if(id==='pn'&&to!=='f')nb.f=(nb.l.concat(nb.r,nb.p).indexOf('rm')>=0)?null:'rm'}
       if(to==='f'){if(nb.f&&nb.f!==id&&nb.f!=='pn')nb.p.push(nb.f);nb.f=id}
@@ -6871,6 +6891,14 @@ function barMove(B,id,to,idx){
         dk=dk===1?1:0;
         if(ds[dk]&&ds[dk]!==id){var ok2=1-dk;if(!ds[ok2])ds[ok2]=ds[dk];else nb.p.push(ds[dk])}
         ds[dk]=id;
+      }
+      else if(to==='t'){
+        /* the two places at the end of the bottom bar: an icon already there steps to the other place or, if that is taken, to the panel */
+        var ts=nb.t,tk=idx;
+        if(idx===Infinity)tk=!ts[1]?1:(!ts[0]?0:1);
+        tk=tk===0?0:1;
+        if(ts[tk]&&ts[tk]!==id){var tok=1-tk;if(!ts[tok])ts[tok]=ts[tk];else nb.p.push(ts[tk])}
+        ts[tk]=id;
       }
       else if(to==='p')nb.p.splice(Math.min(idx,nb.p.length),0,id);
       else if(to==='l'||to==='r'){
@@ -6891,7 +6919,7 @@ function barMove(B,id,to,idx){
 }
 function barClean(b){
   if(!b||typeof b!=='object'||Array.isArray(b))return null;
-  var o={l:[],r:[],p:[],a:null,b:null},ok=['pin','jr','search','mk','sync','rm','nb','pj','gear'];/* no outer vars here: this runs while the saved state loads */
+  var o={l:[],r:[],p:[],a:null,b:null,t:null},ok=['pin','jr','search','mk','sync','rm','nb','pj','gear'];/* no outer vars here: this runs while the saved state loads */
   /* 'pn' is the panel icon itself (a place in the top bar, or the floating icon); '_' is an empty place in the top bar */
   ['l','r','p'].forEach(function(k){if(Array.isArray(b[k]))b[k].forEach(function(id){
     var good=ok.indexOf(id)>=0||(k!=='p'&&(id==='pn'||id==='_'));
@@ -6904,6 +6932,8 @@ function barClean(b){
     else if(Array.isArray(v))for(i=0;i<2;i++){var id=v[i];if(typeof id==='string'&&(ok.indexOf(id)>=0||id==='pn')&&r.indexOf(id)<0)r[i]=id}
     o[k]=(r[0]||r[1])?r:null;
   });
+  /* 't': the two places at the end of the bottom bar (they exist while the 10-year tab is off) */
+  (function(){var tv=b.t,tr=[null,null],i;if(Array.isArray(tv))for(i=0;i<2;i++){var id=tv[i];if(typeof id==='string'&&(ok.indexOf(id)>=0||id==='pn')&&tr.indexOf(id)<0)tr[i]=id}o.t=(tr[0]||tr[1])?tr:null})();
   while(o.r.length>0&&o.r.length<3)o.r.unshift('_');/* older settings had two places per side; on the right they were right-aligned, so pad at the front to keep every icon where it was */
   o.f=(b.f&&(ok.indexOf(b.f)>=0||b.f==='pn'))?b.f:(b.f===null?null:undefined);
   return o;
@@ -6917,7 +6947,7 @@ function syRestore(){
   b.classList.remove('syok','syerr');b.innerHTML=SYNC_I;b.title=b.getAttribute('aria-label')||'';
 }
 function syFlash(kind,msg){
-  var b=syBtnEl;if(!b||b.hidden||!b.parentNode||!b.closest||!b.closest('.nslot,.nhs'))return false;
+  var b=syBtnEl;if(!b||b.hidden||!b.parentNode||!b.closest||!b.closest('.nslot,.nhs,.tabs-in'))return false;
   clearTimeout(syFlashT);
   b.classList.remove('syok','syerr');b.classList.add(kind==='err'?'syerr':'syok');
   b.innerHTML=kind==='err'?SY_ERR_I:SY_OK_I;b.title=msg||'';
@@ -6934,11 +6964,14 @@ function barEls(){return {pin:document.getElementById('pinBtn'),jr:jrBtnEl,searc
 function barLabel(id){return {pin:T.pins,jr:T.jrTi,search:T.srchTi,mk:M('envLbl'),sync:BSt('sync'),rm:T.rmTitle,nb:T.nb,pj:T.projects,gear:T.settings,pn:BSt('panel')}[id]||id}
 function barAvail(id){if(id==='rm')return S.rmOn!==false;if(id==='mk')return !!S.mailOn;if(id==='sync')return !!(SYNC_OK&&S.syncOn);return true}
 function barGet(raw){
-  var b=barClean(S.bar)||BAR_DEF,out={l:[],r:[],p:[],f:null,a:[null,null],b:[null,null]},seen={},over=[];
+  var b=barClean(S.bar)||BAR_DEF,out={l:[],r:[],p:[],f:null,a:[null,null],b:[null,null],t:[null,null]},seen={},over=[];
   ['a','b'].forEach(function(k){var v=b[k],r=[null,null];if(v)for(var i=0;i<2;i++){if(v[i]&&!seen[v[i]]){seen[v[i]]=1;r[i]=v[i]}}out[k]=r});
   var fl=b.f==='pn',pnOn=!S.panelOff&&!fl,pnSide=null;
   if(!pnOn)['a','b'].forEach(function(k){out[k]=out[k].map(function(v){return v==='pn'?null:v})});
   if(pnOn)pnSide=b.l.indexOf('pn')>=0?'l':b.r.indexOf('pn')>=0?'r':(S.panelSide==='r'?'r':'l');
+  /* the panel icon can also sit at the end of the bottom bar (while the 10-year tab is off) */
+  var pnT=!!(S.noDec&&pnOn&&!seen.pn&&b.t&&b.t.indexOf('pn')>=0);
+  if(pnT)seen.pn=1;
   /* each side of the top bar has three places; the panel icon takes one of them, '_' is an empty one */
   ['l','r'].forEach(function(side){
     var a=[];
@@ -6956,6 +6989,8 @@ function barGet(raw){
     }
     out[side]=a;
   });
+  /* the two places at the end of the bottom bar: only while the 10-year tab is off (otherwise those icons wait in the panel) */
+  var tOcc=[];(b.t||[]).forEach(function(id){if(id==='pn'){if(pnT&&tOcc.indexOf('pn')<0)tOcc.push('pn');return}if(id&&!seen[id]){seen[id]=1;if(S.noDec)tOcc.push(id);else over.push(id)}});
   b.p.forEach(function(id){if(seen[id])return;seen[id]=1;out.p.push(id)});
   out.p=out.p.concat(over);
   var f=b.f===undefined?'rm':b.f;
@@ -6965,6 +7000,16 @@ function barGet(raw){
     if(r.length>=3){if(si>=0)r.splice(si,1);else{var e=r.length-1;if(r[e]==='gear'||r[e]==='pn')e=0;var ev=r.splice(e,1)[0];if(ev&&ev!=='pn'&&ev!=='gear')out.p.push(ev);else if(ev)r.unshift(ev)}}
   }
   if(!seen.gear){seen.gear=1;room();out.r.push('gear')}
+  if(S.noDec){
+    /* Timeless Notes keeps its own place in the bottom bar unless it was moved elsewhere; Projects sits there only when it was dropped there before */
+    var F=[];
+    if(S.pjBot&&!seen.pj){seen.pj=1;F.push('pj')}
+    if((!S.nbOut||!seen.nb)&&tOcc.indexOf('nb')<0)F.push('nb');
+    if(S.pjLast&&F.length===2)F.reverse();
+    var tArr=tOcc.concat(F);
+    while(tArr.length>2){var evi=0;while(evi<tArr.length-1&&tArr[evi]==='pn')evi++;out.p.push(tArr.splice(evi,1)[0])}
+    out.t=tArr.length===2?tArr:(tArr.length===1?[null,tArr[0]]:[null,null]);
+  }
   if(S.panelOff&&!raw){var gi=out.p.indexOf('gear');out.p=[];if(gi>=0){if(out.r.length>=3)out.r.pop();out.r.push('gear')}}
   while(out.r.length>0&&out.r.length<3)out.r.unshift('_');/* the right side is right-aligned: show it that way in the settings too */
   ['l','r'].forEach(function(k){if(out[k].every(function(v){return v==='_'}))out[k]=[]});
@@ -6991,7 +7036,7 @@ function barPlace(sl,sr,sa,sb){
   spOpen=false;spKey='';spPushReset();var pn=pnBtnGet();
   if(spStrip&&spStrip.parentNode)spStrip.parentNode.removeChild(spStrip);
   var B=barGet(),els=barEls(),jrOk=true;
-  Object.keys(els).forEach(function(k){if(els[k])els[k].setAttribute('data-bid',k)});
+  Object.keys(els).forEach(function(k){if(els[k]){els[k].setAttribute('data-bid',k);els[k].classList.remove('intail')}});pnBtnGet().classList.remove('intail');
   jrNavBtn();
   var ps=null;
   /* a pill hugs its icons: blank places are never drawn, so a lone icon leaves no empty space around it (the three places only show as rings while an icon is carried) */
@@ -7013,6 +7058,7 @@ function barPlace(sl,sr,sa,sb){
   }else spStrip=null;
   syBtnEl.hidden=!barAvail('sync');
   rmBarGet().hidden=!barAvail('rm');
+  tailPlace();
   spUpdate();gearPend();
 }
 var spOpen=false,pnBtn=null,spStrip=null,spKey='',spHover=false,spHT=null,spNoH=false;
@@ -7023,7 +7069,7 @@ function spToggle(){if(spOpen){if(spHover){spHover=false}else{spNoH=true;spClose
 function spSide(){var b=barClean(S.bar);if(b){if(b.l.indexOf('pn')>=0)return 'l';if(b.r.indexOf('pn')>=0)return 'r'}return S.panelSide==='r'?'r':'l'}
 function spFloat(){var b=barClean(S.bar)||BAR_DEF;return b.f==='pn'&&!S.panelOff}
 /* the panel icon can also sit in one of the two places beside the date: its strip then opens like the floating one, from wherever the icon is */
-function spHead(){if(S.panelOff)return false;var B=barGet();return B.a.indexOf('pn')>=0||B.b.indexOf('pn')>=0}
+function spHead(){if(S.panelOff)return false;var B=barGet();return B.a.indexOf('pn')>=0||B.b.indexOf('pn')>=0||B.t.indexOf('pn')>=0}
 function spFx(){return spFloat()||spHead()}
 function spAnch(){return spFloat()?rmEl0:pnBtn}
 function flDir(){
@@ -7092,10 +7138,19 @@ function pnSlots(){
 /* the Timeless Notes icon's own place at the end of the bottom bar: a drop target while it is somewhere else */
 /* the end of the bottom bar holds the Projects and Timeless Notes chips. While one is somewhere else, these are its drop places (a ring on the other chip swaps the two; with the other chip alone there are two places, before or after it) */
 function tailSlots(id){
-  if(id!=='nb'&&id!=='pj')return [];
+  if(!S.noDec&&id!=='nb')return [];
+  if(id==='pn'&&(S.panelOff||!pnBtn))return [];
   var bx=document.getElementById('tabs');if(!bx||!bx.offsetWidth)return [];
   var r=bx.getBoundingClientRect();if(r.width<40)return [];
   var cs=getComputedStyle(bx),pr=parseFloat(cs.paddingRight)||0,xE=r.right-pr-23,xL=xE-48,y=r.top+r.height/2;
+  if(S.noDec){
+    /* with the 10-year tab off the end of the bar has two places for any icon: with none (or only this icon) there it is the last place; with one other icon, before it or on it; with two, either */
+    var tB=barGet(true).t,others=tB.filter(function(v){return v&&v!==id}).length,mine=tB.indexOf(id);
+    function tk(i,x){return {side:'t',idx:i,x:x,y:y,w:46,own:mine===i}}
+    if(others===0)return [tk(1,xE)];
+    if(others===1)return [tk(0,xL),tk(1,xE)];
+    return [tk(0,xL),tk(1,xE)];
+  }
   var nbIn=!nbBarShown(),pjIn=pjBotShown(),last=!!S.pjLast;
   var me=id==='nb'?nbIn:pjIn,other=id==='nb'?pjIn:nbIn;
   function mk(x,pl){return {side:'home',idx:0,x:x,y:y,w:46,pjLast:pl}}
@@ -7158,9 +7213,9 @@ function pnApply(nb){
 }
 /* a docked panel icon dropped on a place that is taken swaps with it: the icon that was there takes the panel icon's old place */
 function pnSwap(B,side,idx){
-  var nb={l:B.l.slice(),r:B.r.slice(),p:B.p.slice(),f:B.f,a:B.a.slice(),b:B.b.slice()},old=null;
+  var nb={l:B.l.slice(),r:B.r.slice(),p:B.p.slice(),f:B.f,a:B.a.slice(),b:B.b.slice(),t:B.t?B.t.slice():[null,null]},old=null;
   ['l','r'].forEach(function(k){var i=nb[k].indexOf('pn');if(i>=0)old={k:k,i:i}});
-  ['a','b'].forEach(function(k){var i=nb[k].indexOf('pn');if(i>=0)old={k:k,i:i}});
+  ['a','b','t'].forEach(function(k){var i=nb[k].indexOf('pn');if(i>=0)old={k:k,i:i}});
   if(!old)return null;
   ['l','r'].forEach(function(k){while(nb[k].length<3)nb[k].push('_')});
   function get(k,i){var v=nb[k][i];return v&&v!=='_'?v:null}
@@ -7203,7 +7258,9 @@ function pnPullWire(b){
       st.on=true;if(spOpen)spClose();spNoH=true;
       ghost=h('div',{class:'pnghost','aria-hidden':'true',html:pnIcon()});document.body.appendChild(ghost);lifts(function(c){c.add('pnlift')});
     }
-    var sn=pnSlotNear(e.clientX,e.clientY,32);st.snap=sn;pnMagShow(sn);
+    var sn=pnSlotNear(e.clientX,e.clientY,32);
+    tailSlots('pn').forEach(function(hm){var dh=Math.hypot(e.clientX-hm.x,e.clientY-hm.y);if(dh<=34&&(!sn||dh<Math.hypot(e.clientX-sn.x,e.clientY-sn.y)))sn=hm});
+    st.snap=sn;pnMagShow(sn);
     var cx=sn?sn.x:e.clientX,cy=sn?sn.y:e.clientY;
     ghost.style.left=Math.round(cx-23)+'px';ghost.style.top=Math.round(cy-23)+'px';
     st.x=e.clientX;st.y=e.clientY;e.preventDefault();
@@ -7431,22 +7488,24 @@ function flUpdate(){
 function barSetNodes(){
   var box=h('div',{class:'barbox'});
   /* where the Timeless Notes icon sits in a layout: a group letter, or 'x' when it is hidden */
-  function nbGrp(b){b=b||BAR_DEF;if(b.f==='nb')return 'f';var g=null;['l','r','p'].forEach(function(k){if(b[k]&&b[k].indexOf('nb')>=0)g=k});['a','b'].forEach(function(k){if(b[k]&&b[k].indexOf('nb')>=0)g=k});return g||'x'}
+  function nbGrp(b){b=b||BAR_DEF;if(b.f==='nb')return 'f';var g=null;['l','r','p'].forEach(function(k){if(b[k]&&b[k].indexOf('nb')>=0)g=k});['a','b','t'].forEach(function(k){if(b[k]&&b[k].indexOf('nb')>=0)g=k});return g||'x'}
   function save(nb){
     /* once the icon is moved to any place of the top bar or panel, the bottom bar gives up its own copy (no icon twice); hiding it brings the bottom one back */
     var og=nbGrp(barClean(S.bar)||BAR_DEF),ng=nbGrp(barClean(nb)||nb);if(og!==ng)S.nbOut=(ng!=='x');
     barPjSync(nb);S.bar=nb;persist();buildTabs();render();spUpdate();draw()
   }
-  function copy(B){return {l:B.l.slice(),r:B.r.slice(),p:B.p.slice(),f:B.f,a:B.a.slice(),b:B.b.slice()}}
+  function copy(B){return {l:B.l.slice(),r:B.r.slice(),p:B.p.slice(),f:B.f,a:B.a.slice(),b:B.b.slice(),t:B.t?B.t.slice():[null,null]}}
   var GRIP='<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><circle cx="9" cy="6" r="1.6"/><circle cx="15" cy="6" r="1.6"/><circle cx="9" cy="12" r="1.6"/><circle cx="15" cy="12" r="1.6"/><circle cx="9" cy="18" r="1.6"/><circle cx="15" cy="18" r="1.6"/></svg>';
   function draw(){
     box.innerHTML='';
     var B=barGet(true),els=barEls();
-    var hid=BAR_IDS.filter(function(id){return B.l.indexOf(id)<0&&B.r.indexOf(id)<0&&B.p.indexOf(id)<0&&B.f!==id&&B.a.indexOf(id)<0&&B.b.indexOf(id)<0});
+    var hid=BAR_IDS.filter(function(id){return B.l.indexOf(id)<0&&B.r.indexOf(id)<0&&B.p.indexOf(id)<0&&B.f!==id&&B.a.indexOf(id)<0&&B.b.indexOf(id)<0&&B.t.indexOf(id)<0});
     function icon(id){return id==='pn'?pnIcon():(id==='sync'?SYNC_I:els[id].innerHTML)}
     function applyMove(id,to,idx){return barMove(B,id,to,idx)}
     function okTo(id,to,from){
       if(to==='x'&&id==='gear')return false;
+      if(to==='x'&&id==='nb'&&S.noDec)return false;
+      if(to==='t'&&!S.noDec)return false;
       if(id==='pn'&&(to==='p'||to==='x'))return false;
       if(to==='l'||to==='r'){var n=B[to].filter(function(v){return v!=='_'&&v!==id}).length;if(n>=3)return false}
       return true;
@@ -7530,6 +7589,19 @@ function barSetNodes(){
       tb3.appendChild(h('div',{class:'bartb'},[h('div',{class:'bargh',text:gd[1]}),zone]));
     });
     box.appendChild(tb3);
+    /* the end of the bottom bar: two places that exist while the 10-year tab is off */
+    if(S.noDec){
+      var tz=h('div',{class:'bardz barchips','data-g':'t','data-o':'h'});
+      for(var tk=0;tk<2;tk++){
+        var tid=B.t[tk],tsl=h('div',{class:'barslot','data-k':tk});
+        if(tid){
+          var tc=h('div',{class:'barchip','data-id':tid,'data-g':'t',title:barLabel(tid)},[h('span',{class:'bari',html:icon(tid)}),h('span',{class:'barcl',text:barLabel(tid)})]);
+          wire(tc,tc,tid,'t');tsl.appendChild(tc);
+        }else tsl.appendChild(h('div',{class:'barempty'}));
+        tz.appendChild(tsl);
+      }
+      box.appendChild(h('div',{class:'bartb2 bartbd bartbl'},[h('div',{class:'bartb'},[h('div',{class:'bargh',text:BSt('gt')}),tz])]));
+    }
     /* top bar: left and right side by side, like the bar itself */
     var tb=h('div',{class:'bartb2 bartbd bartbl'});
     [['l',BSt('gl')],['r',BSt('gr')]].forEach(function(gd){
@@ -7553,7 +7625,7 @@ function barSetNodes(){
       if(!ids.length)cell.appendChild(none());
       ids.forEach(function(id){
         var sel=h('select',{class:'barsel','aria-label':barLabel(id)});
-        [['l',BSt('ol')],['r',BSt('or')],['a',BSt('oa')],['b',BSt('ob')],['p',BSt('op')],['f',BSt('of')],['x',BSt('ox')]].forEach(function(o){
+        [['l',BSt('ol')],['r',BSt('or')],['a',BSt('oa')],['b',BSt('ob')]].concat(S.noDec?[['t',BSt('ot')]]:[],[['p',BSt('op')],['f',BSt('of')],['x',BSt('ox')]]).forEach(function(o){
           var op=h('option',{value:o[0],text:o[1]});
           if(o[0]===g)op.selected=true;
           if(!okTo(id,o[0],g))op.disabled=true;
@@ -7604,7 +7676,7 @@ function openBarSet(){
   showSheet(p,true);
 }
 /* press and hold any icon, then drop it in another place of the layout (Settings has the same thing as a list) */
-function barNbGrp(b){b=b||BAR_DEF;if(b.f==='nb')return 'f';var g=null;['l','r','p'].forEach(function(k){if(b[k]&&b[k].indexOf('nb')>=0)g=k});['a','b'].forEach(function(k){if(b[k]&&b[k].indexOf('nb')>=0)g=k});return g||'x'}
+function barNbGrp(b){b=b||BAR_DEF;if(b.f==='nb')return 'f';var g=null;['l','r','p'].forEach(function(k){if(b[k]&&b[k].indexOf('nb')>=0)g=k});['a','b','t'].forEach(function(k){if(b[k]&&b[k].indexOf('nb')>=0)g=k});return g||'x'}
 function barCommit(nb){
   if(nb.l.indexOf('pn')>=0)S.panelSide='l';else if(nb.r.indexOf('pn')>=0)S.panelSide='r';
   var og=barNbGrp(barClean(S.bar)||BAR_DEF),ng=barNbGrp(barClean(nb)||nb);if(og!==ng)S.nbOut=(ng!=='x');
@@ -7612,6 +7684,7 @@ function barCommit(nb){
 }
 function barOkTo(B,id,to){
   if(to==='x'&&id==='gear')return false;
+  if(to==='t'&&!S.noDec)return false;
   if(id==='pn'&&(to==='p'||to==='x'))return false;
   if(to==='l'||to==='r'){var n=B[to].filter(function(v){return v!=='_'&&v!==id}).length;if(n>=3)return false}
   return true;
@@ -7620,8 +7693,8 @@ function barOkTo(B,id,to){
 function barReplaceIn(B,id,side,idx){
   if(side!=='l'&&side!=='r')return null;
   var X=B[side][idx];if(!X||X==='_'||X===id||X==='pn'||id==='pn')return null;
-  if(['l','r','a','b'].some(function(k){return B[k].indexOf(id)>=0}))return null;
-  var nb={l:B.l.slice(),r:B.r.slice(),p:B.p.slice(),f:B.f,a:B.a.slice(),b:B.b.slice()};
+  if(['l','r','a','b','t'].some(function(k){return B[k]&&B[k].indexOf(id)>=0}))return null;
+  var nb={l:B.l.slice(),r:B.r.slice(),p:B.p.slice(),f:B.f,a:B.a.slice(),b:B.b.slice(),t:B.t?B.t.slice():[null,null]};
   var ip=nb.p.indexOf(id);if(ip>=0)nb.p.splice(ip,1);
   if(nb.f===id)nb.f=null;
   nb[side][idx]=id;nb.p.push(X);
@@ -7630,8 +7703,8 @@ function barReplaceIn(B,id,side,idx){
 /* dropping on an icon: the two swap places */
 function barSwap(B,id,to,k){
   var X=B[to][k];if(!X||X==='_'||X===id)return null;
-  var nb={l:B.l.slice(),r:B.r.slice(),p:B.p.slice(),f:B.f,a:B.a.slice(),b:B.b.slice()},done=false,g,i;
-  for(var gi=0;gi<4&&!done;gi++){g='lrab'.charAt(gi);i=nb[g].indexOf(id);if(i>=0){nb[g][i]=X;done=true}}
+  var nb={l:B.l.slice(),r:B.r.slice(),p:B.p.slice(),f:B.f,a:B.a.slice(),b:B.b.slice(),t:B.t?B.t.slice():[null,null]},done=false,g,i;
+  for(var gi=0;gi<5&&!done;gi++){g='lrabt'.charAt(gi);i=nb[g].indexOf(id);if(i>=0){nb[g][i]=X;done=true}}
   if(!done){i=nb.p.indexOf(id);if(i>=0){nb.p[i]=X;done=true}}
   if(!done&&nb.f===id){if(X==='pn')return null;nb.f=X;done=true}
   if(!done){if(X==='pn'||X==='gear')return null;done=true}/* the dragged icon was hidden: the other one takes its place there */
@@ -7686,6 +7759,7 @@ function barQuickMove(id,pid,px,py,src){
     document.body.classList.remove('bardragging');
     if(src&&src.classList)src.classList.remove('pnlift');
     if(!commit||!tgt||tgt.t==='cancel')return;
+    if(tgt.t==='home'&&tgt.hm&&tgt.hm.side==='t'){if(tgt.hm.own)return;if(id==='pj')S.pjBot=false;barCommit(barMove(B,id,'t',tgt.hm.idx));return}
     if(tgt.t==='x'||tgt.t==='home'){if(id==='pj')S.pjBot=(tgt.t==='home');if(tgt.t==='home'&&tgt.hm&&tgt.hm.pjLast!==null&&tgt.hm.pjLast!==undefined)S.pjLast=tgt.hm.pjLast;barCommit(barMove(B,id,'x',Infinity))}
     else if(tgt.t==='p')barCommit(barMove(B,id,'p',Infinity));
     else if(tgt.t==='s'){var sl=tgt.r.s;barCommit(tgt.r.has?(barReplaceIn(B,id,sl.side,sl.idx)||barSwap(B,id,sl.side,sl.idx)):barMove(B,id,sl.side,sl.idx))}
@@ -11782,7 +11856,7 @@ function rmBtnEl(){
     function end(e){
       if(!rmDrag||e.pointerId!==rmDrag.id)return;
       var mv=rmDrag.moved,held=rmDrag.armed,sn=rmDrag.snap;clearTimeout(rmDrag.tm);rmDrag=null;b.classList.remove('drag');pnMagShow(null);nbHomeRing(null);flRingsHide();
-      if(mv&&sn&&b._fl&&e.type==='pointerup'){rmSkip=true;setTimeout(function(){rmSkip=false},80);if(sn.side==='home'){var hid0=b._fl==='pj'?'pj':'nb';if(hid0==='pj')S.pjBot=true;if(sn.pjLast!==null&&sn.pjLast!==undefined)S.pjLast=sn.pjLast;barCommit(barMove(barGet(true),hid0,'x',Infinity))}else if(sn.side==='panel')barCommit(barMove(barGet(true),b._fl,'p',Infinity));else if(b._fl==='pn')pnDockTo(sn.side,sn.idx);else{var bg=barGet(true);barCommit(barReplaceIn(bg,b._fl,sn.side,sn.idx)||barMove(bg,b._fl,sn.side,sn.idx))}return}
+      if(mv&&sn&&b._fl&&e.type==='pointerup'){rmSkip=true;setTimeout(function(){rmSkip=false},80);if(sn.side==='t'){if(b._fl==='pn')pnDockTo('t',sn.idx);else if(!sn.own){if(b._fl==='pj')S.pjBot=false;barCommit(barMove(barGet(true),b._fl,'t',sn.idx))}}else if(sn.side==='home'){var hid0=b._fl==='pj'?'pj':'nb';if(hid0==='pj')S.pjBot=true;if(sn.pjLast!==null&&sn.pjLast!==undefined)S.pjLast=sn.pjLast;barCommit(barMove(barGet(true),hid0,'x',Infinity))}else if(sn.side==='panel')barCommit(barMove(barGet(true),b._fl,'p',Infinity));else if(b._fl==='pn')pnDockTo(sn.side,sn.idx);else{var bg=barGet(true);barCommit(barReplaceIn(bg,b._fl,sn.side,sn.idx)||barMove(bg,b._fl,sn.side,sn.idx))}return}
       if(mv){rmSavePos();rmSkip=true;setTimeout(function(){rmSkip=false},80)}
       else if(held){rmSkip=true;setTimeout(function(){rmSkip=false},80)}
     }
@@ -14742,7 +14816,7 @@ setInterval(function(){try{syncWarnUpdate()}catch(e){}},60000);
 window.addEventListener('offline',function(){try{clearTimeout(autoTimer);syncBtnUpdate()}catch(e){}});
 window.addEventListener('online',function(){try{syncBtnUpdate();if(SYNC_OK&&S.syncOn&&S.dirty)autoPushSoon();if(typeof mkActive==='function'&&mkActive())mkSync(false)}catch(e){}});
 /* the settings cog only carries the sync dot when the sync icon has no place of its own (top bar or panel); otherwise the dot sits on that icon / the panel sun */
-function syHome(){var B=barGet();return B.l.indexOf('sync')>=0||B.r.indexOf('sync')>=0||B.a.indexOf('sync')>=0||B.b.indexOf('sync')>=0||(!S.panelOff&&B.p.indexOf('sync')>=0)}
+function syHome(){var B=barGet();return B.l.indexOf('sync')>=0||B.r.indexOf('sync')>=0||B.a.indexOf('sync')>=0||B.b.indexOf('sync')>=0||B.t.indexOf('sync')>=0||(!S.panelOff&&B.p.indexOf('sync')>=0)}
 /* with no internet nothing is suggested or attempted: the pending state stays quiet and sync resumes by itself once the connection is back */
 function netOk(){return navigator.onLine!==false}
 function gearPend(){var g=document.getElementById('gear');if(g)g.classList.toggle('pend',!!(SYNC_OK&&S.syncOn&&S.dirty&&!syncBusy&&netOk())&&!syHome())}
@@ -15618,6 +15692,7 @@ var HELP_DEMO={
 var UPD={
 tr:[
 ['Son güncellemeler',[
+    ['Alt çubuğun ucu her simgeye açık','10 Yıl sekmesini kapatınca alt çubukta boşalan iki yere Projeler ve Zamansız Notlar’ın yanında Günlük, Arama, Mektuplar gibi her simgeyi bırakabilirsiniz: simgeyi basılı tutup sürükleyin ya da Ayarlar › Üst bar ve panel’den seçin. 10 Yıl’ı yeniden açarsanız bu simgeler panele geçer.'],
     ['Yeni tanıtım filmi','Tanıtım filmi Projeler, Zamansız notlar, Link arşivi, oynatıcı ve alt çubuk düzenini de anlatıyor; Nasıl kullanılır bölümü de yenilendi.'],
     ['Yüzen oynatıcı','Video artık küçük, ince çerçeveli bir pencerede açılır: köşesinden boyutlandırır, sürükleyip köşeye ya da ekran kenarına saklarsınız (çalmaya devam eder). Önceki/sonraki ile listede gezebilir, “sırayla oynat” ile hepsini art arda çalabilirsiniz.'],
     ['Videoyu uygulamada oynatın','Link arşivinde YouTube, Instagram, TikTok ve Spotify linklerinin simgesine dokununca video ya da parça bir pencerede oynar. Oynatıcı yalnızca dokununca yüklenir; ada dokunmak yine siteyi açar.'],
@@ -15700,6 +15775,7 @@ tr:[
 ],
 en:[
 ['Latest updates',[
+    ['Any icon at the end of the bottom bar','With the 10-year tab off, the two places freed at the end of the bottom bar take any icon, not just Projects and Timeless Notes: hold an icon and drag it there, or choose it in Settings › Top bar and panel. If you turn the 10-year tab back on, those icons move to the panel.'],
     ['New intro film','The intro film now also covers Projects, Timeless notes, the link archive, the player and the bottom bar layout; the How to use section is refreshed too.'],
     ['Floating player','The video opens in a small window with a thin frame: resize it from the corner, drag it to a corner or tuck it behind the screen edge (it keeps playing). Step with previous/next, or use “play in order” to play the whole list.'],
     ['Play videos in the app','In the link archive, tapping the icon of a YouTube, Instagram, TikTok or Spotify link plays it in a window. The player loads only when you tap; tapping the name still opens the site.'],
@@ -15810,7 +15886,7 @@ function openInstall(back){
   p.appendChild(ol);
   showSheet(p,true);
 }
-var UPD_IC=[['play','play','play','arch','srch','arch','mk','sy','set','arch','tbr','tbr','tbr','pj','nbd','nbd','set','jr','jr','set','arch','set','add','sy','pin','nbd','upd','nbd','tbr','cal','pin','ent','arch','pjd','play','rep','tbr','rtn','rtn','jr','srch','lock','cal','play','upd','set','pjd','pjd','set','cal','cal','lock','nbd','add','nbd','cld','cal','arch','sy','sy','ent','arch','set','add','rep','pin','rep','rm','rm','bub','rpn','tbl','upd'],['rep','arch','img','nbd','set','trash',null]];
+var UPD_IC=[['tbr','play','play','play','arch','srch','arch','mk','sy','set','arch','tbr','tbr','tbr','pj','nbd','nbd','set','jr','jr','set','arch','set','add','sy','pin','nbd','upd','nbd','tbr','cal','pin','ent','arch','pjd','play','rep','tbr','rtn','rtn','jr','srch','lock','cal','play','upd','set','pjd','pjd','set','cal','cal','lock','nbd','add','nbd','cld','cal','arch','sy','sy','ent','arch','set','add','rep','pin','rep','rm','rm','bub','rpn','tbl','upd'],['rep','arch','img','nbd','set','trash',null]];
 function upIc(k){
   var G=function(d){return '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+d+'</svg>'};
   return {tbr:'<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="9.5" width="18" height="5" rx="2.5"/><path d="M6.5 12h5"/></svg>',rtn:RT_I,add:'<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M12 8v6M9 11h6"/></svg>',pin:NOTE,sy:SYNC_I,dec:DEC_I,ent:ENT_I,rm:ALARM_I,bub:ALARM_I,rpn:REP_I,rep:REP_I,arch:ARCH_I,img:IMG_I,nbd:NB_I,trash:TRASH_I,cal:CAL_I,cld:wxIcon('part',20),
@@ -16309,7 +16385,7 @@ function openSettings(){
       bcell(T.wxTitle,'<path d="M18 10h-1.3A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/>',W.on,function(v){W.on=v;wxSave();render();openSettings();if(v)wxFetch(false)}),
       bcell(T.selbarT,'<path d="M6 18L12 5l6 13M8.6 13h6.8M5 21.5h14"/>',S.selbar!==false,function(v,sw){S.selbar=v;persist();sbHide();sw.setAttribute('aria-checked',String(v))}),
       bcell(T.tbarT,'<path d="M3 5h18"/><path d="M3 5h9" stroke-width="3"/><path d="M6 12h12M6 17h8"/>',S.tbar!==false,function(v,sw){S.tbar=v;persist();render();sw.setAttribute('aria-checked',String(v))}),
-      bcell(T.decOffT,'<path d="M4 8h16M4 12h10M4 16h6"/><path d="M16 14l4 4M20 14l-4 4"/>',!S.noDec,function(v){S.noDec=!v;if(!v&&view==='decade')view='year';if(v&&S.pjBot){S.pjBot=false;S.bar=barMove(barGet(true),'pj','p',Infinity)}persist();buildTabs();render();openSettings()}),
+      bcell(T.decOffT,'<path d="M4 8h16M4 12h10M4 16h6"/><path d="M16 14l4 4M20 14l-4 4"/>',!S.noDec,function(v){if(v&&S.noDec){/* the 10-year tab is back: icons from the two end places go to the panel (Timeless Notes returns to its own tab) */var bt=barGet(true);bt.t.slice().forEach(function(tid){if(!tid)return;if(tid==='nb'){S.nbOut=false;bt=barMove(bt,'nb','x',Infinity)}else if(tid==='pn')bt=barMove(bt,'pn',S.panelSide==='r'?'r':'l',Infinity);else bt=barMove(bt,tid,'p',Infinity)});S.pjBot=false;S.bar=bt}S.noDec=!v;if(!v&&view==='decade')view='year';persist();buildTabs();render();openSettings()}),
       bcell(T.rtShow,'<path d="M3.5 6.5l1.6 1.6 2.9-3.2M3.5 12.5l1.6 1.6 2.9-3.2M3.5 18.5l1.6 1.6 2.9-3.2M11.5 7h9M11.5 13h9M11.5 19h9"/>',S.rtOn!==false,function(v){S.rtOn=v;persist();render();openSettings()}),
       bcell(T.hideDone,'<path d="M3 12s3.4-6 9-6 9 6 9 6-3.4 6-9 6-9-6-9-6z"/><circle cx="12" cy="12" r="2.6"/><path d="M4.5 4.5l15 15"/>',S.hideDone,function(v){S.hideDone=v;revealDone=false;justDone={};persist();queueSave();render();openSettings()}),
       bcell(T.rmBubble,'<circle cx="12" cy="13" r="7.5"/><path d="M12 9.5V13l2.4 1.6M4.5 5.5L8 3M19.5 5.5L16 3"/>',S.rmOn!==false,function(v){S.rmOn=v;persist();rmUpdate()}),
