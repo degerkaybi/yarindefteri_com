@@ -1,7 +1,9 @@
 {
   "name": "Yarın Defteri",
+  "id": "./",
+  "lang": "tr",
   "short_name": "Yarın Defteri",
-  "description": "Gün, hafta, ay, yıl ve 10 yıl sayfalı planlama defteri",
+  "description": "Gün, hafta, ay, yıl ve 10 yıl sayfalı planlama defteri · Layered planner: day, week, month, year, 10 years",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
@@ -24,5 +26,10 @@
       "type": "image/png",
       "purpose": "maskable"
     }
+  ],
+  "theme_color": "#f2ede2",
+  "categories": [
+    "productivity",
+    "lifestyle"
   ]
 }
