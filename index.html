@@ -2880,6 +2880,8 @@ button.plsg::before{content:'';position:absolute;left:0;right:0;top:19px;height:
 .welc .wnote .dhead{padding:11px 12px;font:500 13px/1.2 var(--sans);letter-spacing:0;color:var(--ink-soft)}
 .welc .wnote .dbody{padding:0 12px 6px}.welc .wnote .snote{margin:0 0 6px}
 .anote{margin:8px 0 4px}
+.snote.nimp{margin:8px 4px 10px;padding-left:10px;border-left:3px solid var(--sun);color:var(--ink)}.snote.nimp b{font-weight:700}
+.welc .wnote .snote.nimp{margin:8px 0 6px}
 .welc .wvid{display:flex;align-items:center;gap:12px;width:100%;box-sizing:border-box;padding:12px 14px;border-radius:14px;background:#171a21;color:#f6f3ea;text-align:left;margin:0 0 12px}
 .welc .wvid:hover{background:#1f232c}
 .welc .wvbox{position:relative;width:100%;height:min(250px,36vh);box-sizing:border-box;border-radius:14px;overflow:hidden;background:#0b0c10;margin:0 0 12px;display:flex;justify-content:center}
@@ -3104,7 +3106,7 @@ var TX={
 instIos:['Bu sayfayı Safari’de açın.','Altta (iPad’de üstte) Paylaş düğmesine dokunun.','Listeyi kaydırıp “Ana Ekrana Ekle”yi seçin.','“Ekle”ye dokunun: defter ana ekranda uygulama gibi görünür.'],
 instAnd:['Chrome’da sağ üstteki ⋮ menüsünü açın.','“Uygulamayı yükle” ya da “Ana ekrana ekle”yi seçin.','Onaylayın: simge ana ekrana gelir.'],
 instDesk:['Chrome ya da Edge’de adres çubuğunun sağındaki yükle simgesine (⊕) tıklayın.','Görünmüyorsa ⋮ menüsünden “Uygulamayı yükle” ya da “Yayınla ve paylaş › Kısayol oluştur”u seçin.','Safari’de (Mac): Dosya › Dock’a Ekle. Firefox masaüstünde bunu desteklemez.'],
-updTitle:'Güncellemeler',iabT:'Tarayıcıda açın',noteH:'Küçük bir not',noteB:'Bu bir hobi projesi, ticari bir ürün değil; kesintisiz ya da hatasız çalışacağına söz veremem. Sunucum yok, verileriniz sizin cihazınızda kalıyor: tarayıcı verilerini silerseniz defteriniz de gider. Lütfen Ayarlar → Yedek/Senkron sekmesinden düzenli yedek alın.',iabB1:'Burada <b>Google girişi çalışmaz</b> ve yazdıklarınız yalnızca bu pencerede kalır.',iabB2:'<b>⋯</b> menüsünden tarayıcıda açın ya da bağlantıyı kopyalayıp tarayıcınıza yapıştırın.',iabCopy:'Bağlantıyı kopyala',iabCopied:'Kopyalandı',iabStay:'Burada devam et',repEvery:'Her',repWk:'hafta',repMo:'ay',repYr:'yıl',repMd:'Ayın belirli günü',repMdT:'Her ayın … günü',repMdU:'. günü',repMdNote:'Ay o güne yetmiyorsa ayın son gününe düşer.',rmSerSet:'Her tekrarda hatırlatın',rmSerNote:'Tekrarın düştüğü her günde bu saatte hatırlatır.',rmSerOn:'Her tekrarda hatırlatılacak',rmBubble:'Hatırlatıcı',rmHide:'Balonu kapatın',rmHideNote:'Ayarlar’dan yeniden açabilirsiniz.',rmHidden:'Hatırlatıcı balonu kapatıldı',rmHintOff:'Hatırlatıcı kuruldu, ama ekranda gizli',rmHintOn:'Açın',betaTag:'(beta)',betaNote:'Verilerinizi Yedek/Senkron sekmesinden kaydetmeyi unutmayınız.',updHint:'Yenilikler ve değişiklikler, yeniden eskiye.',howHint:'Her özelliği küçük canlı örneklerle anlatır.',askCancel:'Vazgeçin',
+updTitle:'Güncellemeler',iabT:'Tarayıcıda açın',noteH:'Küçük bir not',noteB:'Bu bir hobi projesi, ticari bir ürün değil; kesintisiz ya da hatasız çalışacağına söz veremem. Sunucum yok, verileriniz sizin cihazınızda kalıyor: tarayıcı verilerini silerseniz defteriniz de gider.',noteW:'<b>iPhone’da Safari, bir hafta açılmayan sitelerin verisini silebilir.</b> Diğer tarayıcılar da, daha seyrek de olsa, cihazın yeri azaldığında aynısını yapabilir. Verilerinizin sizde kalması için defteri <b>ana ekrana ekleyin</b> ve Ayarlar → Yedek/Senkron sekmesinden <b>düzenli yedek alın</b>.',iabB1:'Burada <b>Google girişi çalışmaz</b> ve yazdıklarınız yalnızca bu pencerede kalır.',iabB2:'<b>⋯</b> menüsünden tarayıcıda açın ya da bağlantıyı kopyalayıp tarayıcınıza yapıştırın.',iabCopy:'Bağlantıyı kopyala',iabCopied:'Kopyalandı',iabStay:'Burada devam et',repEvery:'Her',repWk:'hafta',repMo:'ay',repYr:'yıl',repMd:'Ayın belirli günü',repMdT:'Her ayın … günü',repMdU:'. günü',repMdNote:'Ay o güne yetmiyorsa ayın son gününe düşer.',rmSerSet:'Her tekrarda hatırlatın',rmSerNote:'Tekrarın düştüğü her günde bu saatte hatırlatır.',rmSerOn:'Her tekrarda hatırlatılacak',rmBubble:'Hatırlatıcı',rmHide:'Balonu kapatın',rmHideNote:'Ayarlar’dan yeniden açabilirsiniz.',rmHidden:'Hatırlatıcı balonu kapatıldı',rmHintOff:'Hatırlatıcı kuruldu, ama ekranda gizli',rmHintOn:'Açın',betaTag:'(beta)',betaNote:'Verilerinizi Yedek/Senkron sekmesinden kaydetmeyi unutmayınız.',updHint:'Yenilikler ve değişiklikler, yeniden eskiye.',howHint:'Her özelliği küçük canlı örneklerle anlatır.',askCancel:'Vazgeçin',
     askSaveT:'Yedeği dosya olarak kaydedin',askSaveB:'Defteriniz tek bir yedek dosyası olarak cihazınıza iner. Defterde bir şey değişmez.',askSaveGo:'Dosyayı kaydedin',
     askCopyT:'Yedeği metin olarak kopyalayın',askCopyB:'Aynı yedek, dosya yerine <b>metin</b> olarak panoya kopyalanır; bir yere yapıştırıp saklayabilirsiniz. Defterde bir şey değişmez.',askCopyGo:'Metni kopyalayın',
     askRestT:'Yapıştırdığınız metinden yükleyin',askRestB:'Kopyaladığınız yedek metnini yapıştıracağınız bir kutu açılır. Yüklenirse <b>mevcut defterinizin yerine geçer</b>; önce otomatik kopya alınır.',askRestGo:'Kutuyu açın',
@@ -3275,7 +3277,7 @@ syncNote:'Bir kez bağlanın, gerisini Defter halleder: notlarınız Drive’ın
 instIos:['Open this page in Safari.','Tap the Share button at the bottom (at the top on iPad).','Scroll the list and choose \u201cAdd to Home Screen\u201d.','Tap \u201cAdd\u201d: the notebook shows up on your home screen like an app.'],
 instAnd:['In Chrome, open the \u22ee menu at the top right.','Choose \u201cInstall app\u201d or \u201cAdd to Home screen\u201d.','Confirm: the icon lands on your home screen.'],
 instDesk:['In Chrome or Edge, click the install icon (\u2295) at the right end of the address bar.','If you do not see it, use the \u22ee menu: \u201cInstall app\u201d or \u201cCast, save and share \u203a Create shortcut\u201d.','In Safari (Mac): File \u203a Add to Dock. Firefox on desktop does not support this.'],
-updTitle:'Updates',iabT:'Open it in your browser',noteH:'A small note',noteB:'This is a hobby project, not a commercial product, and I can’t promise it will run without interruptions or errors. There is no server: your data stays on your device, so if you clear your browser data your notebook goes with it. Please back up regularly from Settings → Backup/Sync.',iabB1:'Here <b>Google sign-in does not work</b> and what you write stays in this window only.',iabB2:'Use the <b>⋯</b> menu to open it in your browser, or copy the link and paste it into your browser.',iabCopy:'Copy link',iabCopied:'Copied',iabStay:'Continue here',repEvery:'Every',repWk:'week',repMo:'month',repYr:'year',repMd:'Day of the month',repMdT:'Every month on day …',repMdU:'(day)',repMdNote:'If a month is too short, the last day is used.',rmSerSet:'Remind on each repeat',rmSerNote:'Reminds at this time on every day the repeat lands.',rmSerOn:'Reminding on each repeat',rmBubble:'Reminder',rmHide:'Close the bubble',rmHideNote:'You can turn it back on in Settings.',rmHidden:'Reminder bubble closed',rmHintOff:'Reminder set, but it is hidden on screen',rmHintOn:'Show',betaTag:'(beta)',betaNote:'Don\u2019t forget to save your data from the Backup/Sync tab.',updHint:'What is new and changed, newest first.',howHint:'Explains every feature with small live examples.',askCancel:'Cancel',
+updTitle:'Updates',iabT:'Open it in your browser',noteH:'A small note',noteB:'This is a hobby project, not a commercial product, and I can’t promise it will run without interruptions or errors. There is no server: your data stays on your device, so if you clear your browser data your notebook goes with it.',noteW:'<b>On iPhone, Safari can delete the data of sites you haven’t opened for a week.</b> Other browsers can do the same, more rarely, when the device runs low on space. To keep your data with you, <b>add the notebook to your home screen</b> and <b>back up regularly</b> from Settings → Backup/Sync.',iabB1:'Here <b>Google sign-in does not work</b> and what you write stays in this window only.',iabB2:'Use the <b>⋯</b> menu to open it in your browser, or copy the link and paste it into your browser.',iabCopy:'Copy link',iabCopied:'Copied',iabStay:'Continue here',repEvery:'Every',repWk:'week',repMo:'month',repYr:'year',repMd:'Day of the month',repMdT:'Every month on day …',repMdU:'(day)',repMdNote:'If a month is too short, the last day is used.',rmSerSet:'Remind on each repeat',rmSerNote:'Reminds at this time on every day the repeat lands.',rmSerOn:'Reminding on each repeat',rmBubble:'Reminder',rmHide:'Close the bubble',rmHideNote:'You can turn it back on in Settings.',rmHidden:'Reminder bubble closed',rmHintOff:'Reminder set, but it is hidden on screen',rmHintOn:'Show',betaTag:'(beta)',betaNote:'Don\u2019t forget to save your data from the Backup/Sync tab.',updHint:'What is new and changed, newest first.',howHint:'Explains every feature with small live examples.',askCancel:'Cancel',
     askSaveT:'Save the backup as a file',askSaveB:'Your notebook is downloaded to this device as a single backup file. Nothing changes in your notebook.',askSaveGo:'Save the file',
     askCopyT:'Copy the backup as text',askCopyB:'The same backup is copied to the clipboard as <b>text</b> instead of a file, so you can paste it somewhere to keep. Nothing changes in your notebook.',askCopyGo:'Copy the text',
     askRestT:'Restore from pasted text',askRestB:'A box opens where you paste the backup text you copied. If loaded, it <b>replaces your current notebook</b>; an automatic copy is made first.',askRestGo:'Open the box',
@@ -15393,6 +15395,12 @@ function drawer(key,title,kids){
   }});
   return h('div',{class:'sdrawer'},[hd,body]);
 }
+/* the small note about data: a plain paragraph, then the one that matters most, set apart */
+function noteKids(withInstall){
+  var k=[h('p',{class:'snote',text:T.noteB}),h('p',{class:'snote nimp',html:T.noteW})];
+  if(withInstall&&!instStandalone())k.push(h('div',{class:'gbtns'},[h('button',{class:'sbtn',type:'button',onclick:function(){openInstall(openSettings)},text:(instKind()==='desk'?T.instBtnD:T.instBtnM)+' \u203a'})]));
+  return k;
+}
 function bsec(key,title,kids){
   return h('section',{class:'bsec','data-k':key},[h('div',{class:'bhead','data-k':key,text:title}),h('div',{class:'bbody'},kids)]);
 }
@@ -15863,7 +15871,7 @@ var HELP_DEMO={
 var UPD={
 tr:[
 ['Son güncellemeler',[
-    ['Küçük bir not','Karşılama kartına ve Hakkında’ya, bunun bir hobi projesi olduğunu ve düzenli yedek almanız gerektiğini söyleyen kapalı bir çekmece eklendi.'],
+    ['Küçük bir not','Karşılama kartına ve Hakkında’ya, bunun bir hobi projesi olduğunu, verilerin cihazda durduğunu ve nasıl korunacağını (ana ekrana ekleme, yedek) anlatan kapalı bir çekmece eklendi.'],
     ['Instagram içinden açınca uyarı','Instagram gibi uygulamaların kendi tarayıcısında Google girişi çalışmaz; bunu fark edip “tarayıcıda açın” diyen bir kart eklendi.'],
     ['Günlükte okuma modu ve biçim','Okuma modu yazıyı sade bir sayfa gibi gösterir, “Yazı modu” geri döndürür. Yazarken seçili kelimeye link, kalın, vurgu veya çizgi eklenebilir.'],
     ['Küçük düzeltmeler','Kayıt alanı dolarsa hiçbir şey silinmez, yalnızca uyarılırsınız; bozuk bir kayıt ezilmeden ayrı saklanır; küçük düğmelerin dokunma alanı büyüdü.'],
@@ -15950,7 +15958,7 @@ tr:[
 ],
 en:[
 ['Latest updates',[
-    ['A small note','The welcome card and About now have a closed drawer saying this is a hobby project and that you should back up regularly.'],
+    ['A small note','The welcome card and About now have a closed drawer saying this is a hobby project, that your data stays on your device, and how to keep it safe (home screen, backup).'],
     ['A notice when opened inside Instagram','Google sign-in does not work in the browser built into apps like Instagram; a card now says so and shows how to open the app in your browser.'],
     ['Journal reading mode and formatting','Reading mode shows the entry as a plain page; “Writing mode” returns. While writing, a selected word can get a link, bold, highlight or strikethrough.'],
     ['Small fixes','If storage is full, nothing is deleted, you are only warned; a damaged record is kept aside instead of overwritten; small buttons have larger touch areas.'],
@@ -16548,7 +16556,7 @@ function openSettings(){
   })();
   T.aboutIntro.split('\n').forEach(function(t){tabAbout.appendChild(h('p',{class:'snote',text:t}))});
   tabAbout.appendChild(h('div',{class:'ownbox'},[h('div',{class:'ownt',text:T.ownT})].concat(T.ownB.split('\n').map(function(t,i){return h('p',{class:'snote'+(i===3?' ownsm':''),text:t})}))));
-  tabAbout.appendChild(h('div',{class:'anote'},[drawer('anote',T.noteH,[h('p',{class:'snote',text:T.noteB})])]));
+  tabAbout.appendChild(h('div',{class:'anote'},[drawer('anote',T.noteH,noteKids(true))]));
   tabAbout.appendChild(abStick);
   if(typeof syncDrawer!=='undefined'&&syncDrawer){
     tabBk.appendChild(h('div',{class:'syncbox'},[syncDrawer]));
@@ -17378,10 +17386,11 @@ function welcomeStart(){
     if(WEL_VIDEO_LANGS[S.lang]){
       kids.push(welVideoBox());
     }
-    kids.push(h('div',{class:'wnote'},[drawer('wnote',T.noteH,[h('p',{class:'snote',text:T.noteB})])]));
+    kids.push(h('div',{class:'wnote'},[drawer('wnote',T.noteH,noteKids(false))]));
     kids.push(h('button',{class:'wgo',type:'button',text:T.welGo,onclick:end}));
     var c=h('div',{class:'tlcard welc',role:'group','aria-label':T.welT},kids);
     root.appendChild(c);
+    try{c.querySelector('.wnote .dhead').addEventListener('click',function(){setTimeout(function(){try{c.querySelector('.wnote').scrollIntoView({block:'nearest',behavior:'smooth'})}catch(e){}},60)})}catch(x){}
     try{c.querySelector('.wgo').focus({preventScroll:true})}catch(x){}
   }
   var lc=h('div',{class:'tlcard',role:'group','aria-label':'Select your language'},[
