@@ -1,7 +1,7 @@
 
 
 /* Çevrimdışı çalışsın diye: önce ağdan dener (en çok 4 sn bekler), olmazsa kayıtlı kopyayı açar. */
-var CACHE = 'defter-v249';
+var CACHE = 'defter-v250';
 var FILES = ['./', './index.html', './manifest.webmanifest', './icon.svg', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png', './gizlilik.html', './sartlar.html'];
 var WAIT = 4000;
 self.addEventListener('install', function (e) {
