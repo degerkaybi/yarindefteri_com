@@ -1473,6 +1473,7 @@ a.artt{display:block;text-decoration:none;-webkit-tap-highlight-color:transparen
 .arplb::before{content:'';border-left:5px solid currentColor;border-top:3.5px solid transparent;border-bottom:3.5px solid transparent;margin-left:1.5px}
 .arlist.card .artile.pl .arplb{right:6px;bottom:6px}
 .arpv{z-index:7100}
+.arpv:not(.mini){align-items:start;overflow:auto;overscroll-behavior:contain}.arpv:not(.mini) .arpc{margin:auto}
 .arpc{position:relative;box-sizing:border-box;max-width:calc(100vw - 24px);padding:10px 12px 12px;border-radius:20px;background:var(--sheet);color:var(--ink);box-shadow:var(--lift);display:grid;gap:8px}
 .arph{display:flex;align-items:center;gap:4px;min-width:0}
 .arpt{flex:1;min-width:0;font:600 14px/1.3 var(--sans);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-right:4px}
@@ -10343,6 +10344,10 @@ function arPlayerOpen(q,i){
   plDrag(P.head);plResize(P.grip);
   plLoad();
   document.body.appendChild(ov);
+  P.rs=function(){if(PLY)plSize()};
+  if(window.visualViewport)visualViewport.addEventListener('resize',P.rs);
+  window.addEventListener('resize',P.rs);window.addEventListener('orientationchange',P.rs);
+  plSize();
   if(plPref==='mini')plMini();else{document.addEventListener('keydown',P.key,true);P.bX.focus({preventScroll:true})}
 }
 function plLoad(){
@@ -10374,7 +10379,7 @@ function plLoad(){
   plSize();
 }
 function plDims(emb){
-  var k=plKind(emb),w=Math.max(110,Math.min(plMW[k],innerWidth-12)),hh=k==='h'?w*9/16:k==='v'?w*16/9:k==='s'?152:w*1.78,room=innerHeight-90;
+  var k=plKind(emb),w=Math.max(110,Math.min(plMW[k],innerWidth-12)),hh=k==='h'?w*9/16:k==='v'?w*16/9:k==='s'?152:w*1.78,room=Math.max(120,plVis().h-(plCorner.charAt(0)==='b'?196:128));/* the small window hangs 150px above the bottom (or 72px below the top): its height has to fit what is left of the visible screen, so its title bar never leaves the screen */
   if(hh>room&&k!=='s'){w=Math.max(110,w*room/hh);hh=room}
   return {w:Math.round(w),h:Math.round(hh),k:k};
 }
@@ -10389,7 +10394,25 @@ function plSize(){
     card.style.width='calc('+emb.w+' + 24px)';
     if(emb.r)box.style.aspectRatio=emb.r;else box.style.height=emb.h;
     card.classList.remove('nt');
+    plFit();
   }
+}
+/* full window: sit inside the part of the screen that is really visible (the browser's own bars cover the rest) and shrink the video until the whole card, buttons included, fits */
+function plVis(){
+  var vv=window.visualViewport;
+  if(vv&&Math.abs(vv.scale-1)<.02)return {t:vv.offsetTop,h:vv.height};
+  return {t:0,h:window.innerHeight};
+}
+function plFit(){
+  var P=PLY;if(!P||P.mini||!P.ov.isConnected)return;
+  var v=plVis(),card=P.card,box=P.box,emb=P.cur.emb;
+  P.ov.style.bottom='auto';P.ov.style.top=Math.round(v.t)+'px';P.ov.style.height=Math.round(v.h)+'px';
+  var avail=v.h-40,over=card.offsetHeight-avail;
+  if(over<=0)return;
+  var bh=box.offsetHeight,nh=Math.max(120,bh-over);
+  if(emb.r){
+    var f=nh/bh;card.style.width=Math.max(150,Math.round(box.offsetWidth*f+24))+'px';
+  }else box.style.height=Math.round(nh)+'px';
 }
 function plStep(d){
   var P=PLY;if(!P)return;
@@ -10400,6 +10423,7 @@ function plMini(){
   var P=PLY;if(!P||P.mini)return;
   P.mini=true;document.removeEventListener('keydown',P.key,true);
   P.ov.classList.remove('bkask');P.ov.classList.add('mini','c-'+plCorner);
+  P.ov.style.top=P.ov.style.height=P.ov.style.bottom='';
   P.ov.removeAttribute('aria-modal');
   plSize();
   try{if(P.ov.contains(document.activeElement))document.activeElement.blur()}catch(e){}
@@ -10408,7 +10432,7 @@ function plFull(){
   var P=PLY;if(!P||!P.mini)return;
   P.mini=false;P.ov.classList.remove('mini','dock-l','dock-r','c-tl','c-tr','c-bl','c-br');P.ov.classList.add('bkask');
   P.ov.setAttribute('aria-modal','true');
-  ['left','top','right','bottom'].forEach(function(k){P.ov.style[k]=''});
+  ['left','top','right','bottom','height'].forEach(function(k){P.ov.style[k]=''});
   document.addEventListener('keydown',P.key,true);
   plSize();
 }
@@ -10416,6 +10440,7 @@ function plClose(){
   var P=PLY;if(!P)return;
   PLY=null;clearInterval(P.ytT);
   document.removeEventListener('keydown',P.key,true);window.removeEventListener('message',plMsg);
+  if(P.rs){if(window.visualViewport)visualViewport.removeEventListener('resize',P.rs);window.removeEventListener('resize',P.rs);window.removeEventListener('orientationchange',P.rs)}
   P.ov.remove();/* removing the frame ends the sound */
   if(!P.mini&&P.prevFocus&&P.prevFocus.focus&&document.body.contains(P.prevFocus))try{P.prevFocus.focus({preventScroll:true})}catch(e){}
 }
