@@ -2515,7 +2515,15 @@ body.rowdn .nslot>*{transition:margin .18s ease}
 body.rowdn .nslot>.spaway{display:none}
 body.rowdn .backwrap{left:var(--spx,50%);right:auto;bottom:var(--spb,86px);transform:translateX(-50%);width:auto;max-width:none;margin:0;padding:0}
 body.rowdn.backup #page{padding-bottom:114px}
-body.rowdn .toast{position:fixed;left:var(--tx,50%);right:auto;top:auto;bottom:calc(var(--rdb,78px) + var(--rh,50px)/2);translate:-50% 50%;width:max-content;min-width:200px;max-width:min(380px,calc(100vw - 24px));min-height:44px;border-radius:16px}
+body.rowdn .toast{position:fixed;left:var(--tx,50%);right:auto;top:auto;bottom:calc(var(--rdb,78px) + var(--rh,50px) + 8px);translate:-50% 0;width:max-content;min-width:200px;max-width:min(380px,calc(100vw - 24px));min-height:44px;border-radius:16px}
+/* when the gap between the two icon groups is wide enough, the message lives inside it and never covers an icon: the text shrinks to fit (the size is chosen by rowDnUpdate) */
+body.rowdn.tgfit .toast{left:var(--tgl);right:auto;top:auto;bottom:var(--tgb);translate:none;width:var(--tgw);min-width:0;max-width:none;height:var(--tgh);min-height:0;box-sizing:border-box;padding:2px 2px 2px 8px;gap:2px;border-radius:15px;font-size:var(--tfs,12px);line-height:1.15}
+body.rowdn.tgfit .toast .tmsg{display:block;-webkit-line-clamp:unset;line-clamp:unset;max-height:calc(var(--tgh) - 8px);overflow:hidden;overflow-wrap:anywhere}
+body.rowdn .toast .tmsg{-webkit-line-clamp:3;line-clamp:3}
+body.rowdn.tgfit .toast .tact{font-size:inherit;padding:4px 3px}
+body.rowdn.tgfit .toast .tx{width:24px;height:24px;margin-left:0}
+body.rowdn.tgfit .toast .tx svg{width:13px;height:13px}
+body.rowdn.tgfit .toast.err::before{margin-right:-2px;width:6px;height:6px}
 @keyframes toastin{from{opacity:0;transform:translateY(5px)}}
 .backwrap{position:fixed;left:0;right:0;bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:19;display:flex;justify-content:flex-end;max-width:560px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px));pointer-events:none}
 .back{pointer-events:auto;padding:10px 16px;border-radius:999px;background:var(--sheet);border:1px solid var(--blue-soft);color:var(--blue);box-shadow:var(--shadow);font:500 13px/1 var(--sans)}
@@ -7449,6 +7457,14 @@ function rowDnUpdate(){
   ['.nav .nslot.l','.nav .nslot.r'].forEach(function(sel,i){var e=document.querySelector(sel);if(!e||getComputedStyle(e).display==='none')return;var q=e.getBoundingClientRect();if(i===0)lo=Math.max(lo,q.right);else hi=Math.min(hi,q.left)});
   var cx=(lo+hi)/2,tw=(tEl&&!tEl.hidden)?tEl.offsetWidth:0,rb=parseInt(bst.getPropertyValue('--rdb'),10)||78;
   bst.setProperty('--rh',rowH+'px');bst.setProperty('--spx',Math.round(cx)+'px');
+  /* the free box between the two groups, as tall as the groups: messages go inside it */
+  var pe=document.querySelector('.nav .nslot.l')||document.querySelector('.nav .nslot.r'),gw=Math.round(hi-lo)-8,fit=false;
+  if(pe&&gw>=92){var pq=pe.getBoundingClientRect();if(pq.height>0){fit=true;
+    bst.setProperty('--tgl',Math.round(lo+4)+'px');bst.setProperty('--tgw',gw+'px');bst.setProperty('--tgh',Math.round(pq.height)+'px');bst.setProperty('--tgb',Math.round(window.innerHeight-pq.bottom)+'px')}}
+  document.body.classList.toggle('tgfit',fit);
+  if(fit&&tEl&&!tEl.hidden){var tm=tEl.querySelector('.tmsg'),fok=false;if(tm){for(var fz=13;fz>=9;fz-=.5){tEl.style.setProperty('--tfs',fz+'px');if(tm.scrollHeight<=tm.clientHeight+1&&tm.scrollWidth<=tm.clientWidth+1){fok=true;break}}}
+    /* too long to read at 9px in that box: it sits right above the icon row instead, still clear of every icon */
+    if(!fok)document.body.classList.remove('tgfit')}
   bst.setProperty('--tx',Math.round(tw?Math.min(Math.max(cx,12+tw/2),vw-12-tw/2):cx)+'px');
   if(bb&&!bb.hidden){var bh=bb.offsetHeight||35;up=(hi-lo)<bb.offsetWidth+12;bst.setProperty('--spb',Math.round(up?rb+rowH+8:rb+(rowH-bh)/2)+'px')}
   document.body.classList.toggle('backup',up);
