@@ -4193,6 +4193,7 @@ window.addEventListener('storage',function(e){
   }catch(x){return}
   xtabApply();
 });
+document.addEventListener('focusout',function(){if(syncPend)setTimeout(function(){if(syncPend&&!editing()){var sp=syncPend;syncPend=false;if(sp==='draw')render();else if(S.syncOn)syncNow(true,true)}},700)});
 document.addEventListener('focusout',function(){if(xtabPend)setTimeout(function(){if(xtabPend&&!editing())xtabApply()},400)});
 var S=load(),imReadyP=imHydrate(),T=TX[S.lang],pastOpen=false,view='day',anchor=today(),lastToday=dkey(today());
 /* the default top bar changed for brand-new people; anyone who already used the app keeps the layout they had */
@@ -15266,10 +15267,12 @@ function applyState(st){
 }
 function applyRemote(rm){
   if(!(sameItems(S.items,rm.items)&&samePins(rm.pins)&&sameNb(rm.nb)&&sameProj(rm.projects)))safeSave('pull');
-  S.items=rm.items;if(rm.pins)S.pins=rm.pins;if(rm.nb){S.nb=rm.nb;lkResume()}if(rm.projects)S.projects=rm.projects;if(rm.ds)S.decadeStart=rm.ds;S.syncRev=rm.savedAt;S.dirty=false;S.syncLast=Date.now();baseSet(remoteState(rm));persist()
+  S.items=rm.items;if(rm.pins)S.pins=rm.pins;if(rm.nb){S.nb=rm.nb;lkResume()}if(rm.projects)S.projects=rm.projects;if(rm.ds)S.decadeStart=rm.ds;S.syncRev=rm.savedAt;S.dirty=false;S.syncLast=Date.now();baseSet(remoteState(rm));persist();
+  /* the new entries must show without a page reload; while a field is being typed in, wait until it is left */
+  if(editing())syncPend='draw';else render();
 }
 /* ctx.ver: the file version this device last merged with. The file is written only while it is still at that version, and savedAt always grows even when two clocks disagree */
-var staleTry=0,raceTry=0;
+var staleTry=0,raceTry=0,syncPend=false;
 /* saw: the file versions whose content this copy includes (the newest few). A device that finds its own last version missing from it knows the copy was written without it */
 function sawOf(ctx){
   var m={},out=[];
@@ -15372,15 +15375,15 @@ function syncNow(auto,silentOk,gest){
         if(!S.items.length&&!S.pins.length&&!S.projects.length&&!nbCount(S.nb)){takeVer();applyRemote(rm);return endSync('pulled',auto)}
         if(!rm.items.length&&!(rm.pins&&rm.pins.length)&&!(rm.projects&&rm.projects.length)&&!nbCount(rm.nb))return pushNow(id,seq,ctx).then(function(){endSync('pushed',auto)});
         if(sameItems(S.items,rm.items)&&samePins(rm.pins)&&sameNb(rm.nb)&&sameProj(rm.projects)){takeVer();S.syncRev=rm.savedAt;S.dirty=false;S.syncLast=Date.now();baseSet(remoteState(rm));return endSync('ok',auto)}
-        if(auto&&editing())return endSync('skip',auto);
+        if(auto&&editing()){syncPend=true;return endSync('skip',auto)}
         takeVer();return mergeNow(rm,id,auto,ctx);
       }
       if(changed&&(S.dirty||lost)){
-        if(auto&&editing())return endSync('skip',auto);
+        if(auto&&editing()){syncPend=true;return endSync('skip',auto)}
         takeVer();return mergeNow(rm,id,auto,ctx,lost);
       }
       if(changed){
-        if(auto&&editing())return endSync('skip',auto);
+        if(auto&&editing()){syncPend=true;return endSync('skip',auto)}
         takeVer();applyRemote(rm);return endSync('pulled',auto);
       }
       if(S.dirty)return pushNow(id,seq,ctx).then(function(){endSync('pushed',auto)});
@@ -16091,6 +16094,7 @@ var HELP_DEMO={
 var UPD={
 tr:[
 ['Son güncellemeler',[
+['Senkron sonrası ekran','Başka cihazdan gelen girdiler artık sayfayı yenilemeden kendiliğinden görünür.'],
 ['Daha az giriş penceresi','Senkron girişi tarayıcı izin verirse kendiliğinden yenilenir; olmazsa ilk dokunuşta bağlanır. Uygulama açıkken Drive birkaç dakikada bir kontrol edilir.'],
 ['Senkron güvenliği','İki cihazdan ardarda senkronlayınca son girdinin kaybolması giderildi.'],
 ['Üç tema','Açık, ara ve koyu tema artık tek tuşta (Ayarlar).'],
@@ -16187,6 +16191,7 @@ tr:[
 ],
 en:[
 ['Latest updates',[
+['Screen after sync','Entries from another device now appear by themselves, with no page reload.'],
 ['Fewer sign-in prompts','Sync sign-in renews itself where the browser allows it; otherwise the first tap reconnects. Drive is checked every few minutes while the app is open.'],
 ['Safer sync','Fixed the last entry vanishing when syncing from two devices back to back.'],
 ['Three themes','Light, dim and dark in one button (Settings).'],
@@ -16311,7 +16316,7 @@ function openInstall(back){
   p.appendChild(ol);
   showSheet(p,true);
 }
-var UPD_IC=[['sy','sy','set','nbd','set','mk','mk','play','nbd','set','sy','jr','set','tbr','play','play','play','arch','srch','arch','mk','sy','set','arch','tbr','tbr','tbr','pj','nbd','nbd','set','jr','jr','set','arch','set','add','sy','pin','nbd','upd','nbd','tbr','cal','pin','ent','arch','pjd','play','rep','tbr','rtn','rtn','jr','srch','lock','cal','play','upd','set','pjd','pjd','set','cal','cal','lock','nbd','add','nbd','cld','cal','arch','sy','sy','ent','arch','set','add','rep','pin','rep','rm','rm','bub','rpn','tbl','upd'],['rep','arch','img','nbd','set','trash',null]];
+var UPD_IC=['sy',['sy','sy','set','nbd','set','mk','mk','play','nbd','set','sy','jr','set','tbr','play','play','play','arch','srch','arch','mk','sy','set','arch','tbr','tbr','tbr','pj','nbd','nbd','set','jr','jr','set','arch','set','add','sy','pin','nbd','upd','nbd','tbr','cal','pin','ent','arch','pjd','play','rep','tbr','rtn','rtn','jr','srch','lock','cal','play','upd','set','pjd','pjd','set','cal','cal','lock','nbd','add','nbd','cld','cal','arch','sy','sy','ent','arch','set','add','rep','pin','rep','rm','rm','bub','rpn','tbl','upd'],['rep','arch','img','nbd','set','trash',null]];
 function upIc(k){
   var G=function(d){return '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+d+'</svg>'};
   return {tbr:'<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="9.5" width="18" height="5" rx="2.5"/><path d="M6.5 12h5"/></svg>',rtn:RT_I,add:'<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M12 8v6M9 11h6"/></svg>',pin:NOTE,sy:SYNC_I,dec:DEC_I,ent:ENT_I,rm:ALARM_I,bub:ALARM_I,rpn:REP_I,rep:REP_I,arch:ARCH_I,img:IMG_I,nbd:NB_I,trash:TRASH_I,cal:CAL_I,cld:wxIcon('part',20),
