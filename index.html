@@ -13555,6 +13555,8 @@ try{var gc=JSON.parse(localStorage.getItem(GTK)||'null');if(gc&&gc.t&&gc.exp>Dat
 function saveTok(){try{if(gTok)localStorage.setItem(GTK,JSON.stringify({t:gTok,exp:gTokExp}));else localStorage.removeItem(GTK)}catch(e){}}
 /* Instagram, Facebook, TikTok... open links in a window of their own: Google refuses sign-in there, and what is saved there stays apart from the real browser */
 var IAB=/Instagram|FBAN|FBAV|FB_IAB|musical_ly|BytedanceWebview|TikTok|Snapchat/i.test(navigator.userAgent||'');
+/* Safari (and everything on iPhone) blocks the hidden Google sign-in, so there it is not even tried: a tap does it instead */
+var UA_=navigator.userAgent||'',NOSILENT=/iP(hone|ad|od)/.test(UA_)||(/Macintosh/.test(UA_)&&navigator.maxTouchPoints>1)||(/Safari/.test(UA_)&&!/Chrome|Chromium|CriOS|FxiOS|Edg|Android/.test(UA_));
 /* Safari wipes the data of a site that has not been opened for a week (home-screen apps are spared): say so, and point to the two ways out */
 function isSafari(){var u=navigator.userAgent||'';return /Safari\//.test(u)&&!/Chrome|Chromium|CriOS|FxiOS|EdgiOS|Edg\/|EdgA|OPiOS|OPR\/|Android|SamsungBrowser|FBAN|FBAV|Instagram|GSA\//.test(u)}
 function safRisk(){return isSafari()&&!IAB&&!instStandalone()}
@@ -15327,7 +15329,7 @@ function rememberAccount(){
       var m=j&&j.user&&j.user.emailAddress;if(m){S.syncEmail=m;persist()}
     }).catch(function(){});
 }
-function syncNow(auto,silentOk){
+function syncNow(auto,silentOk,gest){
   if(!SYNC_OK||syncBusy)return Promise.resolve();
   if(!netOk()){if(!auto)toast(T.syncOff);return Promise.resolve()}
   mkXfTouch();
@@ -15335,12 +15337,12 @@ function syncNow(auto,silentOk){
   if(silentOk&&!(gTok&&Date.now()<gTokExp-60000)){
     /* the hidden Google sign-in frame makes the browser tab show a loading spinner, so only ask when it is really needed */
     var need=S.dirty||Date.now()-S.syncLast>20*60000;
-    if(!need||Date.now()-lastSilent<30*60000||Date.now()-silentFail<2*3600000)silentOk=false;else lastSilent=Date.now();
+    if(!need||NOSILENT||Date.now()-lastSilent<5*60000||Date.now()-silentFail<30*60000)silentOk=false;else lastSilent=Date.now();
   }
   syncBusy=true;syncSpin=!auto;syncMsg='';setStatus();
   if(auto)lastAuto=Date.now();
   var seq=editSeq,wasOn=S.syncOn;
-  return getToken(!auto,silentOk).then(function(){
+  return getToken(!auto||!!gest,silentOk).then(function(){
     syncNeedTap=false;
     if(!S.syncOn){S.syncOn=true;persist()}
     rememberAccount();
@@ -15391,8 +15393,8 @@ function syncNow(auto,silentOk){
   }).catch(function(e){
     syncBusy=false;
     /* somebody else wrote while we were merging, or Drive showed an old copy: nothing local was touched or lost, so wait a little and start again from what is on Drive */
-    if(e&&e.message==='race'&&raceTry<3){raceTry++;return new Promise(function(r){setTimeout(r,400+Math.random()*900)}).then(function(){return syncNow(auto,silentOk)})}
-    if(e&&e.message==='stale'&&staleTry<3){staleTry++;return new Promise(function(r){setTimeout(r,3000)}).then(function(){return syncNow(auto,silentOk)})}
+    if(e&&e.message==='race'&&raceTry<3){raceTry++;return new Promise(function(r){setTimeout(r,400+Math.random()*900)}).then(function(){return syncNow(auto,silentOk,gest)})}
+    if(e&&e.message==='stale'&&staleTry<3){staleTry++;return new Promise(function(r){setTimeout(r,3000)}).then(function(){return syncNow(auto,silentOk,gest)})}
     if(e&&(e.message==='race'||e.message==='stale')){staleTry=0;raceTry=0;syncMsg='';persist();setStatus();if(!auto){if(!syFlash('err',T.syncFail))toast(T.syncFail,null,{err:1})}return}
     if(e&&e.message==='needpw'){
       syncMsg=T.encNeed;persist();setStatus();
@@ -15402,7 +15404,7 @@ function syncNow(auto,silentOk){
     if(!auto&&e&&e.message==='iab'){if(!wasOn)S.syncOn=false;syncMsg='';persist();setStatus();return}
     if(!wasOn)S.syncOn=false;
     syncMsg=auto?T.syncNeed:T.syncFail;
-    if(auto&&e&&(e.message==='needlogin'||e.message==='401'))syncNeedTap=true;
+    if(auto&&e&&/needlogin|^401$|timeout|interaction|popup|login|auth|denied|immediate|consent/i.test(e.message||''))syncNeedTap=true;
     if(!auto){if(!syFlash('err',T.syncFail))toast(T.syncFail,null,{err:1})}
     persist();setStatus();
   });
@@ -16089,6 +16091,7 @@ var HELP_DEMO={
 var UPD={
 tr:[
 ['Son güncellemeler',[
+['Daha az giriş penceresi','Senkron girişi tarayıcı izin verirse kendiliğinden yenilenir; olmazsa ilk dokunuşta bağlanır. Uygulama açıkken Drive birkaç dakikada bir kontrol edilir.'],
 ['Senkron güvenliği','İki cihazdan ardarda senkronlayınca son girdinin kaybolması giderildi.'],
 ['Üç tema','Açık, ara ve koyu tema artık tek tuşta (Ayarlar).'],
     ['Zamansız Notlar daha sade','Arama, yazılı sekmeler ve kart görünümü geldi; kısa notlar yan yana, uzun notlar tam genişlikte. Tablo, sıralama ve çöp “⋯” menüsünde.'],
@@ -16184,6 +16187,7 @@ tr:[
 ],
 en:[
 ['Latest updates',[
+['Fewer sign-in prompts','Sync sign-in renews itself where the browser allows it; otherwise the first tap reconnects. Drive is checked every few minutes while the app is open.'],
 ['Safer sync','Fixed the last entry vanishing when syncing from two devices back to back.'],
 ['Three themes','Light, dim and dark in one button (Settings).'],
     ['Timeless Notes, simpler','Search, labelled tabs and a card view: short notes sit side by side, long ones full width. Table, sorting and trash are in the “⋯” menu.'],
@@ -16307,7 +16311,7 @@ function openInstall(back){
   p.appendChild(ol);
   showSheet(p,true);
 }
-var UPD_IC=[['sy','set','nbd','set','mk','mk','play','nbd','set','sy','jr','set','tbr','play','play','play','arch','srch','arch','mk','sy','set','arch','tbr','tbr','tbr','pj','nbd','nbd','set','jr','jr','set','arch','set','add','sy','pin','nbd','upd','nbd','tbr','cal','pin','ent','arch','pjd','play','rep','tbr','rtn','rtn','jr','srch','lock','cal','play','upd','set','pjd','pjd','set','cal','cal','lock','nbd','add','nbd','cld','cal','arch','sy','sy','ent','arch','set','add','rep','pin','rep','rm','rm','bub','rpn','tbl','upd'],['rep','arch','img','nbd','set','trash',null]];
+var UPD_IC=[['sy','sy','set','nbd','set','mk','mk','play','nbd','set','sy','jr','set','tbr','play','play','play','arch','srch','arch','mk','sy','set','arch','tbr','tbr','tbr','pj','nbd','nbd','set','jr','jr','set','arch','set','add','sy','pin','nbd','upd','nbd','tbr','cal','pin','ent','arch','pjd','play','rep','tbr','rtn','rtn','jr','srch','lock','cal','play','upd','set','pjd','pjd','set','cal','cal','lock','nbd','add','nbd','cld','cal','arch','sy','sy','ent','arch','set','add','rep','pin','rep','rm','rm','bub','rpn','tbl','upd'],['rep','arch','img','nbd','set','trash',null]];
 function upIc(k){
   var G=function(d){return '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+d+'</svg>'};
   return {tbr:'<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="9.5" width="18" height="5" rx="2.5"/><path d="M6.5 12h5"/></svg>',rtn:RT_I,add:'<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M12 8v6M9 11h6"/></svg>',pin:NOTE,sy:SYNC_I,dec:DEC_I,ent:ENT_I,rm:ALARM_I,bub:ALARM_I,rpn:REP_I,rep:REP_I,arch:ARCH_I,img:IMG_I,nbd:NB_I,trash:TRASH_I,cal:CAL_I,cld:wxIcon('part',20),
@@ -18408,7 +18412,7 @@ document.addEventListener('visibilitychange',function(){
   if(document.visibilityState!=='visible')return;
   var nowKey=dkey(today());
   if(nowKey!==lastToday){if(dkey(anchor)===lastToday)anchor=today();lastToday=nowKey;render()}
-  if(SYNC_OK&&S.syncOn&&Date.now()-lastAuto>30000)syncNow(true,false);/* no hidden Google request on its own: it can open a popup the browser blocks; an expired sign-in shows “tap to connect” on the sync icon instead */
+  if(SYNC_OK&&S.syncOn&&Date.now()-lastAuto>30000)syncNow(true,true);/* an expired sign-in is renewed quietly where the browser allows it; elsewhere the sync icon asks for a tap, and so does the first tap anywhere */
   wxFetch(false);
 });
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){fitAll();fitTitle();if(view==='nb')nbFitModes()});
@@ -18424,7 +18428,24 @@ buildTabs();render();rmInit();
 syncBtnUpdate();
 if(location.hash==='#aktar')xferServe();
 
-if(SYNC_OK&&S.syncOn)setTimeout(function(){syncNow(true,false)},600);
+if(SYNC_OK&&S.syncOn)setTimeout(function(){syncNow(true,true)},600);
+/* while the app stays open: look at Drive every few minutes, so what was written on the other device shows up without a manual sync */
+setInterval(function(){
+  if(!SYNC_OK||!S.syncOn||syncBusy||document.visibilityState!=='visible'||!netOk()||editing())return;
+  if(Date.now()-lastAuto<4*60000)return;
+  syncNow(true,true);
+},60000);
+/* sign-in has run out and the browser will not renew it by itself: the first tap anywhere (never one made while typing, in a dialog, or on the sync button itself) connects again, because a Google window may only open from a tap */
+var gestFail=0;
+document.addEventListener('click',function(e){
+  if(!(SYNC_OK&&S.syncOn&&syncNeedTap&&!syncBusy&&!IAB&&netOk()))return;
+  if(Date.now()-gestFail<20*60000||editing()||!(S.dirty||Date.now()-(S.syncLast||0)>30*60000))return;
+  var t=e.target;
+  if(t&&t.closest&&t.closest('input,textarea,select,[contenteditable],.bkask,.welw,.dhead[data-k="sync"],.sbtn[data-k="syncgo"],.stab[data-k="backup"]'))return;
+  if(syBtnEl&&t&&syBtnEl.contains(t))return;
+  gestFail=Date.now();
+  syncNow(true,false,true).then(function(){if(gTok&&Date.now()<gTokExp-60000)gestFail=0});
+},true);
 })();
 
 /* klavye açılınca pencereler görünür alanın içinde kalsın */
