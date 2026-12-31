@@ -6774,15 +6774,35 @@ function toast(msg,act,o){
   toastEl.hidden=false;void toastEl.offsetWidth;if(S.barDn)rowDnUpdate();
   toastTimer=setTimeout(hideToast,(o&&o.ms)||(act?6500:(err?6000:2600)));
 }
-/* rutinler şeridinden başka yere taşınan satır rutinlikten çıkar (geri alınabilir) */
+/* rutinler şeridinden başka yere taşınan satır rutinlikten çıkar (geri alınabilir).
+   Yalnızca o günkü satır çıkar ve bırakıldığı günde düz bir satır olarak kalır; rutin öteki günlerde olduğu gibi sürer, başka hiçbir satıra dokunulmaz */
+var rtCloneId='';
 function rtLeave(it){
-  var sn=JSON.stringify(S.items),rr=rtRoot(it)||it;
-  /* rutinlikten çıkınca tekrar da durur; ayarı rtbk'ta saklanır, rutine geri konunca tekrar gelir */
-  rr.rtbk={rep:rr.rep||'',rtm:rr.rtm||'',rmt:rr.rmt||''};
-  delete rr.rt;delete rr.rtm;delete rr.rtn;delete rr.rmt;rtM=null;setRep(it,'');
+  var sn=JSON.stringify(S.items);rtCloneId='';
+  var RK=['rep','rs','rto','rt','rtm','rtn','rmt','rtbk'];
+  if(it.src){delete it.src}
+  else if(it.rep){
+    /* ilk satır rutinin sahibiydi: rutini sıradaki güne devret */
+    var nx=null;
+    S.items.forEach(function(x){if(x.src===it.id&&x!==it&&(!nx||x.key<nx.key))nx=x});
+    if(nx){
+      RK.forEach(function(k){if(it[k]!==undefined){nx[k]=it[k]}});
+      S.items.forEach(function(x){if(x.src===it.id&&x!==nx)x.src=nx.id});
+      delete nx.src;
+    }
+    RK.forEach(function(k){delete it[k]});
+  }
+  /* rutinin ortak notunu paylaşıyorsa, çıkan satır kendi kopyasını alır */
+  if(it.pj&&!it.pt){
+    var shared=S.items.some(function(x){return x!==it&&x.pj===it.pj});
+    var rc=shared?findProject(it.pj):null;
+    if(rc){var cp=JSON.parse(JSON.stringify(rc));cp.id=uid();S.projects.unshift(cp);it.pj=cp.id;rtCloneId=cp.id}
+  }
+  rtM=null;
+  try{rmUpdate()}catch(e){}
   return sn;
 }
-function rtLeaveAct(sn){return {label:T.undo,fn:function(){S.items=JSON.parse(sn);rtM=null;ensureReps();queueSave();try{rmUpdate()}catch(e){}render()}}}
+function rtLeaveAct(sn){var cid=rtCloneId;return {label:T.undo,fn:function(){S.items=JSON.parse(sn);if(cid)S.projects=S.projects.filter(function(p){return p.id!==cid||S.items.some(function(x){return x.pj===cid})});rtM=null;ensureReps();queueSave();try{rmUpdate()}catch(e){}render()}}}
 function moveToDay(it,key){
   var sn=isRt(it)?rtLeave(it):null;
   it.layer='day';it.key=key;queueSave();closeSheet();render();
@@ -13510,13 +13530,17 @@ function openSheet(it){
     },{rtOk:zmRtOk,seedKey:seedKey});
   });
   var zmRow=h('div',{class:'zmrow'},[zmB]);
-  if(rec&&rec.n&&!it.pt&&!isRt(it)){
+  if(rec&&rec.n&&!it.pt){
     zmRow.appendChild(h('button',{class:'zmpj',type:'button','aria-label':T.pjConv,title:T.pjConv,html:PJ_I+'<span>'+T.pjConv+'</span>',onclick:function(){
       if(body)body.tidy();
-      delete rec.n;queueSave();
+      /* a routine line becomes a project on its own: it steps out of the routine for this day only */
+      var snr=isRt(it)?rtLeave(it):null,cid=snr?rtCloneId:'',rc=(snr&&recOf(it))||rec;
+      delete rc.n;queueSave();
       closeSheet();render();
-      toast(T.pjConvd,{label:T.undo,fn:function(){rec.n=1;queueSave();render()}});
-      openProject(rec.id);
+      toast(T.pjConvd,{label:T.undo,fn:function(){
+        if(snr){S.items=JSON.parse(snr);rtM=null;if(cid)S.projects=S.projects.filter(function(p){return p.id!==cid});ensureReps();try{rmUpdate()}catch(e){}}
+        rec.n=1;queueSave();render()}});
+      openProject(rc.id);
     }}));
   }
   if(isPjSheet&&!it.pt&&!isRt(it)){
@@ -16094,6 +16118,7 @@ var HELP_DEMO={
 var UPD={
 tr:[
 ['Son güncellemeler',[
+['Rutinler','Rutinden güne çekilen satır yalnızca o günde kalır; rutin öteki günlerde sürer. Rutindeki satır artık projeye de çevrilebilir.'],
 ['Senkron sonrası ekran','Başka cihazdan gelen girdiler artık sayfayı yenilemeden kendiliğinden görünür.'],
 ['Daha az giriş penceresi','Senkron girişi tarayıcı izin verirse kendiliğinden yenilenir; olmazsa ilk dokunuşta bağlanır. Uygulama açıkken Drive birkaç dakikada bir kontrol edilir.'],
 ['Senkron güvenliği','İki cihazdan ardarda senkronlayınca son girdinin kaybolması giderildi.'],
@@ -16191,6 +16216,7 @@ tr:[
 ],
 en:[
 ['Latest updates',[
+['Routines','A line pulled out of routines stays only on that day; the routine carries on for the other days. A routine line can now become a project too.'],
 ['Screen after sync','Entries from another device now appear by themselves, with no page reload.'],
 ['Fewer sign-in prompts','Sync sign-in renews itself where the browser allows it; otherwise the first tap reconnects. Drive is checked every few minutes while the app is open.'],
 ['Safer sync','Fixed the last entry vanishing when syncing from two devices back to back.'],
@@ -16316,7 +16342,7 @@ function openInstall(back){
   p.appendChild(ol);
   showSheet(p,true);
 }
-var UPD_IC=['sy',['sy','sy','set','nbd','set','mk','mk','play','nbd','set','sy','jr','set','tbr','play','play','play','arch','srch','arch','mk','sy','set','arch','tbr','tbr','tbr','pj','nbd','nbd','set','jr','jr','set','arch','set','add','sy','pin','nbd','upd','nbd','tbr','cal','pin','ent','arch','pjd','play','rep','tbr','rtn','rtn','jr','srch','lock','cal','play','upd','set','pjd','pjd','set','cal','cal','lock','nbd','add','nbd','cld','cal','arch','sy','sy','ent','arch','set','add','rep','pin','rep','rm','rm','bub','rpn','tbl','upd'],['rep','arch','img','nbd','set','trash',null]];
+var UPD_IC=['pj','sy',['sy','sy','set','nbd','set','mk','mk','play','nbd','set','sy','jr','set','tbr','play','play','play','arch','srch','arch','mk','sy','set','arch','tbr','tbr','tbr','pj','nbd','nbd','set','jr','jr','set','arch','set','add','sy','pin','nbd','upd','nbd','tbr','cal','pin','ent','arch','pjd','play','rep','tbr','rtn','rtn','jr','srch','lock','cal','play','upd','set','pjd','pjd','set','cal','cal','lock','nbd','add','nbd','cld','cal','arch','sy','sy','ent','arch','set','add','rep','pin','rep','rm','rm','bub','rpn','tbl','upd'],['rep','arch','img','nbd','set','trash',null]];
 function upIc(k){
   var G=function(d){return '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+d+'</svg>'};
   return {tbr:'<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="9.5" width="18" height="5" rx="2.5"/><path d="M6.5 12h5"/></svg>',rtn:RT_I,add:'<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M12 8v6M9 11h6"/></svg>',pin:NOTE,sy:SYNC_I,dec:DEC_I,ent:ENT_I,rm:ALARM_I,bub:ALARM_I,rpn:REP_I,rep:REP_I,arch:ARCH_I,img:IMG_I,nbd:NB_I,trash:TRASH_I,cal:CAL_I,cld:wxIcon('part',20),
@@ -17158,7 +17184,7 @@ function applyDrop(d){
   if(d.target.trash){trashItem(d.it);return}
   if(d.target.pin){toPin(d.it);return}
   var it=d.it,t=d.target,changed=(it.layer!==t.layer||it.key!==t.key);
-  S.items.splice(S.items.indexOf(it),1);
+  var ix0=S.items.indexOf(it);if(ix0>=0)S.items.splice(ix0,1);
   it.layer=t.layer;it.key=t.key;
   var idx=t.beforeId?S.items.findIndex(function(x){return x.id===t.beforeId}):-1;
   if(idx<0){
