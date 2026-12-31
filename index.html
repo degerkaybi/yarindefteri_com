@@ -6775,29 +6775,26 @@ function toast(msg,act,o){
   toastTimer=setTimeout(hideToast,(o&&o.ms)||(act?6500:(err?6000:2600)));
 }
 /* rutinler şeridinden başka yere taşınan satır rutinlikten çıkar (geri alınabilir).
-   Yalnızca o günkü satır çıkar ve bırakıldığı günde düz bir satır olarak kalır; rutin öteki günlerde olduğu gibi sürer, başka hiçbir satıra dokunulmaz */
+   Satır yalnızca bırakıldığı günde düz bir satır olarak kalır; rutin tümüyle durur ve öteki günlerden kalkar:
+   ileri günlerdeki boş kopyalar silinir, geçmiş günlerdekiler Çöp'e gider (30 gün orada durur, geri alınabilir) */
 var rtCloneId='';
 function rtLeave(it){
   var sn=JSON.stringify(S.items);rtCloneId='';
+  var root=rtRoot(it)||it,tk=dkey(today());
   var RK=['rep','rs','rto','rt','rtm','rtn','rmt','rtbk'];
-  if(it.src){delete it.src}
-  else if(it.rep){
-    /* ilk satır rutinin sahibiydi: rutini sıradaki güne devret */
-    var nx=null;
-    S.items.forEach(function(x){if(x.src===it.id&&x!==it&&(!nx||x.key<nx.key))nx=x});
-    if(nx){
-      RK.forEach(function(k){if(it[k]!==undefined){nx[k]=it[k]}});
-      S.items.forEach(function(x){if(x.src===it.id&&x!==nx)x.src=nx.id});
-      delete nx.src;
-    }
-    RK.forEach(function(k){delete it[k]});
-  }
-  /* rutinin ortak notunu paylaşıyorsa, çıkan satır kendi kopyasını alır */
-  if(it.pj&&!it.pt){
-    var shared=S.items.some(function(x){return x!==it&&x.pj===it.pj});
-    var rc=shared?findProject(it.pj):null;
-    if(rc){var cp=JSON.parse(JSON.stringify(rc));cp.id=uid();S.projects.unshift(cp);it.pj=cp.id;rtCloneId=cp.id}
-  }
+  /* rutine geri konulursa ayarlar aynı gelsin */
+  var bk={rep:root.rep||'',rtm:root.rtm||'',rmt:root.rmt||''};
+  S.items=S.items.filter(function(x){
+    if(x===it)return true;
+    var mine=(x===root||x.src===root.id);
+    if(!mine||x.layer!=='day')return true;
+    if(x.src===root.id&&!x.done&&x.key>tk)return false;
+    x.ol=x.layer;x.ok=x.key;x.dt=tk;x.layer='trash';x.key='trash';
+    return true;
+  });
+  RK.forEach(function(k){delete root[k];delete it[k]});
+  delete it.src;
+  if(bk.rep)it.rtbk=bk;
   rtM=null;
   try{rmUpdate()}catch(e){}
   return sn;
@@ -13533,7 +13530,7 @@ function openSheet(it){
   if(rec&&rec.n&&!it.pt){
     zmRow.appendChild(h('button',{class:'zmpj',type:'button','aria-label':T.pjConv,title:T.pjConv,html:PJ_I+'<span>'+T.pjConv+'</span>',onclick:function(){
       if(body)body.tidy();
-      /* a routine line becomes a project on its own: it steps out of the routine for this day only */
+      /* a routine line becomes a project on its own: it steps out of the routines and stays only on this day */
       var snr=isRt(it)?rtLeave(it):null,cid=snr?rtCloneId:'',rc=(snr&&recOf(it))||rec;
       delete rc.n;queueSave();
       closeSheet();render();
@@ -16118,7 +16115,7 @@ var HELP_DEMO={
 var UPD={
 tr:[
 ['Son güncellemeler',[
-['Rutinler','Rutinden güne çekilen satır yalnızca o günde kalır; rutin öteki günlerde sürer. Rutindeki satır artık projeye de çevrilebilir.'],
+['Rutinler','Rutinden güne çekilen satır yalnızca o günde kalır, tüm rutinlerden kalkar. Rutindeki satır artık projeye de çevrilebilir.'],
 ['Senkron sonrası ekran','Başka cihazdan gelen girdiler artık sayfayı yenilemeden kendiliğinden görünür.'],
 ['Daha az giriş penceresi','Senkron girişi tarayıcı izin verirse kendiliğinden yenilenir; olmazsa ilk dokunuşta bağlanır. Uygulama açıkken Drive birkaç dakikada bir kontrol edilir.'],
 ['Senkron güvenliği','İki cihazdan ardarda senkronlayınca son girdinin kaybolması giderildi.'],
@@ -16216,7 +16213,7 @@ tr:[
 ],
 en:[
 ['Latest updates',[
-['Routines','A line pulled out of routines stays only on that day; the routine carries on for the other days. A routine line can now become a project too.'],
+['Routines','A line pulled out of routines stays only on that day and leaves all routines. A routine line can now become a project too.'],
 ['Screen after sync','Entries from another device now appear by themselves, with no page reload.'],
 ['Fewer sign-in prompts','Sync sign-in renews itself where the browser allows it; otherwise the first tap reconnects. Drive is checked every few minutes while the app is open.'],
 ['Safer sync','Fixed the last entry vanishing when syncing from two devices back to back.'],
