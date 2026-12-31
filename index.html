@@ -3130,7 +3130,7 @@ var TX={
   tr:{
     day:'Gün',week:'Hafta',month:'Ay',year:'Yıl',decade:'10 Yıl',
     thisweek:'Bu hafta',thismonth:'Bu ay',thisyear:'Bu yıl',thisdecade:'Bu 10 yıl',
-    lab_week:'Bu hafta içinde',lab_month:'Bu ay içinde',laterL:'Vakti gelince',toLaterS:'Vakti gelince',lab_year:'Bu yıl içinde',lab_decade:'Bu 10 yıl içinde',
+    lab_week:'Bu hafta içinde',lab_month:'Bu ay içinde',laterL:'Vakti gelince',dtWk:'Bu hafta',dtMo:'Bu ay',toLaterS:'Vakti gelince',lab_year:'Bu yıl içinde',lab_decade:'Bu 10 yıl içinde',
     weeknotes:'Hafta notları',monthnotes:'Ay notları',yearnotes:'Yıl notları',decadenotes:'10 yıl notları',
     ph_week:'bu hafta içinde…',ph_month:'bu ay içinde…',ph_year:'bu yıl içinde…',ph_decade:'önümüzdeki yıllarda…',
     today:'bugün',tomorrow:'yarın',yesterday:'dün',back:'bugüne dönün',
@@ -3269,7 +3269,7 @@ syncNote:'Bir kez bağlanın, gerisini Defter halleder: notlarınız Drive’ın
     help:[
       ['Yazmak ve işaretlemek','Bir satıra dokunup yazın, <b>Enter</b> yeni satır açar. Kutucuk satırın üstünü çizer, hiçbir şey silinmez. Notlardaki web adresleri tıklanabilir olur.'],
       ['Satır içi kutucuklar','Satırın içine <b>[ ]</b> yazın: “[ ] süt [ ] ekmek”. Her kutucuk kendi yazısıyla bir parçadır, dokununca işaretlenir. Kutucuğa <b>basılı tutup</b> (bilgisayarda tıklayıp sürükleyerek) parçayı aynı satırda başka bir yere, başka bir satıra, “Bu hafta içinde” gibi bir listeye ya da boş bir satıra taşırsınız; mavi çizgi nereye gireceğini gösterir.'],
-      ['Sayfalar','Gün, hafta, ay, yıl ve 10 yıl sayfaları birbirine bağlıdır; alttaki çubuktan seçer, kaydırarak ilerlersiniz. Her sayfada <b>Bu hafta içinde</b>, <b>Bu ay içinde</b> gibi alanlar vardır: o döneme ait ama bir güne atanmamış işler buraya yazılır.'],
+      ['Sayfalar','Gün, hafta, ay, yıl ve 10 yıl sayfaları birbirine bağlıdır; alttaki çubuktan seçer, kaydırarak ilerlersiniz. Her sayfada <b>Bu hafta içinde</b>, <b>Bu ay içinde</b> gibi alanlar vardır: o döneme ait ama bir güne atanmamış işler buraya yazılır. Gün sayfasında <b>Bu hafta</b>, <b>Bu ay</b> ve <b>Vakti gelince</b> günün üstünde tek yerde sekme olarak durur; sekmedeki sayı, bekleyen satırların sayısıdır. Seçtiğiniz sekme hatırlanır, başlığa dokunarak bölümü kapatabilirsiniz.'],
       ['Gün sayfası','Günün işlerini yazarsınız. Üstte haftanın, altta ayın <b>içinde</b> alanı görünür; böylece günün yanında yaklaşan işleri de görürsünüz. Geçmiş bir günde bitmeyenleri <b>bugüne alın</b> ile taşırsınız, başlığa dokunup tarih seçersiniz.'],
       ['Hafta sayfası','Yedi gün alt alta kart olarak durur; kartın başlığına dokunmak o günü açar. En üstteki <b>Bu hafta içinde</b> alanı haftaya ait ama güne atanmamış işlerindir, geçen haftadan kalanlar <b>buraya alın</b> ile gelir.'],
       ['Ay sayfası','Takvimde her günün işleri başlık olarak görünür (biten soluk ve üstü çizili, fazlası <b>+2</b> gibi). Bir güne dokununca altta <b>Bu ay</b> bölümünde açılır; ikinci dokunuş ya da <b>Güne gidin</b> gün sayfasını açar. <b>Genişletin</b> bütün günleri alt alta gösterir. <b>Bu ay içinde</b> işlerini ya da takvimdeki başlıkları tutup başka bir güne bırakırsınız.'],
@@ -3301,7 +3301,7 @@ syncNote:'Bir kez bağlanın, gerisini Defter halleder: notlarınız Drive’ın
   en:{
     day:'Day',week:'Week',month:'Month',year:'Year',decade:'10 Yr',
     thisweek:'This week',thismonth:'This month',thisyear:'This year',thisdecade:'These 10 years',
-    lab_week:'Sometime this week',lab_month:'Sometime this month',laterL:'When the time comes',toLaterS:'Later',lab_year:'Sometime this year',lab_decade:'In this decade',
+    lab_week:'Sometime this week',lab_month:'Sometime this month',laterL:'When the time comes',dtWk:'This week',dtMo:'This month',toLaterS:'Later',lab_year:'Sometime this year',lab_decade:'In this decade',
     weeknotes:'Week notes',monthnotes:'Month notes',yearnotes:'Year notes',decadenotes:'10-year notes',
     ph_week:'sometime this week…',ph_month:'sometime this month…',ph_year:'sometime this year…',ph_decade:'in the years ahead…',
     today:'today',tomorrow:'tomorrow',yesterday:'yesterday',back:'back to today',
@@ -3440,7 +3440,7 @@ syncNote:'Connect once and Defter does the rest: your notes are saved in a hidde
     help:[
       ['Writing and ticking off','Tap a line and write, <b>Enter</b> opens a new line. The box crosses a line out, nothing is ever deleted. Web addresses in notes become tappable.'],
       ['Checkboxes inside a line','Type <b>[ ]</b> inside a line: “[ ] milk [ ] bread”. Each checkbox is a part with its own text and ticks off when tapped. <b>Hold</b> a checkbox (click and drag on a computer) to move that part elsewhere in the same line, to another line, to a list like “Sometime this week” or to an empty line; a blue bar shows where it will land.'],
-      ['Pages','The day, week, month, year and 10-year pages are connected; pick one from the bar at the bottom or swipe to turn the page. Every page has areas like <b>Sometime this week</b> and <b>Sometime this month</b>: things that belong to that period but not to a day yet.'],
+      ['Pages','The day, week, month, year and 10-year pages are connected; pick one from the bar at the bottom or swipe to turn the page. Every page has areas like <b>Sometime this week</b> and <b>Sometime this month</b>: things that belong to that period but not to a day yet. On the day page <b>This week</b>, <b>This month</b> and <b>Later</b> sit in one place above the day as tabs; the number on a tab counts the open lines. The tab you pick is remembered, and tapping the open tab folds the section.'],
       ['Day page','Write the day\u2019s items here. The week\u2019s and the month\u2019s \u201csometime\u201d areas sit above and below, so you see what is coming next to today. Unfinished items from a past day move over with <b>move unfinished to today</b>, and tapping the title lets you pick a date.'],
       ['Week page','The seven days stand one under another as cards; tapping a card\u2019s title opens that day. The <b>Sometime this week</b> area at the top holds what belongs to the week but not to a day, and leftovers from last week come in with <b>bring here</b>.'],
       ['Month page','Each day shows its items as small titles (done ones are faded and crossed out, extras become <b>+2</b>). Tap a day and it opens in the <b>This month</b> section below; a second tap or <b>Go to day</b> opens the day page. <b>Expand</b> lists every day. Hold a <b>Sometime this month</b> item or a title in the calendar and drop it on another day.'],
@@ -5820,8 +5820,12 @@ function qKeepTop(fn){
   g.style.transition='margin-top .26s ease';g.style.marginTop=m0+'px';
   setTimeout(function(){g.style.transition='';g.style.marginTop=''},300);
 }
-function quiet(layer,always){
-  var tabbed=(layer==='month'||layer==='year'),later=(tabbed&&qLater),L2=later?'month':layer,key=later?'later':keyOf(layer,anchor),labK=later?'laterL':'lab_'+layer;
+function quiet(layer,always,day3){
+  /* day page: one section with three tabs (this week / this month / later); the chosen tab is remembered, "this week" is the default */
+  var dsel='';
+  if(day3){var dq=S.mfold&&S.mfold.qd;dsel=(dq==='m'||dq==='l')?dq:'w';layer=dsel==='w'?'week':'month'}
+  var qk='q:'+(day3?'day3':layer);
+  var tabbed=day3||(layer==='month'||layer==='year'),later=day3?(dsel==='l'):(tabbed&&qLater),L2=later?'month':layer,key=later?'later':keyOf(layer,anchor),labK=later?'laterL':'lab_'+layer;
   function qCnt(l,k){return listFor(l,k).filter(function(i){return i.text.trim()&&!i.done}).length}
   var allIts=listFor(L2,key).filter(function(i){return i.text.trim()});
   var its=allIts.filter(function(i){return !(hideOn()&&i.done&&!justDone[i.id])});
@@ -5830,6 +5834,17 @@ function quiet(layer,always){
   function hidChip(){return null}
   /* on the month line the title is a pair of tabs: this month / when the time comes; a dragged line dropped on a tab moves there */
   function qHead(qtoggle,qfold){
+    if(day3){
+      return [['w','week',keyOf('week',anchor),T.dtWk],['m','month',keyOf('month',anchor),T.dtMo],['l','month','later',T.toLaterS]].map(function(d){
+        var on=dsel===d[0],nn=qCnt(d[1],d[2]),kids=[document.createTextNode(d[3])];
+        if(nn)kids.push(h('span',{class:'qn',text:String(nn)}));
+        function setTab(){if(!S.mfold)S.mfold={};if(d[0]==='w')delete S.mfold.qd;else S.mfold.qd=d[0]}
+        return h('button',{class:'qlabt qtab'+(on?' on':''),type:'button','data-qt':d[0],'data-ql':d[1],'aria-pressed':String(on),onclick:function(){
+          if(qfold){qKeepTop(function(){delete S.mfold[qk];setTab();persist();render()});return}
+          if(on){if(qtoggle)qtoggle()}else{qKeepTop(function(){setTab();persist();render()})}
+        }},kids);
+      });
+    }
     if(!tabbed)return [h('button',{class:'qlabt',type:'button','aria-expanded':String(!qfold),text:T['lab_'+layer],onclick:qtoggle})];
     function tab(isL){
       var on=isL===later;
@@ -5845,7 +5860,7 @@ function quiet(layer,always){
     e.appendChild(h('div',{class:'label qlab'},qHead(null,false).concat([qAdd(L2,key,true)])));var hc0=hidChip();if(hc0)e.appendChild(hc0);return e;
   }
   var nud=nudgeOn(layer,key);
-  var qk='q:'+layer,qfold=!!(S.mfold&&S.mfold[qk]);
+  var qfold=!!(S.mfold&&S.mfold[qk]);
   function qtoggle(){qKeepTop(function(){if(!S.mfold)S.mfold={};if(qfold)delete S.mfold[qk];else S.mfold[qk]=1;persist();render()})}
   var lkids=qHead(qtoggle,qfold);
   if(qfold&&!tabbed){var qcn=qCnt(L2,key);if(qcn)lkids.push(h('span',{class:'mcnt',text:String(qcn)}))}
@@ -6203,7 +6218,7 @@ function pageDay(){
   var dc=[];(shortL?T.wds:T.wd).forEach(function(w){T.mo.forEach(function(mo){var m3=shortL?mo.slice(0,3):mo;dc.push(S.lang==='tr'?w+', 28 '+m3:w+', '+m3+' 28')})});
   f.appendChild(navBar(wxo?h('span',{class:'wxline'},[title,wxChip(key)]):title,rel,dc,wxo));
   if(wxo)wxFetch(false);
-  var qw=quiet('week',true),qm=quiet('month',true);
+  var qw=quiet('week',true,true);
   if(qw)f.appendChild(qw);
   var tbD=timeBar('day');if(tbD)f.appendChild(tbD);
   f.appendChild(linesBlock('day',key,{row:36,min:9,margin:true,ph:S.items.length?'':T.hint,phOnce:true,bring:key<tk}));
@@ -6213,7 +6228,6 @@ function pageDay(){
       open.forEach(function(i){i.key=tk});queueSave();render();
     }}));
   }
-  if(qm){qm.style.marginTop='18px';f.appendChild(qm)}
   return f;
 }
 function pageWeek(){
@@ -16115,6 +16129,7 @@ var HELP_DEMO={
 var UPD={
 tr:[
 ['Son güncellemeler',[
+['Gün sayfasında sekmeler','Bu hafta, Bu ay ve Vakti gelince günün üstünde tek yerde, sayılı sekmeler olarak durur. Son seçtiğiniz sekme hatırlanır.'],
 ['Rutinler','Rutinden güne çekilen satır yalnızca o günde kalır, tüm rutinlerden kalkar. Rutindeki satır artık projeye de çevrilebilir.'],
 ['Senkron sonrası ekran','Başka cihazdan gelen girdiler artık sayfayı yenilemeden kendiliğinden görünür.'],
 ['Daha az giriş penceresi','Senkron girişi tarayıcı izin verirse kendiliğinden yenilenir; olmazsa ilk dokunuşta bağlanır. Uygulama açıkken Drive birkaç dakikada bir kontrol edilir.'],
@@ -16213,6 +16228,7 @@ tr:[
 ],
 en:[
 ['Latest updates',[
+['Tabs on the day page','This week, This month and Later now sit above the day in one place as tabs with counts. The tab you last used is remembered.'],
 ['Routines','A line pulled out of routines stays only on that day and leaves all routines. A routine line can now become a project too.'],
 ['Screen after sync','Entries from another device now appear by themselves, with no page reload.'],
 ['Fewer sign-in prompts','Sync sign-in renews itself where the browser allows it; otherwise the first tap reconnects. Drive is checked every few minutes while the app is open.'],
@@ -16339,7 +16355,7 @@ function openInstall(back){
   p.appendChild(ol);
   showSheet(p,true);
 }
-var UPD_IC=['pj','sy',['sy','sy','set','nbd','set','mk','mk','play','nbd','set','sy','jr','set','tbr','play','play','play','arch','srch','arch','mk','sy','set','arch','tbr','tbr','tbr','pj','nbd','nbd','set','jr','jr','set','arch','set','add','sy','pin','nbd','upd','nbd','tbr','cal','pin','ent','arch','pjd','play','rep','tbr','rtn','rtn','jr','srch','lock','cal','play','upd','set','pjd','pjd','set','cal','cal','lock','nbd','add','nbd','cld','cal','arch','sy','sy','ent','arch','set','add','rep','pin','rep','rm','rm','bub','rpn','tbl','upd'],['rep','arch','img','nbd','set','trash',null]];
+var UPD_IC=['nbd','pj','sy',['sy','sy','set','nbd','set','mk','mk','play','nbd','set','sy','jr','set','tbr','play','play','play','arch','srch','arch','mk','sy','set','arch','tbr','tbr','tbr','pj','nbd','nbd','set','jr','jr','set','arch','set','add','sy','pin','nbd','upd','nbd','tbr','cal','pin','ent','arch','pjd','play','rep','tbr','rtn','rtn','jr','srch','lock','cal','play','upd','set','pjd','pjd','set','cal','cal','lock','nbd','add','nbd','cld','cal','arch','sy','sy','ent','arch','set','add','rep','pin','rep','rm','rm','bub','rpn','tbl','upd'],['rep','arch','img','nbd','set','trash',null]];
 function upIc(k){
   var G=function(d){return '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+d+'</svg>'};
   return {tbr:'<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="9.5" width="18" height="5" rx="2.5"/><path d="M6.5 12h5"/></svg>',rtn:RT_I,add:'<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M12 8v6M9 11h6"/></svg>',pin:NOTE,sy:SYNC_I,dec:DEC_I,ent:ENT_I,rm:ALARM_I,bub:ALARM_I,rpn:REP_I,rep:REP_I,arch:ARCH_I,img:IMG_I,nbd:NB_I,trash:TRASH_I,cal:CAL_I,cld:wxIcon('part',20),
